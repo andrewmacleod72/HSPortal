@@ -43,7 +43,21 @@ School Manager
 
 20. As a school manager I want to select different criteria to view different lists of students (including listing by academic year, subject code and meeting certificate requirements so that I can quickly access the information and get an overview of students progress. 
 
+Student
 
+1. As a student I want to be able to Login/logout so that I can access the system and then be able to leave it knowing that no one else can access it  
+
+2. As a student I want to be able to update my password so that I can change it whenever needed and keep my account secure. 
+
+3. As a student I want to be able to view my curriculum so that I know what, when and where my subjects are 
+
+4. As a student I want to be able to select optional subjects as allowed by school so that I can choose the subjects I want to do  
+
+5. As a student I want to be able to record attendance in a subject so that teachers know that I have attended the class 
+
+6. As a student I want to be able to download teaching materials of a subject so that I can access the teaching materials virtually 
+
+7. As a student I want to be able to view whether I am qualified for a certificate so that I know whether I have achieved my goals/qualifications. 
 
 
 
