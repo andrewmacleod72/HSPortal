@@ -1,0 +1,99 @@
+Student:
+
+
+As a student I want to be able to Login/logout so that I can access the system and then be able to leave it knowing that no one else can access it   
+
+As a student I want to be able to update my password so that I can change it whenever needed and keep my account secure.  
+
+As a student I want to be able to view my curriculum so that I know what, when and where my subjects are  
+
+As a student I want to be able to record my attendance in a subject so that teachers know that I have attended the class  
+
+As a student I want to be able to download a subject’s teaching materials so that I can access the teaching materials virtually  
+
+As a student I want to be able to view whether I am qualified for a certificate so that I know whether I have achieved my goals/qualifications.  
+
+As a student I want to be able to select optional subjects as allowed by school so that I can choose the subjects I want to do. 
+
+  
+School Manager:
+
+As a school manager I want to sign up with my school so that my school can access and maintain student records and teaching materials.  
+
+ As a school manager I want to be able to login/logout of the system securely so I can easily view the overview of the school.   
+
+As a school manager I want to be able to create a new subject with details such as the subject code and subject name so that the class can be included in the student's curriculum.  
+
+As a school manager I want to be able to create a new academic year in the system so that the system creates new records for the subjects, including new student records so that if a student is resetting it is shown as blank for their class results.  
+
+As a school manager I want to be able to set what subjects are core subjects so that they are mandatory for students.  
+
+As a school manager I want to be able to create new teacher accounts including their teacher ID as a username, their name, email address, date of birth and a default password that is their date of birth, so that I can make sure all teachers are included within the HSPS system.  
+
+As a school manager I want to be able to update an existing student's year when they move onto the year above so that the student can access their current years resources and curriculum.  
+
+As a school manager I want to be able to remove a teacher account so that when the teacher leaves the system accurately reflects the school.  
+
+As a school manager I want to assign different teachers to different subjects, so teachers and students know who is teaching each class.  
+
+As a school manager I want to be able to remove a teacher from an assigned class so that when a teacher leaves or changes subject the curriculum remains up to date.  
+
+As a school manager I want to be able to set the number of exam series per subject so students know how many they will have to sit during their exam period.   
+
+As a school manager I want to set the maximum and minimum number of optional subjects that are allowed to be selected so that students don’t pick too many or too few to complete the course.  
+
+As a school manager I want to be able to set the pass mark and maximum mark for each subject so that I can determine when a student has passed a class or not.  
+
+As a school manager I want to be able to set the required number of passed subjects so I can determine if the student has qualified for a certificate.  
+
+As a school manager I want to be able to create student accounts for the academic year with the Student ID as a username, including details such as their name, email, date of birth and a default password that is also their date of birth, so that they can view all material and their curriculum details.  
+
+As a school manager I want to be able to view student’s current curriculum so that I can view what classes they are enrolled in.  
+
+As a school manager I want to be able to remove a student account so that when students leave or change school the curriculum reflects it.   
+
+As a school manager I want to be able to see a list of students with incomplete curricula so that I can notify the student to select and optional module(s).  
+
+As a school manager I want to select different criteria to view different lists of students (including listing by academic year, subject code and meeting certificate requirements so that I can quickly access the information and get an overview of students' progress.  
+
+As a school manager, I want to be able to reset teacher and student passwords so that I can help them regain access to the HSPS system.  
+
+As a school manager, I want to be able to reset my password so that I can regain access to the system.  
+
+*As a school manager I want to be to see the status of my schools application so that I can review the  progress of it. 
+  
+
+School teacher:
+
+As a school teacher I want to be able to log in and out of my account so that I can securely access my teaching materials and view student progress.  
+
+As a school teacher I want to be able to update and change my password so that I can continue to access the system in case I forget mine.  
+
+As a teacher I want to be able to upload teaching materials so that my students can access the necessary materials to learn remotely.  
+
+As a teacher I want to be able to remove and delete teaching materials and unwanted files so that my pupils are only exposed to the necessary documents.  
+
+As a teacher I want to be able to see all my enrolled students in my class so that I can keep track of who is studying in my class and potentially know who I need to contact.  
+
+As a teacher I want to be able to enter and edit the students' marks so that my students can view their grades.   
+
+As a teacher I want to be able to see what classes I am teaching and have my pupils correctly allocated to each class.  
+
+
+System admin:  
+
+As a system admin I want to be able to log in and out of the system so that I can manage the system correctly.  
+
+As a system admin I want to view what schools are approved in the system so that I can get an overview of the amount of schools in the system.  
+
+As a system admin I want to view what schools need approval for the system so that I can approve schools’ requests for the system.  
+
+As a system admin I want to be able to deny schools requests for entry so that I can control who uses the system.  
+
+As a system admin I need to be able to delete school accounts/school managers so that I can remove schools no longer using the system.   
+
+As a system manager I want to be able to view school details, email, phone number etc. so that I can be able to issue manager password resets.  
+
+As a system admin I want to be able to see a list of all schools registered and subscribed to the system so that I can manage access to the system.  
+
+As a system admin I want to be able promote or demote school managers and edit their privileges on the site so that I can control who uses the site in what way   
