@@ -1,26 +1,123 @@
-CREATE TABLE teacher(
-    teacherID INT AUTO_INCREMENT PRIMARY KEY,
-    email VARCHAR(255) NOT NULL,
-    schoolID INT NOT NULL FOREIGN KEY REFERENCES school(schoolID),
-    subjectID INT NOT NULL FOREIGN KEY REFERENCES subject(subjectID),
-    forename VARCHAR(100) NOT NULL,
-    surname VARCHAR(100) NOT NULL,
-    DOB DATE,
-    phoneNumber INT
-    );
+CURRICULA TABLE
 
-CREATE TABLE student (
-    studentID INT PRIMARY KEY NOT NULL,
-    forename VARCHAR(100) NOT NULL,
-    surname VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL,
-    DOB DATE,
-    merit  INT, 
-    demerit INT,
-    subjects_passed INT, 
-    schoolID INT NOT NULL,
-    FOREIGN KEY (studentID) REFERENCES user(userID),
-    FOREIGN KEY (schoolID) REFERENCES school(SchoolID)
+CREATE TABLE Curricula ( 
+curriculum_id INT PRIMARY KEY, 
+student_id INT, 
+mandatory1 INT, 
+mandatory2 INT,
+optional INT, 
+FOREIGN KEY (student_id) REFERENCES Student(student_id), 
+FOREIGN KEY (mandatory1) REFERENCES Subject(subject_id), 
+FOREIGN KEY (mandatory2) REFERENCES Subject(subject_id), 
+FOREIGN KEY (optional) REFERENCES Subject(subject_id) 
 );
 
+USERS TABLE
 
+CREATE TABLE Users ( 
+user_id INT PRIMARY KEY, 
+password VARCHAR(255) NOT NULL, 
+role ENUM('admin', 'manager', 'student', 'teacher') NOT NULL, 
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP, 
+last_login_date DATETIME 
+);
+
+EXAM RESULTS TABLE
+
+CREATE TABLE ExamResults ( 
+result_id INT PRIMARY KEY, 
+student_id INT, 
+exam_id INT, 
+mark INT, 
+comment VARCHAR(255), 
+FOREIGN KEY (student_id) REFERENCES Student(student_id), 
+FOREIGN KEY (exam_id) REFERENCES Exams(exam_id) 
+);
+
+SCHOOL TABLE
+
+CREATE TABLE School ( 
+schoolId INT PRIMARY KEY, 
+schoolName VARCHAR(255) NOT NULL, 
+address VARCHAR(255), 
+email VARCHAR(255), 
+phone_number VARCHAR(20), 
+status ENUM('approved', 'requested', 'rejected') NOT NULL, 
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP 
+);
+
+BUSINESS RULES TABLE
+
+CREATE TABLE BusinessRules ( 
+rule_id INT PRIMARY KEY, 
+school_id INT, 
+max_optional INT, 
+exam_series_count INT, 
+required_passed INT, 
+FOREIGN KEY (school_id) REFERENCES School(schoolId) 
+);
+
+STUDENT TABLE
+
+CREATE TABLE Student (
+ student_id INT PRIMARY KEY,
+ school_id INT, 
+first_name VARCHAR(100) NOT NULL, 
+last_name VARCHAR(100) NOT NULL, 
+email VARCHAR(255), 
+dob DATE, 
+merit INT, 
+demerit INT, 
+subjects_passed INT, 
+FOREIGN KEY (school_id) REFERENCES School(schoolId) 
+);
+
+SUBJECT TABLE
+
+CREATE TABLE Subject ( 
+subject_id INT PRIMARY KEY, school_id INT, 
+subject_name VARCHAR(100), is_mandatory BOOLEAN, max_marks INT, 
+min_pass_marks INT, 
+description VARCHAR(255), 
+FOREIGN KEY (school_id) REFERENCES School(schoolId) );
+
+TEACHING MATERIALS TABLE
+
+CREATE TABLE TeachingMaterials ( 
+material_id INT PRIMARY KEY, 
+subject_id INT, 
+teacher_id INT, 
+material_name VARCHAR(255), 
+upload_date DATETIME DEFAULT CURRENT_TIMESTAMP, 
+description VARCHAR(255), 
+file_path VARCHAR(255), 
+FOREIGN KEY (subject_id) REFERENCES Subject(subject_id), 
+FOREIGN KEY (teacher_id) REFERENCES Teachers(teacher_id) 
+);
+
+TEACHERS TABLE
+
+CREATE TABLE Teachers ( 
+teacher_id INT PRIMARY KEY,  
+school_id INT, 
+subject_id INT, 
+first_name VARCHAR(100) NOT NULL, last_name VARCHAR(100) NOT NULL, 
+email VARCHAR(255), 
+dob DATE, 
+ni_number VARCHAR(20), 
+phone_number VARCHAR(20), 
+hire_date DATETIME, 
+FOREIGN KEY (school_id) REFERENCES School(schoolId), 
+FOREIGN KEY (subject_id) REFERENCES Subject(subject_id) );
+
+EXAMS TABLE
+
+CREATE TABLE Exams ( 
+exam_id INT PRIMARY KEY, 
+subject_id INT, 
+exam_name VARCHAR(100), 
+duration INT,
+ocation VARCHAR(100), 
+exam_date DATETIME, 
+FOREIGN KEY (subject_id) REFERENCES Subject(subject_id) 
+);
