@@ -1,0 +1,7 @@
+UPDATE School
+SET schoolName = '<new_school_name>', 
+address = '<new_address>', 
+email = '<new_email>', 
+phone_number = '<new_phone_number>'
+
+WHERE schoolId = <school_id>;
