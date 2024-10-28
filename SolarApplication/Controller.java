@@ -9,8 +9,4 @@ public class Controller {
     public void hello() {
         System.out.println(name);
     }
-
-
-
-    
 }
