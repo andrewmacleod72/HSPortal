@@ -1,0 +1,3 @@
+UPDATE Teachers
+SET subject_id = <subject_id>
+WHERE teacher_id = <teacher_id>;
