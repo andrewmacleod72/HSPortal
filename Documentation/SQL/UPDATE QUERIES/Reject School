@@ -1,0 +1,3 @@
+UPDATE School
+SET status = 'rejected'
+WHERE schoolId = <school_id>;

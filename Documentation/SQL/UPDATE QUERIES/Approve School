@@ -1,0 +1,3 @@
+UPDATE School
+SET status = 'approved'
+WHERE schoolId = <school_id>;
