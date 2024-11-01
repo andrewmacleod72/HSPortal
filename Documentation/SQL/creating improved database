@@ -1,3 +1,11 @@
+Username: kbb22155
+Password: eihoPe7oot2h
+Database: kbb22155
+Hostname: devweb2024.cis.strath.ac.uk
+
+
+
+
 CREATE TABLE SchoolManager(
     SchoolID INT NOT NULL AUTO_INCREMENT, 
     Address VARCHAR(255),
