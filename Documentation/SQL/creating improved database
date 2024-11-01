@@ -1,0 +1,116 @@
+CREATE TABLE SchoolManager(
+    SchoolID INT NOT NULL AUTO_INCREMENT, 
+    Address VARCHAR(255),
+    PhoneNumber INT,
+    Email VARCHAR(255),
+    optionalSubjectsMax INT NOT NULL,
+    optionalSubjectsMin INT NOT NULL,
+    subjectPassedReq BOOLEAN,
+    PRIMARY KEY(SchoolID)
+    )
+
+    CREATE TABLE User(
+    UserID INT NOT NULL AUTO_INCREMENT, 
+    Address VARCHAR(255),
+    Email VARCHAR(255) NOT NULL,
+    Role VARCHAR(50) NOT NULL,
+    Username VARCHAR(70) NOT NULL,
+    Password VARCHAR(70) NOT NULL,
+    SchoolID INT, 
+    PRIMARY KEY(UserID),
+    FOREIGN KEY (SchoolID) REFERENCES SchoolManager(SchoolID)
+);
+
+CREATE TABLE Student (
+    StudentID INT NOT NULL,
+    SchoolYear VARCHAR(2) NOT NULL, 
+    CertificateQualified BOOLEAN NOT NULL,
+    SchoolID INT NOT NULL,
+    PRIMARY KEY (StudentID),
+    FOREIGN KEY (StudentID) REFERENCES User(UserID),
+    FOREIGN KEY (SchoolID) REFERENCES SchoolManager(SchoolID)
+);
+
+
+CREATE TABLE Teacher (
+    TeacherID INT NOT NULL,
+    DOB DATE,
+    SchoolID INT NOT NULL,
+    PRIMARY KEY (TeacherID),
+    FOREIGN KEY (TeacherID) REFERENCES User(UserID),
+    FOREIGN KEY (SchoolID) REFERENCES SchoolManager(SchoolID)
+);
+
+CREATE TABLE Subject (
+   SubjectID INT NOT NULL AUTO_INCREMENT,
+    SubjectName VARCHAR(100) NOT NULL,
+    MaxMarks INT NOT NULL,
+    PassMarks INT NOT NULL,
+    CoreSubect BOOLEAN NOT NULL,
+    SchoolID INT,
+    PRIMARY KEY (SubjectID),
+    FOREIGN KEY (SchoolID) REFERENCES SchoolManager(SchoolID)
+);
+
+
+CREATE TABLE TeachingMaterial (
+    MaterialID INT NOT NULL AUTO_INCREMENT,
+    UploadDate DATE,
+    MaterialName VARCHAR(100) NOT NULL,
+    SchoolID INT NOT NULL,
+    TeacherID INT,
+    subjectID INT,
+    PRIMARY KEY (MaterialID),
+     FOREIGN KEY (SubjectID) REFERENCES Subject(SubjectID),
+    FOREIGN KEY (TeacherID) REFERENCES Teacher(TeacherID)
+);
+
+CREATE TABLE TeacherSubject (
+    TeacherSubjectID INT NOT NULL AUTO_INCREMENT,
+   AcademicYear DATE,
+    TeacherID INT,
+    subjectID INT,
+    PRIMARY KEY (TeacherSubjectID),
+     FOREIGN KEY (SubjectID) REFERENCES Subject(SubjectID),
+    FOREIGN KEY (TeacherID) REFERENCES Teacher(TeacherID)
+);
+
+CREATE TABLE Attendance (
+    AttendanceID INT NOT NULL AUTO_INCREMENT,
+   AttendanceDate DATE,
+    AttendanceStatus BOOLEAN NOT NULL,
+    StudentID INT,
+    subjectID INT,
+    PRIMARY KEY (AttendanceID),
+     FOREIGN KEY (SubjectID) REFERENCES Subject(SubjectID),
+    FOREIGN KEY (StudentID) REFERENCES Student(StudentID)
+);
+
+CREATE TABLE Curriculum (
+    CurriculumID INT NOT NULL AUTO_INCREMENT,
+   CurriculumYear YEAR,
+    Optional BOOLEAN NOT NULL,
+    StudentID INT,
+    subjectID INT,
+    PRIMARY KEY ( CurriculumID),
+     FOREIGN KEY (SubjectID) REFERENCES Subject(SubjectID),
+    FOREIGN KEY (StudentID) REFERENCES Student(StudentID)
+);
+
+CREATE TABLE ExamSeries(
+    ExamSeriesID INT NOT NULL AUTO_INCREMENT,
+  SeriesName VARCHAR(100) NOT NULL,
+    MaxMarks INT NOT NULL,
+    subjectID INT,
+    PRIMARY KEY ( ExamSeriesID),
+     FOREIGN KEY (SubjectID) REFERENCES Subject(SubjectID)
+);
+
+CREATE TABLE ExamRecord(
+    ExamRecordID INT NOT NULL AUTO_INCREMENT,
+   Passed BOOLEAN NOT NULL,
+    MarksEarned INT NOT NULL,
+    StudentID INT,
+    PRIMARY KEY ( ExamRecordID),
+     FOREIGN KEY ( StudentID ) REFERENCES  Student( StudentID )
+);
