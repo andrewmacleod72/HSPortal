@@ -8,7 +8,7 @@ public class Controller {
 
         Controller controller = new Controller();
         controller.addUser("john", "abc", User.Role.STUDENT);
-        controller.logIn();
+        controller.login();
     }
 
     ArrayList<User> users = new ArrayList<>();
@@ -29,7 +29,7 @@ public class Controller {
         return null;
     }
 
-    public void logIn(){
+    public void login(){
         System.out.println("Enter Username: ");
         String username = sc.nextLine();
         System.out.println("Enter Password: ");
@@ -44,7 +44,7 @@ public class Controller {
 
     public boolean validateLogin(String username, String password) {
         User user = findUser(username);
-        if (user != null && user.getPassword().equals(password)) {
+        if (user != null && HashPassword.hash(password).equals(user.getPassword())) { // Hash entered password for comparison
             return true;
         }
         return false;

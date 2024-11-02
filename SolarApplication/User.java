@@ -1,12 +1,12 @@
 public class User {
 
     String username;
-    String password;
+    String encryptedPassword;
     Role role;
 
     public User(String username, String password, Role role) {
         this.username = username;
-        this.password = password;
+        this.encryptedPassword = HashPassword.hash(password);
         this.role = role;
     }
 
@@ -26,15 +26,21 @@ public class User {
     }
 
     protected String getPassword(){
-        return password;
+        return encryptedPassword;
     }
 
     protected void updatePassword(String password){
-        this.password = password;
+        this.encryptedPassword = HashPassword.hash(password); // Hash the new password
     }
 
     protected Role getRole(){
         return role;
+    }
+
+    private String hashPassword(String password){
+        try {
+
+        }
     }
 
     protected void setRole(Role role){
