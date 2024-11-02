@@ -37,12 +37,6 @@ public class User {
         return role;
     }
 
-    private String hashPassword(String password){
-        try {
-
-        }
-    }
-
     protected void setRole(Role role){
         this.role = role;
     }
