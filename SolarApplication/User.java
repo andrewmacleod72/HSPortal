@@ -1,13 +1,19 @@
 public class User {
 
+    String userId;
     String username;
     String encryptedPassword;
     Role role;
+    String email;
+    String schoolId;
 
-    public User(String username, String password, Role role) {
+    public User(String userId, String username, String password, Role role, String email, String schoolId) {
+        this.userId = userId;
         this.username = username;
         this.encryptedPassword = HashPassword.hash(password);
         this.role = role;
+        this.email = email;
+        this.schoolId = schoolId;
     }
 
     public enum Role {

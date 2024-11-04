@@ -6,7 +6,7 @@ student_id INT,
 mandatory1 INT, 
 mandatory2 INT,
 optional INT, 
-FOREIGN KEY (student_id) REFERENCES Student(student_id), 
+FOREIGN KEY (student_id) REFERENCES models.Student(student_id),
 FOREIGN KEY (mandatory1) REFERENCES Subject(subject_id), 
 FOREIGN KEY (mandatory2) REFERENCES Subject(subject_id), 
 FOREIGN KEY (optional) REFERENCES Subject(subject_id) 
@@ -30,7 +30,7 @@ student_id INT,
 exam_id INT, 
 mark INT, 
 comment VARCHAR(255), 
-FOREIGN KEY (student_id) REFERENCES Student(student_id), 
+FOREIGN KEY (student_id) REFERENCES models.Student(student_id),
 FOREIGN KEY (exam_id) REFERENCES Exams(exam_id) 
 );
 
@@ -59,7 +59,7 @@ FOREIGN KEY (school_id) REFERENCES School(schoolId)
 
 STUDENT TABLE
 
-CREATE TABLE Student (
+CREATE TABLE models.Student (
  student_id INT PRIMARY KEY,
  school_id INT, 
 first_name VARCHAR(100) NOT NULL, 
