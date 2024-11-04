@@ -6,94 +6,79 @@ public class SchoolManager extends User {
         this.schoolId = schoolId;
     }
 
-    public boolean createSubject(Subject subjectDetails) {
-        // Implementation here
-        return false;
-    }
-
-    public boolean createAcademicYear(int year) {
-        // Implementation here
-        return false;
-    }
-
-    public __ setCoreSubjects(List<String> subjectIds) {
+    public __ createSubject() {
 
     }
 
-    public __ createTeacherAccount(Teacher teacherDetails) {
+    public __ createAcademicYear() {
 
     }
 
-    public __ updateStudentYear(String studentId, int newYear) {
+    public __ setCoreSubjects() {
 
     }
 
-    public __ removeTeacherAccount(String teacherId) {
+    public __ createTeacherAccount() {
 
     }
 
-    public __ assignTeacherToSubject(String teacherId, String subjectId) {
+    public __ updateStudentYear() {
 
     }
 
-    public __ removeTeacherFromSubject(String teacherId, String subjectId) {
-        // Implementation here
-        return false;
+    public __ removeTeacherAccount() {
+
     }
 
-    public __ setExamSeries(String subjectId, int seriesCount) {
-        // Implementation here
+    public __ assignTeacherToSubject() {
+
     }
 
-    public void setOptionalSubjectLimits(int minSubjects, int maxSubjects) {
-        // Implementation here
+    public __ removeTeacherFromSubject() {
+
     }
 
-    public void setSubjectPassMark(String subjectId, int passMark, int maxMark) {
-        // Implementation here
+    public __ setExamSeries() {
+
     }
 
-    public void setCertificateRequirements(int requiredPassedSubjects) {
-        // Implementation here
+    public __ setOptionalSubjectLimits() {
+
     }
 
-    public boolean createStudentAccount(Student studentDetails) {
-        // Implementation here
-        return false;
+    public __ setSubjectPassMark() {
+
     }
 
-    public List<Subject> viewStudentCurriculum(String studentId) {
-        // Implementation here
-        return null;
+    public __ setCertificateRequirements() {
+
     }
 
-    public boolean removeStudentAccount(String studentId) {
-        // Implementation here
-        return false;
+    public __ createStudentAccount() {
+
     }
 
-    public List<Student> viewIncompleteCurricula() {
-        // Implementation here
-        return null;
+    public __ viewStudentCurriculum() {
+
     }
 
-    public List<Student> filterStudents(Map<String, Object> criteria) {
-        // Implementation here
-        return null;
+    public __ removeStudentAccount() {
+
     }
 
-    public boolean resetPassword(String userId) {
-        // Implementation here
-        return false;
+    public __ viewIncompleteCurricula() {
+
     }
 
-    public ApplicationStatus checkApplicationStatus() {
-        // Implementation here
-        return null;
+    public __ filterStudents() {
+
     }
 
-    // Getter for schoolId
-    public String getSchoolId() {
-        return schoolId;
+    public __ resetPassword() {
+
+    }
+
+    public __ checkApplicationStatus() {
+
     }
 }

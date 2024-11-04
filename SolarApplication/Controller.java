@@ -31,7 +31,7 @@ public class Controller {
 
     public void login(){
         System.out.println("Enter Username: ");
-        String username = sc.nextLine();
+         String username = sc.nextLine();
         System.out.println("Enter Password: ");
         String password = sc.nextLine();
         if (validateLogin(username, password)){

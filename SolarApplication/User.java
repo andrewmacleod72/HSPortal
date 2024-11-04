@@ -1,11 +1,11 @@
 public class User {
 
-    String userId;
-    String username;
-    String encryptedPassword;
-    Role role;
-    String email;
-    String schoolId;
+    private String userId;
+    private String username;
+    private String encryptedPassword;
+    private Role role;
+    private String email;
+    private String schoolId;
 
     public User(String userId, String username, String password, Role role, String email, String schoolId) {
         this.userId = userId;
@@ -23,27 +23,51 @@ public class User {
         STUDENT
     }
 
-    protected String getUsername(){
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
+
+    public String getUsername() {
         return username;
     }
 
-    protected void setUsername(String username){
+    public void setUsername(String username) {
         this.username = username;
     }
 
-    protected String getPassword(){
+    public String getPassword() {
         return encryptedPassword;
     }
 
-    protected void updatePassword(String password){
-        this.encryptedPassword = HashPassword.hash(password); // Hash the new password
+    public void updatePassword(String password) {
+        this.encryptedPassword = HashPassword.hash(password);
     }
 
-    protected Role getRole(){
+    public Role getRole() {
         return role;
     }
 
-    protected void setRole(Role role){
+    public void setRole(Role role) {
         this.role = role;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getSchoolId() {
+        return schoolId;
+    }
+
+    public void setSchoolId(String schoolId) {
+        this.schoolId = schoolId;
     }
 }
