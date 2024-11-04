@@ -1,19 +1,13 @@
 public class User {
 
-    private String userId;
-    private String username;
-    private String encryptedPassword;
-    private Role role;
-    private String email;
-    private String schoolId;
+    String username;
+    String encryptedPassword;
+    Role role;
 
-    public User(String userId, String username, String password, Role role, String email, String schoolId) {
-        this.userId = userId;
+    public User(String username, String password, Role role) {
         this.username = username;
         this.encryptedPassword = HashPassword.hash(password);
         this.role = role;
-        this.email = email;
-        this.schoolId = schoolId;
     }
 
     public enum Role {
@@ -23,51 +17,27 @@ public class User {
         STUDENT
     }
 
-    public String getUserId() {
-        return userId;
-    }
-
-    public void setUserId(String userId) {
-        this.userId = userId;
-    }
-
-    public String getUsername() {
+    protected String getUsername(){
         return username;
     }
 
-    public void setUsername(String username) {
+    protected void setUsername(String username){
         this.username = username;
     }
 
-    public String getPassword() {
+    protected String getPassword(){
         return encryptedPassword;
     }
 
-    public void updatePassword(String password) {
-        this.encryptedPassword = HashPassword.hash(password);
+    protected void updatePassword(String password){
+        this.encryptedPassword = HashPassword.hash(password); // Hash the new password
     }
 
-    public Role getRole() {
+    protected Role getRole(){
         return role;
     }
 
-    public void setRole(Role role) {
+    protected void setRole(Role role){
         this.role = role;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getSchoolId() {
-        return schoolId;
-    }
-
-    public void setSchoolId(String schoolId) {
-        this.schoolId = schoolId;
     }
 }

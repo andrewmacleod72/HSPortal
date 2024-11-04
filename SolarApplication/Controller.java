@@ -7,17 +7,16 @@ public class Controller {
     public static void main(String[] args) {
 
         Controller controller = new Controller();
-        controller.addUser("john", "abc", User.Role.STUDENT, "john@example.com", "school123");
+        controller.addUser("john", "abc", User.Role.STUDENT);
         controller.login();
     }
 
     ArrayList<User> users = new ArrayList<>();
     Scanner sc = new Scanner(System.in);
 
-    public void addUser(String username, String password, User.Role role, String email, String schoolId) {
+    public void addUser(String username, String password, User.Role role) {
         //User.Role defaultRole = User.Role.STUDENT;
-        String userId = username;
-        User newUser = new User(userId, username, password, role, email, schoolId);
+        User newUser = new User(username, password, role);
         users.add(newUser);
     }
 
@@ -32,7 +31,7 @@ public class Controller {
 
     public void login(){
         System.out.println("Enter Username: ");
-         String username = sc.nextLine();
+        String username = sc.nextLine();
         System.out.println("Enter Password: ");
         String password = sc.nextLine();
         if (validateLogin(username, password)){
