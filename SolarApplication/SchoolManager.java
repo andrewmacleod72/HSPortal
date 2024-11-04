@@ -1,9 +1,8 @@
 public class SchoolManager extends User {
 
-
-    public SchoolManager(String username, String password, String email, String schoolId) {
-        super(username, password, email);
-        this.schoolId = schoolId;
+    public SchoolManager(String userId, String username, String password, String email, String schoolId) {
+        // Call the constructor of the superclass (User) with the necessary parameters
+        super(userId, username, password, Role.MANAGER, email, schoolId);
     }
 
     public __ createSubject() {
