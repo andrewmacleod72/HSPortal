@@ -6,7 +6,7 @@ Hostname: devweb2024.cis.strath.ac.uk
 
 
 
-CREATE TABLE models.SchoolManager(
+CREATE TABLE SchoolManager(
     SchoolID INT NOT NULL AUTO_INCREMENT, 
     Address VARCHAR(255),
     PhoneNumber INT,
@@ -26,27 +26,27 @@ CREATE TABLE models.SchoolManager(
     Password VARCHAR(70) NOT NULL,
     SchoolID INT, 
     PRIMARY KEY(UserID),
-    FOREIGN KEY (SchoolID) REFERENCES models.SchoolManager(SchoolID)
+    FOREIGN KEY (SchoolID) REFERENCES SchoolManager(SchoolID)
 );
 
-CREATE TABLE models.Student (
+CREATE TABLE Student (
     StudentID INT NOT NULL,
     SchoolYear VARCHAR(2) NOT NULL, 
     CertificateQualified BOOLEAN NOT NULL,
     SchoolID INT NOT NULL,
     PRIMARY KEY (StudentID),
     FOREIGN KEY (StudentID) REFERENCES User(UserID),
-    FOREIGN KEY (SchoolID) REFERENCES models.SchoolManager(SchoolID)
+    FOREIGN KEY (SchoolID) REFERENCES SchoolManager(SchoolID)
 );
 
 
-CREATE TABLE models.Teacher (
+CREATE TABLE Teacher (
     TeacherID INT NOT NULL,
     DOB DATE,
     SchoolID INT NOT NULL,
     PRIMARY KEY (TeacherID),
     FOREIGN KEY (TeacherID) REFERENCES User(UserID),
-    FOREIGN KEY (SchoolID) REFERENCES models.SchoolManager(SchoolID)
+    FOREIGN KEY (SchoolID) REFERENCES SchoolManager(SchoolID)
 );
 
 CREATE TABLE Subject (
@@ -57,7 +57,7 @@ CREATE TABLE Subject (
     CoreSubect BOOLEAN NOT NULL,
     SchoolID INT,
     PRIMARY KEY (SubjectID),
-    FOREIGN KEY (SchoolID) REFERENCES models.SchoolManager(SchoolID)
+    FOREIGN KEY (SchoolID) REFERENCES SchoolManager(SchoolID)
 );
 
 
@@ -70,7 +70,7 @@ CREATE TABLE TeachingMaterial (
     subjectID INT,
     PRIMARY KEY (MaterialID),
      FOREIGN KEY (SubjectID) REFERENCES Subject(SubjectID),
-    FOREIGN KEY (TeacherID) REFERENCES models.Teacher(TeacherID)
+    FOREIGN KEY (TeacherID) REFERENCES Teacher(TeacherID)
 );
 
 CREATE TABLE TeacherSubject (
@@ -80,7 +80,7 @@ CREATE TABLE TeacherSubject (
     subjectID INT,
     PRIMARY KEY (TeacherSubjectID),
      FOREIGN KEY (SubjectID) REFERENCES Subject(SubjectID),
-    FOREIGN KEY (TeacherID) REFERENCES models.Teacher(TeacherID)
+    FOREIGN KEY (TeacherID) REFERENCES Teacher(TeacherID)
 );
 
 CREATE TABLE Attendance (
@@ -91,7 +91,7 @@ CREATE TABLE Attendance (
     subjectID INT,
     PRIMARY KEY (AttendanceID),
      FOREIGN KEY (SubjectID) REFERENCES Subject(SubjectID),
-    FOREIGN KEY (StudentID) REFERENCES models.Student(StudentID)
+    FOREIGN KEY (StudentID) REFERENCES Student(StudentID)
 );
 
 CREATE TABLE Curriculum (
@@ -102,7 +102,7 @@ CREATE TABLE Curriculum (
     subjectID INT,
     PRIMARY KEY ( CurriculumID),
      FOREIGN KEY (SubjectID) REFERENCES Subject(SubjectID),
-    FOREIGN KEY (StudentID) REFERENCES models.Student(StudentID)
+    FOREIGN KEY (StudentID) REFERENCES Student(StudentID)
 );
 
 CREATE TABLE ExamSeries(
@@ -120,5 +120,5 @@ CREATE TABLE ExamRecord(
     MarksEarned INT NOT NULL,
     StudentID INT,
     PRIMARY KEY ( ExamRecordID),
-     FOREIGN KEY ( StudentID ) REFERENCES  models.Student( StudentID )
+     FOREIGN KEY ( StudentID ) REFERENCES Student( StudentID )
 );
