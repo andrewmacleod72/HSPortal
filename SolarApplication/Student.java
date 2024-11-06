@@ -4,11 +4,12 @@ public class Student extends User {
     private String firstname;
     private String lastname;
 
-    public Student(String userId, String username, String password, Role role, String email, String schoolId, String firstname, String lastname) {
-        super(userId, username, password, role, email, schoolId);
+    public Student(String userId, String password, Role role, String email, String schoolId, String firstname, String lastname) {
+        super(userId, password, email, schoolId, Role.STUDENT);
         this.studentID = userId;
         this.firstname = firstname;
         this.lastname = lastname;
+
     }
 
     public String getStudentID() {
@@ -31,29 +32,30 @@ public class Student extends User {
         this.lastname = lastname;
     }
 
-    public __ viewCurriculum() {
+    /*
+        public __ viewCurriculum() {
 
-    }
+        }
 
-    public __ recordAttendance(String subjectId) {
+        public __ recordAttendance(String subjectId) {
 
-    }
+        }
 
-    public __ downloadMaterials(String subjectId) {
+        public __ downloadMaterials(String subjectId) {
 
-    }
+        }
 
-    public __ checkCertQualifications() {
+        public __ checkCertQualifications() {
 
 
-    }
+        }
 
-    public __ chooseSubjects() {
+        public __ chooseSubjects() {
 
-    }
+        }
 
-    public __ viewMeritsAndDemerits() {
+        public __ viewMeritsAndDemerits() {
 
-    }
-
+        }
+    */
 }
