@@ -48,7 +48,7 @@ As a school manager I want to be able to set the pass mark and maximum mark for 
 
 As a school manager I want to be able to set the required number of passed subjects so I can determine if the student has qualified for a certificate.  
 
-As a school manager I want to be able to create student accounts for the academic year with the Student ID as a username, including details such as their name, email, date of birth and a default password that is also their date of birth, so that they can view all material and their curriculum details.  
+As a school manager I want to be able to create student accounts for the academic year with the Student ID as a username, including details such as their name, email, date of birth and a default password that is also their date of birth, so that they can view all material and their curriculum details.
 
 As a school manager I want to be able to view student’s current curriculum so that I can view what classes they are enrolled in.  
 

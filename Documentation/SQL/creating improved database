@@ -120,5 +120,5 @@ CREATE TABLE ExamRecord(
     MarksEarned INT NOT NULL,
     StudentID INT,
     PRIMARY KEY ( ExamRecordID),
-     FOREIGN KEY ( StudentID ) REFERENCES  Student( StudentID )
+     FOREIGN KEY ( StudentID ) REFERENCES Student( StudentID )
 );
