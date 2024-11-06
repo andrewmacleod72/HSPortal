@@ -1,8 +1,12 @@
 //Imports
-import java.sql.*;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
 
 public class DbConnect {
     private static Connection mysqlConn = null;
+
     static {
         String url = "jdbc:mysql://devweb2024.cis.strath.ac.uk/";
         String dbName = "kbb22155";
@@ -15,7 +19,9 @@ public class DbConnect {
         } catch (ClassNotFoundException | SQLException e) {
             e.printStackTrace();
         }
-    } public static Connection getMysqlConnection() {
+    }
+
+    public static Connection getMysqlConnection() {
         return mysqlConn;
     }
 }
