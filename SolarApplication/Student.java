@@ -1,14 +1,35 @@
 public class Student extends User {
 
-    String studentID;
-    String firstname;
-    String lastname;
-    String email;
+    private String studentID;
+    private String firstname;
+    private String lastname;
 
-    public Student(String username, String password, Role role) {
-        super(username, password, role);
+    public Student(String userId, String username, String password, Role role, String email, String schoolId, String firstname, String lastname) {
+        super(userId, username, password, role, email, schoolId);
+        this.studentID = userId;
+        this.firstname = firstname;
+        this.lastname = lastname;
     }
 
+    public String getStudentID() {
+        return studentID;
+    }
+
+    public String getFirstname() {
+        return firstname;
+    }
+
+    public String getLastname() {
+        return lastname;
+    }
+
+    public void setFirstname(String firstname) {
+        this.firstname = firstname;
+    }
+
+    public void setLastname(String lastname) {
+        this.lastname = lastname;
+    }
 
     public __ viewCurriculum() {
 
@@ -26,6 +47,7 @@ public class Student extends User {
 
 
     }
+
     public __ chooseSubjects() {
 
     }
