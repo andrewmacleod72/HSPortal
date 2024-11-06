@@ -5,25 +5,21 @@ import java.sql.*;
 
 public class Controller {
 
-    static Connection sqlConn = DbConnect.getMysqlConnection(); // database connection
+    static Connection sqlConn = DbConnect.getMysqlConnection(); // database connection (possibly not needed)
 
     ArrayList<User> users = new ArrayList<>();
     Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
-
         Controller controller = new Controller();
-//        controller.addUser("john", "abc", User.Role.STUDENT, "john@example.com", "school123");
-//        controller.login();
-        controller.testDB();
+        controller.testDB(); // tests connection
         //test data = username: "jconsidine22", password: "Albatros09"
-        controller.login();
+        controller.login(); //enter login details, compared to databse.
+        //User currentUser = new User("user123", "password123", "temp@example.com", "school123", User.Role.STUDENT);
     }
 
     public void addUser(String userId, String password, User.Role role, String email, String schoolId, String firstName, String lastName, String schoolName, String status, String phoneNumber, String address, int maxOptional, String subjectsPassedReq, int minOptional) {
-
         User baseUser = new User(userId, password, email, schoolId, role);
-
         User newUser;
         switch (role) {
             case STUDENT:
