@@ -4,7 +4,7 @@ import java.sql.*;
 public class DbConnect {
     private static Connection mysqlConn = null;
     static {
-        String url = "devweb2024.cis.strath.ac.uk";
+        String url = "jdbc:mysql://devweb2024.cis.strath.ac.uk/";
         String dbName = "kbb22155";
         String user = "kbb22155";
         String password = "eihoPe7oot2h";
