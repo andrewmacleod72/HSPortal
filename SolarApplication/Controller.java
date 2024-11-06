@@ -1,45 +1,35 @@
 //Imports
-import java.sql.*;
 import java.util.Scanner;
 import java.util.ArrayList;
+import java.sql.*;
 
 public class Controller {
 
     public static void main(String[] args) {
 
         Controller controller = new Controller();
-        //controller.addUser("john", "abc", User.Role.STUDENT);
-        //controller.login();
-        controller.authenticateUser("jconsidine22", "Albatros09");
+//        controller.addUser("john", "abc", User.Role.STUDENT, "john@example.com", "school123");
+//        controller.login();
+        controller.testDB();
     }
 
     ArrayList<User> users = new ArrayList<>();
     Scanner sc = new Scanner(System.in);
 
-    public boolean authenticateUser(String username, String password) {
-        String query = "SELECT * FROM Users WHERE Username = ? AND Password = ?";
-
-        try (
-                Connection connection = DbConnect.getMysqlConnection();
-                PreparedStatement preparedStatement = connection.prepareStatement(query)
-        ) {
-            preparedStatement.setString(1, username);
-            preparedStatement.setString(2, password);
-
-            try (ResultSet resultSet = preparedStatement.executeQuery()) {
-                return resultSet.next();
-            }
-        } catch (SQLException e) {
-            System.err.println("Error during user authentication: " + e.getMessage());
-            e.printStackTrace();
-            return false;
-        }
+    public void addUser(String username, String password, User.Role role, String email, String schoolId) {
+        //User.Role defaultRole = User.Role.STUDENT;
+        String userId = username;
+        User newUser = new User(userId, username, password, role, email, schoolId);
+        users.add(newUser);
     }
 
-    public void addUser(String username, String password, User.Role role) {
-        //User.Role defaultRole = User.Role.STUDENT;
-        User newUser = new User(username, password, role);
-        users.add(newUser);
+    public void testDB() {
+        Connection conn = DbConnect.getMysqlConnection();
+        if (conn != null) {
+            System.out.println("Connection test passed.");
+        } else {
+            System.out.println("Connection test failed.");
+        }
     }
 
     public User findUser(String username) {
@@ -51,12 +41,12 @@ public class Controller {
         return null;
     }
 
-    public void login(){
+    public void login() {
         System.out.println("Enter Username: ");
         String username = sc.nextLine();
         System.out.println("Enter Password: ");
         String password = sc.nextLine();
-        if (validateLogin(username, password)){
+        if (validateLogin(username, password)) {
             System.out.println("You are logged in!");
             //CAll function that displays correct gui for corresponding role.
         } else {
