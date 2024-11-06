@@ -1,26 +1,17 @@
 public class User {
 
-    private String userId;
-    private String username;
+    private String userId;         // This will serve as both userId and username
     private String encryptedPassword;
-    private Role role;
     private String email;
     private String schoolId;
+    private Role role;
 
-    public User(String userId, String username, String password, Role role, String email, String schoolId) {
+    public User(String userId, String password, String email, String schoolId, Role role) {
         this.userId = userId;
-        this.username = username;
         this.encryptedPassword = HashPassword.hash(password);
-        this.role = role;
         this.email = email;
         this.schoolId = schoolId;
-    }
-
-    public enum Role {
-        ADMIN,
-        MANAGER,
-        TEACHER,
-        STUDENT
+        this.role = role;
     }
 
     public String getUserId() {
@@ -31,15 +22,7 @@ public class User {
         this.userId = userId;
     }
 
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public String getPassword() {
+    public String getHashedPassword() {
         return encryptedPassword;
     }
 
@@ -69,5 +52,12 @@ public class User {
 
     public void setSchoolId(String schoolId) {
         this.schoolId = schoolId;
+    }
+
+    public enum Role {
+        ADMIN,
+        MANAGER,
+        TEACHER,
+        STUDENT
     }
 }
