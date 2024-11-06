@@ -5,12 +5,13 @@ import java.sql.*;
 
 public class Controller {
 
-    public static void main(String[] args) {
+    static Connection sqlConn = DbConnect.getMysqlConnection(); // database connection
 
+    public static void main(String[] args) {
         Controller controller = new Controller();
-//        controller.addUser("john", "abc", User.Role.STUDENT, "john@example.com", "school123");
-//        controller.login();
         controller.testDB();
+        //test data = username: "jconsidine22", password: "Albatros09"
+        controller.login();
     }
 
     ArrayList<User> users = new ArrayList<>();
@@ -48,6 +49,7 @@ public class Controller {
         String password = sc.nextLine();
         if (validateLogin(username, password)) {
             System.out.println("You are logged in!");
+            String query = "SELECT * FROM User WHERE username = ";
             //CAll function that displays correct gui for corresponding role.
         } else {
             System.out.println("Invalid username or password!");
@@ -55,10 +57,17 @@ public class Controller {
     }
 
     public boolean validateLogin(String username, String password) {
-        User user = findUser(username);
-        if (user != null && HashPassword.hash(password).equals(user.getPassword())) { // Hash entered password for comparison
-            return true;
+        String query = "SELECT * FROM User WHERE username =? AND password = ?";
+        try (Connection sqlConn = DbConnect.getMysqlConnection();
+             PreparedStatement preparedStatement = sqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, username);
+            preparedStatement.setString(2, password);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                return resultSet.next();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
         }
-        return false;
     }
 }
