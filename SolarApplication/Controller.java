@@ -1,9 +1,13 @@
 //Imports
-import java.util.Scanner;
+
+import java.sql.Connection;
 import java.util.ArrayList;
-import java.sql.*;
+import java.util.Scanner;
 
 public class Controller {
+
+    ArrayList<User> users = new ArrayList<>();
+    Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
 
@@ -12,9 +16,6 @@ public class Controller {
 //        controller.login();
         controller.testDB();
     }
-
-    ArrayList<User> users = new ArrayList<>();
-    Scanner sc = new Scanner(System.in);
 
     public void addUser(String userId, String password, User.Role role, String email, String schoolId, String firstName, String lastName, String schoolName, String status, String phoneNumber, String address, int maxOptional, String subjectsPassedReq, int minOptional) {
 
@@ -81,9 +82,7 @@ public class Controller {
 
     public boolean validateLogin(String username, String password) {
         User user = findUser(username);
-        if (user != null && HashPassword.hash(password).equals(user.getPassword())) { // Hash entered password for comparison
-            return true;
-        }
-        return false;
+        // Hash entered password for comparison
+        return user != null && HashPassword.hash(password).equals(user.getHashedPassword());
     }
 }

@@ -1,6 +1,6 @@
 public class Student extends User {
 
-    private String studentID;
+    private final String studentID;
     private String firstname;
     private String lastname;
 
@@ -20,12 +20,12 @@ public class Student extends User {
         return firstname;
     }
 
-    public String getLastname() {
-        return lastname;
-    }
-
     public void setFirstname(String firstname) {
         this.firstname = firstname;
+    }
+
+    public String getLastname() {
+        return lastname;
     }
 
     public void setLastname(String lastname) {
