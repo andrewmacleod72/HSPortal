@@ -7,6 +7,9 @@ public class Controller {
 
     static Connection sqlConn = DbConnect.getMysqlConnection(); // database connection
 
+    ArrayList<User> users = new ArrayList<>();
+    Scanner sc = new Scanner(System.in);
+
     public static void main(String[] args) {
 
         Controller controller = new Controller();
