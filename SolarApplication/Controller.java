@@ -5,16 +5,18 @@ import java.sql.*;
 
 public class Controller {
 
-    static Connection sqlConn = DbConnect.getMysqlConnection(); // database connection (possibly not needed)
+    //static Connection sqlConn = DbConnect.getMysqlConnection(); // database connection (possibly not needed)
 
     ArrayList<User> users = new ArrayList<>();
     Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
-        Controller controller = new Controller();
-        controller.testDB(); // tests connection
+        //LoginScreen gui1 = new LoginScreen();
+        StudentScreen gui = new StudentScreen();
+       // Controller controller = new Controller();
+      //  controller.testDB(); // tests connection
         //test data = username: "jconsidine22", password: "Albatros09"
-        controller.login(); //enter login details, compared to databse.
+      //  controller.login(); //enter login details, compared to databse.
         //User currentUser = new User("user123", "password123", "temp@example.com", "school123", User.Role.STUDENT);
     }
 
