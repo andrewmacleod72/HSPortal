@@ -26,6 +26,8 @@ public abstract class UserScreen extends GUI{
 
         mainPanel = new JPanel();
         mainPanel.setBackground(Color.decode("#E3F2FD"));
+        mainPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+
         mainPanel.setLayout(null);
 
         frame.add(mainPanel, BorderLayout.CENTER);
@@ -44,17 +46,19 @@ public abstract class UserScreen extends GUI{
         JLabel imageLabel = new JLabel();
         imageLabel.setIcon(image);
 
-        // Set background color in case image fails to load
+
         imageLabel.setOpaque(true);
         imageLabel.setBackground(Color.GRAY);
 
-        // Check if the image loaded successfully
+
         if (image.getIconWidth() == -1) {
             imageLabel.setText("Image not found");
             imageLabel.setHorizontalAlignment(JLabel.CENTER);
             imageLabel.setVerticalAlignment(JLabel.CENTER);
         }
         imageLabel.setBounds(25, 1, 250, 250);
+        imageLabel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+
         leftPanel.add(imageLabel);
         leftPanel.revalidate();
         leftPanel.repaint();

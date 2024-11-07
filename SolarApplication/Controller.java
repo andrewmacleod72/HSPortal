@@ -11,8 +11,8 @@ public class Controller {
     Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
-        //LoginScreen gui1 = new LoginScreen();
-        StudentScreen gui = new StudentScreen();
+        LoginScreen gui1 = new LoginScreen();
+       // StudentScreen gui = new StudentScreen();
        // Controller controller = new Controller();
       //  controller.testDB(); // tests connection
         //test data = username: "jconsidine22", password: "Albatros09"
