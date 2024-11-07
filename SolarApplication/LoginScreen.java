@@ -1,4 +1,5 @@
 import javax.swing.*;
+import javax.swing.border.Border;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -38,12 +39,38 @@ JPanel foregroundP, backgroundP,logoPanel;
 
 
 
-        ImageIcon image = new ImageIcon("SolarApplication/images/STARLOGO-nobackground.png");
+
+        ImageIcon image = new ImageIcon("SolarApplication/images/starlogo.png");
         JLabel imageLabel = new JLabel();
         imageLabel.setIcon(image);
-        imageLabel.setBounds(150, 110, 200, 100);
-        logoPanel.add(imageLabel);
+        imageLabel.setBounds(80, 150, 600, 250);
 
+        logoPanel.add(imageLabel);
+        logoPanel.revalidate();
+        logoPanel.repaint();
+
+
+        /*
+        ImageIcon image2 = new ImageIcon("SolarApplication/images/loginBackground.png");
+        JLabel imageLabel2 = new JLabel();
+        imageLabel2.setIcon(image);
+        imageLabel2.setBounds(1, 1, 600, 250);
+
+        backgroundP.add(imageLabel2);
+        backgroundP.revalidate();
+        backgroundP.repaint();
+
+         */
+
+        Border topBorder = BorderFactory.createMatteBorder(5, 0, 0, 0, Color.RED); // Only top border
+        Border leftBorder = BorderFactory.createMatteBorder(0, 5, 0, 0, Color.GREEN); // Only left border
+        Border bottomBorder = BorderFactory.createMatteBorder(0, 0, 5, 0, Color.BLUE); // Only bottom border
+
+        // Combine borders using CompoundBorder
+        Border compoundBorder = BorderFactory.createCompoundBorder(topBorder, leftBorder);
+        compoundBorder = BorderFactory.createCompoundBorder(compoundBorder, bottomBorder);
+
+        foregroundP.setBorder(compoundBorder);
 
 
         frame.add(logoPanel);
@@ -71,6 +98,8 @@ JPanel foregroundP, backgroundP,logoPanel;
                 @Override
                 public void actionPerformed(ActionEvent e) {
                     boolean valid = true;
+                    boolean correctUsername = false;
+                    boolean correctPassword = false;
                     //clears the previous label
                     if (!Objects.equals(label.getText(), "")) {
                         foregroundP.remove(label);
@@ -103,9 +132,46 @@ JPanel foregroundP, backgroundP,logoPanel;
                     foregroundP.revalidate();
                     foregroundP.repaint();
                     if (valid) {
-                        controller.handleLogin(username, password);
-                        frame.dispose();
+                        correctUsername = controller.validate_username(username);
+                        correctPassword = controller.validate_password(password);
+                        if (!correctUsername) {
+                            if (!Objects.equals(label.getText(), "")) {
+                                foregroundP.remove(label);
+                            }
+
+                            if (!Objects.equals(label2.getText(), "")) {
+                                foregroundP.remove(label2);
+                            }
+                            label.setText("Your username is incorrect");
+                            foregroundP.add(label);
+                        } else if (!correctPassword) {
+
+                            if (!Objects.equals(label.getText(), "")) {
+                                foregroundP.remove(label);
+                            }
+
+                            if (!Objects.equals(label2.getText(), "")) {
+                                foregroundP.remove(label2);
+                            }
+
+
+                            label.setText("Your password is incorrect");
+                            foregroundP.add(label);
+                        }
+
+                        if (correctUsername && correctPassword) {
+                            controller.handleLogin(username, password);
+                            frame.dispose();
+                        }
+
+
+
+
                     }
+
+
+
+
                 }
 
             });
@@ -123,6 +189,8 @@ JPanel foregroundP, backgroundP,logoPanel;
         foregroundP.add(label);
 
         /*
+
+
         JLabel label2 = new JLabel("Enter Password");
         label2.setBounds(50, 300, 250, 30);
         label2.setFont(new Font("Arial", Font.BOLD, 40));
@@ -140,7 +208,7 @@ JPanel foregroundP, backgroundP,logoPanel;
         usernameField = new JTextField("Enter your username");
         usernameField.setForeground(Color.GRAY);
         foregroundP.add(usernameField);
-        usernameField.setBounds(50, 200, 250, 30);
+        usernameField.setBounds(50, 200, 250, 50);
 
 
         usernameField.addFocusListener(new FocusAdapter() {
@@ -175,17 +243,16 @@ JPanel foregroundP, backgroundP,logoPanel;
         }
 
         passwordField = new JPasswordField("");
-        passwordField.setBounds(50, 300, 250, 30); // Position and size of the input box
-        passwordField.setForeground(Color.GRAY); // Set the text color of the placeholder
+        passwordField.setBounds(50, 300, 250, 50);
+        passwordField.setForeground(Color.GRAY);
         foregroundP.add(passwordField);
 
-        // Add focus listener to handle placeholder text for password field
         passwordField.addFocusListener(new FocusAdapter() {
             @Override
             public void focusGained(FocusEvent e) {
                 if (String.valueOf(passwordField.getText()).equals("")) {
                     passwordField.setText("");
-                    passwordField.setForeground(Color.BLACK); // Set text color to black when user starts typing
+                    passwordField.setForeground(Color.BLACK);
                 }
             }
 
@@ -193,7 +260,7 @@ JPanel foregroundP, backgroundP,logoPanel;
             public void focusLost(FocusEvent e) {
                 if (String.valueOf(passwordField.getText()).isEmpty()) {
                     passwordField.setText("Enter your password");
-                    passwordField.setForeground(Color.GRAY); // Set text color to gray when placeholder is shown
+                    passwordField.setForeground(Color.GRAY);
                 }
             }
         });
@@ -221,3 +288,4 @@ JPanel foregroundP, backgroundP,logoPanel;
     }
 
     }
+

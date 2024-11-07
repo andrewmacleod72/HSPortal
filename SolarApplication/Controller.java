@@ -16,6 +16,7 @@ public class Controller {
 
        Controller controller = new Controller();
        LoginScreen gui1 = new LoginScreen(controller);
+       // ManagerScreen gui = new ManagerScreen();
         //StudentScreen gui = new StudentScreen();
       //  controller.testDB(); // tests connection
         //test data = username: "jconsidine22", password: "Albatros09"
@@ -24,12 +25,24 @@ public class Controller {
     }
 
     //function gets called in the login screen GUI
+    //returns false if login was unsuccessful or true if it was successful
+
+
     public void handleLogin(String username, String password) {
-        this.username = username;
+        StudentScreen s = new StudentScreen();
+    }
+    public boolean validate_password(String password) {
         this.password = password;
-        System.out.println("Received! " + username + ", " + password);
+        //testing
+        return password.equals("password");
 
+    }
 
+    public boolean validate_username(String username) {
+        this.username = username;
+        //testing
+        return username.equals("Bob");
+    }
         //validate all details using database calls below...
 
         /*pseudocode :
@@ -39,8 +52,7 @@ public class Controller {
             TeacherScreen gui = new TeacherScreen(PASS DATABASE INFO);
         } else if ....
          */
-        StudentScreen gui = new StudentScreen();
-    }
+
 
     public void addUser(String userId, String password, User.Role role, String email, String schoolId, String firstName, String lastName, String schoolName, String status, String phoneNumber, String address, int maxOptional, String subjectsPassedReq, int minOptional) {
         User baseUser = new User(userId, password, email, schoolId, role);
