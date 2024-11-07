@@ -5,7 +5,9 @@ public class StudentScreen extends UserScreen {
     private JButton accountDetails, viewSubjects, amendCurriculum, logOut;
     public StudentScreen(){
         super();
+
         add_buttons();
+
 
     }
 

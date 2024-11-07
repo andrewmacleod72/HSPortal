@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.sql.*;
 
 public class Controller {
+    private String username, password;
 
     //static Connection sqlConn = DbConnect.getMysqlConnection(); // database connection (possibly not needed)
 
@@ -11,13 +12,34 @@ public class Controller {
     Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
-        LoginScreen gui1 = new LoginScreen();
-       // StudentScreen gui = new StudentScreen();
-       // Controller controller = new Controller();
+
+
+       Controller controller = new Controller();
+       LoginScreen gui1 = new LoginScreen(controller);
+        //StudentScreen gui = new StudentScreen();
       //  controller.testDB(); // tests connection
         //test data = username: "jconsidine22", password: "Albatros09"
       //  controller.login(); //enter login details, compared to databse.
         //User currentUser = new User("user123", "password123", "temp@example.com", "school123", User.Role.STUDENT);
+    }
+
+    //function gets called in the login screen GUI
+    public void handleLogin(String username, String password) {
+        this.username = username;
+        this.password = password;
+        System.out.println("Received! " + username + ", " + password);
+
+
+        //validate all details using database calls below...
+
+        /*pseudocode :
+        if (user.type = student) {
+            StudentScreen gui = new StudentScreen(PASS DATABASE INFO);
+        } else if (user.type = teacher) {
+            TeacherScreen gui = new TeacherScreen(PASS DATABASE INFO);
+        } else if ....
+         */
+        StudentScreen gui = new StudentScreen();
     }
 
     public void addUser(String userId, String password, User.Role role, String email, String schoolId, String firstName, String lastName, String schoolName, String status, String phoneNumber, String address, int maxOptional, String subjectsPassedReq, int minOptional) {

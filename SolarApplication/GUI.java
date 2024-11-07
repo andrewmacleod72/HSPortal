@@ -9,6 +9,8 @@ public class GUI {
     protected JLabel outputLabel, memoryLabel;
     protected JFrame frame;
 
+    protected Controller controller;
+
     protected Dimension return_screenSize() {
         return Toolkit.getDefaultToolkit().getScreenSize();
     }

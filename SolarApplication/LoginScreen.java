@@ -1,17 +1,22 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.io.File;
 import java.io.IOException;
+import java.util.Objects;
 
 public class LoginScreen extends GUI {
 JPanel foregroundP, backgroundP,logoPanel;
+    String username, password;
     protected JPanel centralPanel, backgroundPanel;
     private JTextField usernameField, passwordField;
     private JButton signInButton, forgotButton;
-    public LoginScreen(){
+    public LoginScreen(Controller controller){
         super();
+        this.controller = controller;
         System.out.println("LOGIN SCREEN CREATED");
         int screenWidth = return_screenSize().width;
         int screenHeight = return_screenSize().height;
@@ -32,15 +37,12 @@ JPanel foregroundP, backgroundP,logoPanel;
         logoPanel.setBounds(600, 100, 700, 600);
 
 
-        /*
+
         ImageIcon image = new ImageIcon("SolarApplication/images/STARLOGO-nobackground.png");
         JLabel imageLabel = new JLabel();
         imageLabel.setIcon(image);
         imageLabel.setBounds(150, 110, 200, 100);
         logoPanel.add(imageLabel);
-
-         */
-
 
 
 
@@ -55,6 +57,61 @@ JPanel foregroundP, backgroundP,logoPanel;
         foregroundP.revalidate();
         foregroundP.repaint();
 
+        JLabel label = new JLabel("");
+        label.setBounds(50, 160, 300, 50);
+        label.setFont(new Font("Arial", Font.BOLD, 18));
+        label.setForeground(Color.decode("#D85461"));
+
+        JLabel label2 = new JLabel("");
+        label2.setBounds(50, 260, 300, 50);
+        label2.setFont(new Font("Arial", Font.BOLD, 18));
+        label2.setForeground(Color.decode("#D85461"));
+
+        signInButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    boolean valid = true;
+                    //clears the previous label
+                    if (!Objects.equals(label.getText(), "")) {
+                        foregroundP.remove(label);
+                    }
+
+                    if (!Objects.equals(label2.getText(), "")) {
+                        foregroundP.remove(label2);
+                    }
+
+
+                    username = usernameField.getText();
+                    if (username.isEmpty() || username.equals("Enter your username")) {
+                      label.setText("Enter your username");
+                        foregroundP.add(label);
+                        valid = false;
+                    } else {
+                        label.setText("Welcome, " + username);
+                        foregroundP.add(label);
+                    }
+
+                  password = passwordField.getText();
+                    if (password.isEmpty() || password.equals("Enter your password")) {
+                        label2.setText("Enter your password");
+                        foregroundP.add(label2);
+                        valid = false;
+                    } else {
+                        label2.setText("Password: " + password);
+                        foregroundP.add(label2);
+                    }
+                    foregroundP.revalidate();
+                    foregroundP.repaint();
+                    if (valid) {
+                        controller.handleLogin(username, password);
+                        frame.dispose();
+                    }
+                }
+
+            });
+
+
+
     }
 
 
@@ -64,6 +121,16 @@ JPanel foregroundP, backgroundP,logoPanel;
         label.setFont(new Font("Arial", Font.BOLD, 40));
         label.setForeground(Color.decode("#FFFFFF"));
         foregroundP.add(label);
+
+        /*
+        JLabel label2 = new JLabel("Enter Password");
+        label2.setBounds(50, 300, 250, 30);
+        label2.setFont(new Font("Arial", Font.BOLD, 40));
+        label2.setForeground(Color.GRAY);
+        foregroundP.add(label2);
+
+         */
+
     }
 
 
@@ -71,7 +138,7 @@ JPanel foregroundP, backgroundP,logoPanel;
 
 
         usernameField = new JTextField("Enter your username");
-        usernameField.setForeground(Color.GRAY); //Placeholder colour
+        usernameField.setForeground(Color.GRAY);
         foregroundP.add(usernameField);
         usernameField.setBounds(50, 200, 250, 30);
 
@@ -81,7 +148,7 @@ JPanel foregroundP, backgroundP,logoPanel;
             public void focusGained(FocusEvent e) {
                 if (usernameField.getText().equals("Enter your username")) {
                     usernameField.setText("");
-                    usernameField.setForeground(Color.BLACK); // Set text color to black when user starts typing
+                    usernameField.setForeground(Color.BLACK);
                 }
             }
 
@@ -89,10 +156,23 @@ JPanel foregroundP, backgroundP,logoPanel;
             public void focusLost(FocusEvent e) {
                 if (usernameField.getText().isEmpty()) {
                     usernameField.setText("Enter your username");
-                    usernameField.setForeground(Color.GRAY); // Set text color to gray when placeholder is shown
+                    usernameField.setForeground(Color.GRAY);
                 }
             }
+
+
         });
+
+        String username = usernameField.getText();
+
+        // Check that the field is not empty and does not contain the placeholder
+        if (!username.isEmpty() && !username.equals("Enter your username")) {
+           //valid
+            System.out.println(username);
+        } else {
+
+            System.out.println("Username cannot be empty.");
+        }
 
         passwordField = new JPasswordField("");
         passwordField.setBounds(50, 300, 250, 30); // Position and size of the input box
@@ -131,7 +211,7 @@ JPanel foregroundP, backgroundP,logoPanel;
         foregroundP.add(signInButton);
 
         forgotButton = new JButton("Forgot Password?");
-        forgotButton.setBounds(100, 500, 150,50);
+        forgotButton.setBounds(90, 500, 170,50);
         forgotButton.setFont(new Font("Inter", Font.PLAIN, 15));
         forgotButton.setOpaque(true);
         forgotButton.setBackground(Color.decode("#D85461"));
@@ -139,4 +219,5 @@ JPanel foregroundP, backgroundP,logoPanel;
         foregroundP.add(forgotButton);
 
     }
+
     }
