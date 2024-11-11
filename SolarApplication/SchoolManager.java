@@ -9,11 +9,11 @@ public class SchoolManager extends User {
     private String subjectsPassedReq;
     private int minOptional;
 
-    public SchoolManager(String userId, String password, String email, String schoolId,
+    public SchoolManager(int userId, String password, String email, String schoolId,
                          String schoolName, String status, String phoneNumber, String address,
                          int maxOptional, String subjectsPassedReq, int minOptional) {
         super(userId, password, email, schoolId, Role.MANAGER);
-        this.schoolId = userId;
+        this.schoolId = String.valueOf(userId);
         this.schoolName = schoolName;
         this.status = status;
         this.phoneNumber = phoneNumber;

@@ -46,7 +46,6 @@ public abstract class UserScreen extends GUI{
         JLabel imageLabel = new JLabel();
         imageLabel.setIcon(image);
 
-
         imageLabel.setOpaque(true);
         imageLabel.setBackground(Color.GRAY);
 
@@ -56,6 +55,8 @@ public abstract class UserScreen extends GUI{
             imageLabel.setHorizontalAlignment(JLabel.CENTER);
             imageLabel.setVerticalAlignment(JLabel.CENTER);
         }
+
+
         imageLabel.setBounds(25, 1, 250, 250);
         imageLabel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
 

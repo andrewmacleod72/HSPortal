@@ -1,12 +1,12 @@
 public class User {
 
-    private String userId;         // This will serve as both userId and username
+    private int userId;         // This will serve as both userId and username
     private String encryptedPassword;
     private String email;
     private String schoolId;
     private Role role;
 
-    public User(String userId, String password, String email, String schoolId, Role role) {
+    public User(int userId, String password, String email, String schoolId, Role role) {
         this.userId = userId;
         this.encryptedPassword = HashPassword.hash(password);
         this.email = email;
@@ -14,11 +14,11 @@ public class User {
         this.role = role;
     }
 
-    public String getUserId() {
+    public int getUserId() {
         return userId;
     }
 
-    public void setUserId(String userId) {
+    public void setUserId(int userId) {
         this.userId = userId;
     }
 

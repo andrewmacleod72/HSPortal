@@ -4,9 +4,9 @@ public class Student extends User {
     private String firstname;
     private String lastname;
 
-    public Student(String userId, String password, Role role, String email, String schoolId, String firstname, String lastname) {
+    public Student(int userId, String password, Role role, String email, String schoolId, String firstname, String lastname) {
         super(userId, password, email, schoolId, Role.STUDENT);
-        this.studentID = userId;
+        this.studentID = String.valueOf(userId);
         this.firstname = firstname;
         this.lastname = lastname;
 
