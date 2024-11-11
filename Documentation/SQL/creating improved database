@@ -75,7 +75,7 @@ CREATE TABLE TeachingMaterial (
 
 CREATE TABLE TeacherSubject (
     TeacherSubjectID INT NOT NULL AUTO_INCREMENT,
-   AcademicYear DATE,
+   AcademicYear YEAR,
     TeacherID INT,
     subjectID INT,
     PRIMARY KEY (TeacherSubjectID),
