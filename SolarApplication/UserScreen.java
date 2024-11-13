@@ -67,9 +67,6 @@ public abstract class UserScreen extends GUI{
 
 
     protected void add_labels(){
-
-
-
         outputLabel = new JLabel("USER SCREEN");
         outputLabel.setBounds(10,20,150,25);
         outputLabel.setFont(new Font("Arial", Font.PLAIN, 20));
@@ -80,7 +77,5 @@ public abstract class UserScreen extends GUI{
         memoryLabel.setForeground(Color.BLUE);
         mainPanel.add(memoryLabel);
     }
-
-
 
 }

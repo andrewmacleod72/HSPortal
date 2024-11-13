@@ -10,4 +10,6 @@ public class ManagerScreen extends UserScreen {
         topPanel.add(label);
     }
 
+
+
 }

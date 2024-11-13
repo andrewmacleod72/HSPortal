@@ -11,6 +11,7 @@ public class Controller {
 
     ArrayList<User> users = new ArrayList<>();
     Scanner sc = new Scanner(System.in);
+    static Student s;
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
@@ -19,11 +20,16 @@ public class Controller {
       // LoginScreen gui1 = new LoginScreen(controller);
        // ManagerScreen gui = new ManagerScreen();
             LoginScreen gui1 = new LoginScreen(controller);
-            //  StudentScreen gui = new StudentScreen();
+            System.out.println("Student object: " + s);
+
+           // StudentScreen sscreen = new StudentScreen(s);
+
+            //
 
       //  controller.testDB(); // tests connection
         //test data = username: "jconsidine22", password: "Albatros09"
       //  controller.login(); //enter login details, compared to databse.
+           // handleLogin("a","b");
         });
     }
 
@@ -31,9 +37,19 @@ public class Controller {
     //returns false if login was unsuccessful or true if it was successful
 
 
-    public void handleLogin(String username, String password) {
-        Student s = new Student(10000, "password123", User.Role.STUDENT, "example@email.com", "001" , "Joe", "Bob");
-        StudentScreen sscreen = new StudentScreen(s);
+    public static void handleLogin(String username, String password) {
+        SwingUtilities.invokeLater(() -> {
+            s = new Student(10000, "password123", User.Role.STUDENT, "example@email.com", "001" , "Joe", "Bob", 50, 20);
+            ArrayList<Subject> subjects = new ArrayList<>();
+            subjects.add(new Subject(444,true,"Maths", 100, 50, "100", false));
+            subjects.add(new Subject(555,true,"English", 100, 70, "100", false));
+            subjects.add(new Subject(472,false,"Computer Science", 100, 50, "100", true));
+            subjects.add(new Subject(100,false,"Physics", 100, 50, "100", false));
+            subjects.add(new Subject(100,false,"Physics", 100, 50, "100", false));
+            subjects.add(new Subject(100,false,"Physics", 100, 50, "100", false));
+
+            StudentScreen gui = new StudentScreen(s, subjects);
+        });
     }
     public boolean validate_password(String password) {
         this.password = password;
@@ -63,8 +79,15 @@ public class Controller {
         User newUser;
         switch (role) {
             case STUDENT:
+                /*
                 newUser = new Student(baseUser.getUserId(), password, baseUser.getRole(), baseUser.getEmail(),
                         baseUser.getSchoolId(), firstName, lastName);
+
+                 */
+
+                //TODO REMOVE
+                newUser = new Teacher(baseUser.getUserId(), password, role, baseUser.getEmail(),
+                        baseUser.getSchoolId(), "01-01-1980");
                 break;
 
             case TEACHER:

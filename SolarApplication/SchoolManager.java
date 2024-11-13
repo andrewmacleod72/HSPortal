@@ -154,6 +154,8 @@ public class SchoolManager extends User {
 
     public __ resetPassword() {
 
+
+
     }
 
     public __ checkApplicationStatus() {
