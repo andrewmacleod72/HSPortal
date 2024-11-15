@@ -202,15 +202,6 @@ public class StudentScreen extends UserScreen {
         amendCurriculum.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2)); // 1-point border
         leftPanel.add(amendCurriculum);
 
-        logOut = new JButton("Log Out");
-        logOut.setBounds(25, 630, 250,50);
-        logOut.setFont(new Font("Inter", Font.PLAIN, 20));
-        logOut.setOpaque(true);
-        logOut.setBackground(Color.decode("#D44646"));
-        logOut.setForeground(Color.decode("#FFFFFF"));
-        logOut.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2)); // 1-point border
-        leftPanel.add(logOut);
-
         viewSubjects.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -266,7 +257,7 @@ public class StudentScreen extends UserScreen {
                 }
             }
             curr_panel.add(textField);
-            }
+        }
 
             JButton editButton = new JButton("edit curriculum");
             editButton.setBounds(200, 380 + y, 100, 25);
@@ -287,10 +278,12 @@ public class StudentScreen extends UserScreen {
             outputLabel.setFont(new Font("Arial", Font.PLAIN, 12));
             curr_panel.add(outputLabel);
 
+
             outputLabel = new JLabel("Pending Change");
             outputLabel.setBounds(45, 365 + y, 300, 100);
             outputLabel.setFont(new Font("Arial", Font.PLAIN, 12));
             curr_panel.add(outputLabel);
+
 
 
             //just using these to generate some rectangle shapes to show colour
@@ -323,6 +316,14 @@ public class StudentScreen extends UserScreen {
             closeButton.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
             curr_panel.add(closeButton);
 
+        //TODO REMOVE ------------------------------------------------------------ //
+        textField = new JTextField("HELLO");
+        textField.setForeground(Color.BLACK);
+        textField.setEditable(false);
+        textField.setBounds(10, 630, 50, 40);
+        textField.setFont(new Font("Arial", Font.BOLD, 14));
+        curr_panel.add(textField);
+
         ArrayList<Subject> optional = new ArrayList<Subject>();
         optional.add(new Subject(200, false, "Business", 120, 50, "101", true));
         optional.add(new Subject(201, false, "Admin", 120, 50, "101", true));
@@ -352,12 +353,7 @@ public class StudentScreen extends UserScreen {
                        editClass.addActionListener(new ActionListener() {
                            @Override
                            public void actionPerformed(ActionEvent e) {
-                             replace[0] = edit_curric_screen(optional, subjects.get(finalI));
-                               if (replace[0] != null) {
-                                   System.out.println(replace[0].getSubject_name());
-                               } else {
-                                   System.out.println("REPLACE IS NULL");
-                               }
+                             edit_curric_screen(optional, subjects.get(finalI), curr_panel);
                            }
                        });
 
@@ -370,7 +366,7 @@ public class StudentScreen extends UserScreen {
         });
         }
 
-        private Subject edit_curric_screen(ArrayList<Subject> options, Subject replaced_class) {
+        private void edit_curric_screen(ArrayList<Subject> options, Subject replaced_class, JPanel prev_panel) {
             JFrame edit_frame = new JFrame("Optional subjects");
             edit_frame.setSize(500, 600);
             edit_frame.setVisible(true);
@@ -387,13 +383,14 @@ public class StudentScreen extends UserScreen {
             curr_panel.add(label);
 
 
-            final Subject[] s = new Subject[1];
+            final Subject[] new_subject = new Subject[1];
             for (int i = 0 ; i < options.size(); i++) {
                 JButton classChoice = new JButton(options.get(i).getSubject_name() + "   " + options.get(i).getSubject_id());
-                classChoice.setBounds(10, 100 + (50 * i), 250, 50);
+                classChoice.setBounds(10, 100 + (50 * i), 460, 50);
                 classChoice.setFont(new Font("Inter", Font.PLAIN, 20));
                 classChoice.setOpaque(true);
                 classChoice.setBackground(Color.decode("#686963"));
+                classChoice.setForeground(Color.decode("#FFFFFF"));
                 classChoice.setBorder(BorderFactory.createLineBorder(Color.white, 2));
                 curr_panel.add(classChoice);
 
@@ -401,8 +398,34 @@ public class StudentScreen extends UserScreen {
                 classChoice.addActionListener(new ActionListener() {
                     @Override
                     public void actionPerformed(ActionEvent e) {
-                       s[0] = options.get(finalI1);
+                       new_subject[0] = options.get(finalI1);
                        edit_frame.dispose();
+//
+                        for (Component comp : prev_panel.getComponents()) {
+                            if (comp instanceof JTextField) {
+                                JTextField tField = (JTextField) comp;
+                                if ((replaced_class.getSubject_name() + "          " + replaced_class.getSubject_id()).equals(tField.getText())) {
+                                    tField.setText(new_subject[0].getSubject_name() + "          " + new_subject[0].getSubject_id());
+                                    tField.setBackground(Color.decode("#D6C663"));
+                                    //TODO REMOVE FROM SUBJECTS ARRAYLIST
+                                    //DOUBLE CHECK IT MAKES SENSE TO REMOVE FROM SUBJECTS ARRAYLIST
+
+                                    //thank you intelliJ:
+                                    subjects.removeIf(s -> s.getSubject_id() == replaced_class.getSubject_id());
+                                    new_subject[0].setPending(true);
+                                    subjects.add(new_subject[0]);
+
+                                    //prev_panel.remove(tField);
+                                    prev_panel.repaint();
+                                    prev_panel.revalidate();
+                                    break;
+                                }
+                            }
+                        }
+
+                        //TODO REMOVE
+                        prev_panel.repaint();
+                        prev_panel.revalidate();
 
                     }
                 });
@@ -410,7 +433,7 @@ public class StudentScreen extends UserScreen {
             curr_panel.repaint();
             curr_panel.revalidate();
 
-            JButton cancel = new JButton("cancel");
+            JButton cancel = new JButton("go back");
             cancel.setBounds(10, 400, 250, 50);
             cancel.setFont(new Font("Inter", Font.PLAIN, 20));
             cancel.setOpaque(true);
@@ -420,11 +443,13 @@ public class StudentScreen extends UserScreen {
             cancel.setBorder(BorderFactory.createLineBorder(Color.white, 2));
             curr_panel.add(cancel);
 
+
             cancel.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
                    edit_frame.dispose();
                 }
+
             });
 
 

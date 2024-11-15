@@ -1,5 +1,8 @@
+import javax.naming.ldap.Control;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public abstract class UserScreen extends GUI{
     protected JPanel mainPanel, leftPanel, topPanel;
@@ -39,6 +42,8 @@ public abstract class UserScreen extends GUI{
 
         add_profile_image();
         add_labels();
+        exit_button();
+        logout_button();
     }
 
     protected void add_profile_image() {
@@ -76,6 +81,46 @@ public abstract class UserScreen extends GUI{
         memoryLabel.setBounds(10,40,150,25);
         memoryLabel.setForeground(Color.BLUE);
         mainPanel.add(memoryLabel);
+    }
+
+    protected void exit_button(){
+        JButton exitB = new JButton("exit");
+        exitB.setBounds(25,700,80,30);
+        exitB.setFont(new Font("Arial", Font.PLAIN, 16));
+        exitB.setOpaque(true);
+        exitB.setBackground(Color.decode("#D44646"));
+        exitB.setForeground(Color.decode("#FFFFFF"));
+        exitB.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2)); // 1-point border
+        leftPanel.add(exitB);
+
+        exitB.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                System.exit(0);
+            }
+
+        });
+    }
+
+    protected void logout_button(){
+        JButton logOut = new JButton("Log Out");
+        logOut.setBounds(25, 630, 250,50);
+        logOut.setFont(new Font("Inter", Font.PLAIN, 20));
+        logOut.setOpaque(true);
+        logOut.setBackground(Color.decode("#D44646"));
+        logOut.setForeground(Color.decode("#FFFFFF"));
+        logOut.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+        leftPanel.add(logOut);
+
+        logOut.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                frame.dispose();
+                String[] args = {};
+                Controller.main(args);
+            }
+
+        });
     }
 
 }
