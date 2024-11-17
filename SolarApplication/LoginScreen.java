@@ -170,8 +170,6 @@ JPanel foregroundP, backgroundP,logoPanel;
                     }
 
 
-
-
                 }
 
             });
