@@ -1,8 +1,5 @@
 //Imports
-
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
+import java.sql.*;
 
 public class DbConnect {
     private static Connection mysqlConn = null;
@@ -21,7 +18,75 @@ public class DbConnect {
         }
     }
 
+    public void initializeConnection() {
+        mysqlConn = getMysqlConnection();
+    }
+
+    public void closeConnection() {
+        try {
+            if (mysqlConn != null && !mysqlConn.isClosed()) {
+                mysqlConn.close();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public static Connection getMysqlConnection() {
         return mysqlConn;
     }
+
+    private boolean validate(String value, String query) {
+        try (Connection sqlConn = getMysqlConnection();
+             PreparedStatement preparedStatement = sqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, value);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                return resultSet.next();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public boolean validateUsername(String username) {
+        String query = "SELECT * FROM User WHERE username =?";
+        return validate(username, query);
+    }
+
+    public boolean validatePassword(String password) {
+        String query = "SELECT * FROM User WHERE password = ?";
+        return validate(password, query);
+    }
+
+    public String executeQuery(String query, String columnName) {
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query);
+             ResultSet resultSet = preparedStatement.executeQuery()) {
+
+            if (resultSet.next()) {
+                return resultSet.getString(columnName);
+            } else {
+                return null;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public String getAddress(String userID){
+        String query = "SELECT Address FROM User WHERE UserID = " + userID;
+        return executeQuery(query, "Address");
+    }
+
+    public String getEmail(String userID){
+        String query = "SELECT Email FROM User WHERE UserID = " + userID;
+        return executeQuery(query, "Email");
+    }
+
+    public String getSchoolID(String userID){
+        String query = "SELECT SchoolID FROM User WHERE UserID = " + userID;
+        return executeQuery(query, "SchoolID");
+    }
 }
+

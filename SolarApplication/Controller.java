@@ -8,14 +8,12 @@ import java.sql.*;
 
 public class Controller {
     private String username, password;
-    DbConnect database;
 
     //  static Connection sqlConn = DbConnect.getMysqlConnection(); // database connection (possibly not needed)
 
     ArrayList<User> users = new ArrayList<>();
     LoginScreen loginScreen;
     Scanner sc = new Scanner(System.in);
-    static Student s;
 
     public Controller(DbConnect database) {
         SwingUtilities.invokeLater(() -> {
@@ -182,7 +180,7 @@ public class Controller {
 
 
     public void testDB() {
-
+        Connection conn = DbConnect.getMysqlConnection();
         if (conn != null) {
             System.out.println("Connection test passed.");
         } else {
@@ -202,4 +200,3 @@ public class Controller {
     }
 
    */
-
