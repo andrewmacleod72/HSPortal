@@ -18,6 +18,20 @@ public class DbConnect {
         }
     }
 
+    public void initializeConnection() {
+        mysqlConn = getMysqlConnection();
+    }
+
+    public void closeConnection() {
+        try {
+            if (mysqlConn != null && !mysqlConn.isClosed()) {
+                mysqlConn.close();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public static Connection getMysqlConnection() {
         return mysqlConn;
     }
@@ -45,12 +59,12 @@ public class DbConnect {
         return validate(password, query);
     }
 
-    public String executeQuery(String query) {
-        try (Connection sqlConn = getMysqlConnection();
-             PreparedStatement preparedStatement = sqlConn.prepareStatement(query);
+    public String executeQuery(String query, String columnName) {
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query);
              ResultSet resultSet = preparedStatement.executeQuery()) {
+
             if (resultSet.next()) {
-                return resultSet.getString("UserName");
+                return resultSet.getString(columnName);
             } else {
                 return null;
             }
@@ -62,11 +76,17 @@ public class DbConnect {
 
     public String getAddress(String userID){
         String query = "SELECT Address FROM User WHERE UserID = " + userID;
-        return executeQuery(query);
+        return executeQuery(query, "Address");
     }
 
+    public String getEmail(String userID){
+        String query = "SELECT Email FROM User WHERE UserID = " + userID;
+        return executeQuery(query, "Email");
+    }
 
-
-
+    public String getSchoolID(String userID){
+        String query = "SELECT SchoolID FROM User WHERE UserID = " + userID;
+        return executeQuery(query, "SchoolID");
+    }
 }
 
