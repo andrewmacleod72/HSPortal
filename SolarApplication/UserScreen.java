@@ -116,8 +116,8 @@ public abstract class UserScreen extends GUI{
             @Override
             public void actionPerformed(ActionEvent e) {
                 frame.dispose();
-                String[] args = {};
-                Controller.main(args);
+
+
             }
 
         });

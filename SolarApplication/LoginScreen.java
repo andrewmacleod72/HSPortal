@@ -15,9 +15,8 @@ JPanel foregroundP, backgroundP,logoPanel;
     protected JPanel centralPanel, backgroundPanel;
     private JTextField usernameField, passwordField;
     private JButton signInButton, forgotButton;
-    public LoginScreen(Controller controller){
+    public LoginScreen(){
         super();
-        this.controller = controller;
         System.out.println("LOGIN SCREEN CREATED");
         int screenWidth = return_screenSize().width;
         int screenHeight = return_screenSize().height;

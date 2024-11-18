@@ -6,6 +6,7 @@ import java.sql.*;
 
 public class Controller {
     private String username, password;
+    DbConnect database;
 
   //  static Connection sqlConn = DbConnect.getMysqlConnection(); // database connection (possibly not needed)
 
@@ -13,23 +14,11 @@ public class Controller {
     Scanner sc = new Scanner(System.in);
     static Student s;
 
-    public static void main(String[] args) {
+    public Controller (DbConnect database) {
         SwingUtilities.invokeLater(() -> {
-
-       Controller controller = new Controller();
-      // LoginScreen gui1 = new LoginScreen(controller);
-       // ManagerScreen gui = new ManagerScreen();
-            LoginScreen gui1 = new LoginScreen(controller);
+            this.database = database;
+            LoginScreen gui1 = new LoginScreen();
             System.out.println("Student object: " + s);
-
-           // StudentScreen sscreen = new StudentScreen(s);
-
-            //
-
-      //  controller.testDB(); // tests connection
-        //test data = username: "jconsidine22", password: "Albatros09"
-      //  controller.login(); //enter login details, compared to databse.
-           // handleLogin("a","b");
         });
     }
 
@@ -113,14 +102,17 @@ public class Controller {
         users.add(newUser);
     }
 
+    /*
     public void testDB() {
-        Connection conn = DbConnect.getMysqlConnection();
+
         if (conn != null) {
             System.out.println("Connection test passed.");
         } else {
             System.out.println("Connection test failed.");
         }
     }
+
+     */
 
     public User findUser(int username) {
         for (User user : users) {
