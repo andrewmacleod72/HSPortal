@@ -9,7 +9,7 @@ public class SchoolManager extends User {
     private String subjectsPassedReq;
     private int minOptional;
 
-    public SchoolManager(int userId, String password, String email, String schoolId,
+    public SchoolManager(String userId, String password, String email, String schoolId,
                          String schoolName, String status, String phoneNumber, String address,
                          int maxOptional, String subjectsPassedReq, int minOptional) {
         super(userId, password, email, schoolId, Role.MANAGER);

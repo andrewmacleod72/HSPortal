@@ -10,7 +10,7 @@ public class Controller {
     private String username, password;
 
     //  static Connection sqlConn = DbConnect.getMysqlConnection(); // database connection (possibly not needed)
-
+    DbConnect database;
     ArrayList<User> users = new ArrayList<>();
     LoginScreen loginScreen;
     Scanner sc = new Scanner(System.in);
@@ -25,7 +25,7 @@ public class Controller {
                     validateLogin();
                 }
             });
-            System.out.println("Student object: " + s);
+            //System.out.println("Student object: " + s);
         });
     }
 
@@ -38,7 +38,7 @@ public class Controller {
         if (username.isEmpty() || username.equals("Enter your username")) {
             loginScreen.printInvalidUsername();
         } else {
-            if (DbConnect.validateUsername(username)) {
+            if (database.validateUsername(username)) {
                 validUsername = true;
             }
 

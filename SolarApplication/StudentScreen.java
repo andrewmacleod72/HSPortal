@@ -33,7 +33,7 @@ public class StudentScreen extends UserScreen {
         add_left_labels(student.getStudentID(),student.getFirstname(),student.getLastname(),51,10,student.getRole().toString());
     }
 
-    protected void add_left_labels(int id,String firstname, String surname, int meritC, int demeritC, String role){
+    protected void add_left_labels(String id,String firstname, String surname, int meritC, int demeritC, String role){
 
         mainPanel.remove(outputLabel);
         mainPanel.remove(memoryLabel);
