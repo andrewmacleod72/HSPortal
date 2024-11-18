@@ -49,9 +49,9 @@ public class DbConnect {
         }
     }
 
-    public boolean validateUsername(String username) {
-        String query = "SELECT * FROM User WHERE username =?";
-        return validate(username, query);
+    public boolean validateUsername(String userID) {
+        String query = "SELECT * FROM User WHERE UserID =?";
+        return validate(userID, query);
     }
 
     public boolean validatePassword(String password) {

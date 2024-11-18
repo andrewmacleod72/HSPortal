@@ -8,16 +8,17 @@ import java.sql.*;
 
 public class Controller {
     private String username, password;
+    DbConnect database = new DbConnect();
+
 
     //  static Connection sqlConn = DbConnect.getMysqlConnection(); // database connection (possibly not needed)
-    DbConnect database;
     ArrayList<User> users = new ArrayList<>();
     LoginScreen loginScreen;
     Scanner sc = new Scanner(System.in);
 
-    public Controller(DbConnect database) {
+    public Controller() {
         SwingUtilities.invokeLater(() -> {
-            this.database = database;
+//            this.database = database;
             loginScreen = new LoginScreen();
             loginScreen.getLoginButton().addActionListener(new ActionListener() {
                 @Override
@@ -31,6 +32,7 @@ public class Controller {
 
 
     public void validateLogin() {
+        database.initializeConnection();
         String username = loginScreen.getUsernameField().getText();
         char[] password = loginScreen.getPasswordField().getPassword();
         boolean valid;
@@ -40,9 +42,11 @@ public class Controller {
         } else {
             if (database.validateUsername(username)) {
                 validUsername = true;
+                System.out.println("Username is valid");
             }
 
         }
+        database.closeConnection();
     }
 /*
             if (password == null) {
