@@ -30,9 +30,7 @@ public class Controller {
         });
     }
 
-
     public void validateLogin() {
-        database.initializeConnection();
         String username = loginScreen.getUsernameField().getText();
         char[] password = loginScreen.getPasswordField().getPassword();
         boolean valid;
@@ -43,10 +41,16 @@ public class Controller {
             if (database.validateUsername(username)) {
                 validUsername = true;
                 System.out.println("Username is valid");
+//                if (password.isEmpty() || password.equals("Enter your username")) {
+//                    loginScreen.printInvalidUsername();
+//            }
+                //if valid
+                System.out.println(username + " is valid");
+                System.out.println(database.getRole(username));
+
             }
 
         }
-        database.closeConnection();
     }
 /*
             if (password == null) {
@@ -91,7 +95,7 @@ public class Controller {
 
 
 
- */
+
 
         }
 
@@ -204,3 +208,4 @@ public class Controller {
     }
 
    */
+}

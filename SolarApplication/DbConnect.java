@@ -1,4 +1,3 @@
-//Imports
 import java.sql.*;
 
 public class DbConnect {
@@ -18,30 +17,18 @@ public class DbConnect {
         }
     }
 
-    public void initializeConnection() {
-        mysqlConn = getMysqlConnection();
-    }
-
-    public void closeConnection() {
-        try {
-            if (mysqlConn != null && !mysqlConn.isClosed()) {
-                mysqlConn.close();
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
-
     public static Connection getMysqlConnection() {
         return mysqlConn;
     }
 
     private boolean validate(String value, String query) {
-        try (Connection sqlConn = getMysqlConnection();
-             PreparedStatement preparedStatement = sqlConn.prepareStatement(query)) {
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
             preparedStatement.setString(1, value);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 return resultSet.next();
+            } catch (SQLException e) {
+                e.printStackTrace();
+                return false;
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -74,6 +61,11 @@ public class DbConnect {
         }
     }
 
+    public String getRole(String userID){
+        String query = "SELECT Role FROM User WHERE UserID = " + userID;
+        return executeQuery(query, "Role");
+    }
+
     public String getAddress(String userID){
         String query = "SELECT Address FROM User WHERE UserID = " + userID;
         return executeQuery(query, "Address");
@@ -88,5 +80,15 @@ public class DbConnect {
         String query = "SELECT SchoolID FROM User WHERE UserID = " + userID;
         return executeQuery(query, "SchoolID");
     }
-}
 
+    public void closeConnection() {
+        try {
+            if (mysqlConn != null && !mysqlConn.isClosed()) {
+                mysqlConn.close();
+                System.out.println("Connection closed.");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}
