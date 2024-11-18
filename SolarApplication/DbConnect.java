@@ -21,9 +21,11 @@ public class DbConnect {
         return mysqlConn;
     }
 
-    private boolean validate(String value, String query) {
+    private boolean validate(String[] values, String query) {
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
-            preparedStatement.setString(1, value);
+            for (int i = 0; i < values.length; i++) {
+                preparedStatement.setString(i + 1, values[i]); // Set each parameter in the query
+            }
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 return resultSet.next();
             } catch (SQLException e) {
@@ -37,14 +39,15 @@ public class DbConnect {
     }
 
     public boolean validateUsername(String userID) {
-        String query = "SELECT * FROM User WHERE UserID =?";
-        return validate(userID, query);
+        String query = "SELECT * FROM User WHERE UserID = ?";
+        return validate(new String[]{userID}, query);
     }
 
-    public boolean validatePassword(String password) {
-        String query = "SELECT * FROM User WHERE password = ?";
-        return validate(password, query);
+    public boolean validatePassword(String password, String userID) {
+        String query = "SELECT * FROM User WHERE password = ? AND userID = ?";
+        return validate(new String[]{password, userID}, query);
     }
+
 
     public String executeQuery(String query, String columnName) {
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query);

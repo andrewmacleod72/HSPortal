@@ -29,7 +29,11 @@ public class StudentScreen extends UserScreen {
 
     private void setup_screen(){
         add_buttons();
-        set_mainFrame(subjects.size());
+        if (subjects == null) {
+            set_mainFrame(0);
+        } else {
+            set_mainFrame(subjects.size());
+        }
         add_left_labels(student.getStudentID(),student.getFirstname(),student.getLastname(),51,10,student.getRole().toString());
     }
 

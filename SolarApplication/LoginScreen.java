@@ -16,6 +16,7 @@ JPanel foregroundP, backgroundP,logoPanel;
     private JTextField usernameField;
     private JPasswordField passwordField;
     private JButton signInButton, forgotButton;
+    private JLabel label, label2;
     public LoginScreen(){
         super();
         System.out.println("LOGIN SCREEN CREATED");
@@ -78,98 +79,24 @@ JPanel foregroundP, backgroundP,logoPanel;
         label2.setBounds(50, 260, 300, 50);
         label2.setFont(new Font("Arial", Font.BOLD, 18));
         label2.setForeground(Color.decode("#D85461"));
+    }
 
+    private void clear_labels(){
 
+        if (label != null) {
+            if (!Objects.equals(label.getText(), "")) {
+                foregroundP.remove(label);
+            }
+        }
 
-        signInButton.addActionListener(new ActionListener() {
-                @Override
-                public void actionPerformed(ActionEvent e) {
-                    boolean valid = true;
-                    //clears the previous label
-                    if (!Objects.equals(label.getText(), "")) {
-                        foregroundP.remove(label);
-                    }
+        if (label2 != null) {
+            if (!Objects.equals(label2.getText(), "")) {
+                foregroundP.remove(label2);
+            }
+        }
 
-                    if (!Objects.equals(label2.getText(), "")) {
-                        foregroundP.remove(label2);
-                    }
-
-
-
-                     /* REMOVE :
-                    if (username.isEmpty() || username.equals("Enter your username")) {
-
-                        label.setText("Enter your username");
-                        foregroundP.add(label);
-                        valid = false;
-                    } else {
-                        label.setText("Welcome, " + username);
-                        foregroundP.add(label);
-                    }
-
-                    password = passwordField.getText();
-                    if (password.isEmpty() || password.equals("Enter your password")) {
-                        label2.setText("Enter your password");
-                        foregroundP.add(label2);
-                        valid = false;
-                    } else {
-                        label2.setText("Password: " + password);
-                        foregroundP.add(label2);
-                    }
-
-                     */
-                    foregroundP.revalidate();
-                    foregroundP.repaint();
-
-                    /*
-                    if (valid) {
-
-                        /*
-                        correctUsername = controller.validate_username(username);
-                        correctPassword = controller.validate_password(password);
-
-
-                        if (!correctUsername) {
-                            if (!Objects.equals(label.getText(), "")) {
-                                foregroundP.remove(label);
-                            }
-
-                            if (!Objects.equals(label2.getText(), "")) {
-                                foregroundP.remove(label2);
-                            }
-                            label.setText("Your username is incorrect");
-                            foregroundP.add(label);
-                        } else if (!correctPassword) {
-
-                            if (!Objects.equals(label.getText(), "")) {
-                                foregroundP.remove(label);
-                            }
-
-                            if (!Objects.equals(label2.getText(), "")) {
-                                foregroundP.remove(label2);
-                            }
-
-
-                            label.setText("Your password is incorrect");
-                            foregroundP.add(label);
-                        }
-
-                        if (correctUsername && correctPassword) {
-                            controller.handleLogin(username, password);
-                            frame.dispose();
-                        }
-
-
-
-
-                    }
-
-
-                }
-                */
-
-                }
-        });
+        foregroundP.revalidate();
+        foregroundP.repaint();
     }
 
 
@@ -316,11 +243,24 @@ JPanel foregroundP, backgroundP,logoPanel;
     }
 
     public void printInvalidUsername() {
-        JLabel label = new JLabel("Your username is invalid, please re-enter");
+        clear_labels();
+        label = new JLabel("Please enter a valid username");
         label.setBounds(50, 160, 300, 50);
-        label.setFont(new Font("Arial", Font.BOLD, 18));
+        label.setFont(new Font("Arial", Font.BOLD, 16));
         label.setForeground(Color.decode("#D85461"));
         foregroundP.add(label);
+        foregroundP.revalidate();
+        foregroundP.repaint();
+
+    }
+
+    public void printInvalidPassword() {
+        clear_labels();
+        label2 = new JLabel("Your password is incorrect");
+        label2.setBounds(50, 260, 300, 50);
+        label2.setFont(new Font("Arial", Font.BOLD, 18));
+        label2.setForeground(Color.decode("#D85461"));
+        foregroundP.add(label2);
         foregroundP.revalidate();
         foregroundP.repaint();
 

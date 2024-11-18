@@ -32,22 +32,52 @@ public class Controller {
 
     public void validateLogin() {
         String username = loginScreen.getUsernameField().getText();
-        char[] password = loginScreen.getPasswordField().getPassword();
+        char[] passwordA = loginScreen.getPasswordField().getPassword();
+        String password = new String(passwordA);
+        String role;
         boolean valid;
-        boolean validUsername;
+        boolean validUsername, validPassword = false;
         if (username.isEmpty() || username.equals("Enter your username")) {
             loginScreen.printInvalidUsername();
         } else {
             if (database.validateUsername(username)) {
                 validUsername = true;
                 System.out.println("Username is valid");
-//                if (password.isEmpty() || password.equals("Enter your username")) {
-//                    loginScreen.printInvalidUsername();
-//            }
-                //if valid
-                System.out.println(username + " is valid");
-                System.out.println(database.getRole(username));
+                if (password.isEmpty() || password.equals("Enter your password")) {
+                    loginScreen.printInvalidPassword();
+                } else {
+                    //password not null:
+                    if (database.validatePassword(password,username)) {
+                        //valid password
+                        validPassword = true;
+                    } else {
+                        loginScreen.printInvalidPassword();
+                    }
+                }
+                if (validPassword) {
+                    System.out.println(username + " is valid");
+                    System.out.println(password + " is their password");
+                    role = database.getRole(username);
+                    User.Role roleS;
+                    switch (role) {
+                        case "Student":
+                            //TESTING REMOVE LATER
+                            System.out.println("Student detected");
+                            roleS = User.Role.valueOf(database.getRole(username).toUpperCase());
+                            Student student = new Student(username,password, roleS, database.getEmail(username), database.getSchoolID(username), "EXAMPLE", "ABC" );
+                            StudentScreen s = new StudentScreen(student, null);
+                            break;
+                        case "Teacher":
+                            System.out.println("Teacher detected");
+                            roleS = User.Role.valueOf(database.getRole(username).toUpperCase());
+                            Teacher teacher = new Teacher(username,password, roleS, database.getEmail(username), database.getSchoolID(username), "01/01/2004" );
+                            TeacherScreen t = new TeacherScreen();
+                            break;
+                    }
+                }
 
+            } else {
+                loginScreen.printInvalidUsername();
             }
 
         }
@@ -121,33 +151,6 @@ public class Controller {
     }
 
 
- */
- /*
-    public boolean validate_password(String password) {
-        this.password = password;
-        //testing
-        return password.equals("password");
-
-    }
-
-    public boolean validate_username(String username) {
-        this.username = username;
-        //testing
-        return username.equals("Bob");
-    }
-        //validate all details using database calls below...
-
-        /*pseudocode :
-        if (user.type = student) {
-            StudentScreen gui = new StudentScreen(PASS DATABASE INFO);
-        } else if (user.type = teacher) {
-            TeacherScreen gui = new TeacherScreen(PASS DATABASE INFO);
-        } else if ....
-
-
-
-        */
-
         /*
     public void addUser(int userId, String password, User.Role role, String email, String schoolId, String firstName, String lastName, String schoolName, String status, String phoneNumber, String address, int maxOptional, String subjectsPassedReq, int minOptional) {
         User baseUser = new User(userId, password, email, schoolId, role);
@@ -186,26 +189,5 @@ public class Controller {
         users.add(newUser);
     }
 
-
-    public void testDB() {
-        Connection conn = DbConnect.getMysqlConnection();
-        if (conn != null) {
-            System.out.println("Connection test passed.");
-        } else {
-            System.out.println("Connection test failed.");
-        }
-    }
-
-
-
-    public User findUser(int username) {
-        for (User user : users) {
-            if (user.getUserId() == username) {  // Corrected: use getUserId() instead of getUsername()
-                return user;
-            }
-        }
-        return null;
-    }
-
-   */
-}
+*/
+ }
