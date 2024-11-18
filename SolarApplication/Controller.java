@@ -57,6 +57,10 @@ public class Controller {
                 if (validPassword) {
                     System.out.println(username + " is valid");
                     System.out.println(password + " is their password");
+                    System.out.println("Firstname: " + database.getFirstName(username));
+                    System.out.println("Lastname: " + database.getLastName(username));
+                    System.out.println("Merits: " + database.getMerit(username));
+                    System.out.println("Demerits: " + database.getDemerit(username));
                     role = database.getRole(username);
                     User.Role roleS;
                     switch (role) {

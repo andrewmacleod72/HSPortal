@@ -84,6 +84,26 @@ public class DbConnect {
         return executeQuery(query, "SchoolID");
     }
 
+    public String getFirstName(String userID){
+        String query = "SELECT firstName FROM Student WHERE StudentID = " + userID;
+        return executeQuery(query, "firstName");
+    }
+
+    public String getLastName(String userID){
+        String query = "SELECT lastName FROM Student WHERE StudentID = " + userID;
+        return executeQuery(query, "lastName");
+    }
+
+    public String getMerit(String userID){
+        String query = "SELECT Merit FROM Student WHERE StudentID = " + userID;
+        return executeQuery(query, "Merit");
+    }
+
+    public String getDemerit(String userID){
+        String query = "SELECT Demerit FROM Student WHERE StudentID = " + userID;
+        return executeQuery(query, "Demerit");
+    }
+
     public void closeConnection() {
         try {
             if (mysqlConn != null && !mysqlConn.isClosed()) {
