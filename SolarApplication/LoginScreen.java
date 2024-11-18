@@ -13,7 +13,8 @@ public class LoginScreen extends GUI {
 JPanel foregroundP, backgroundP,logoPanel;
     String username, password;
     protected JPanel centralPanel, backgroundPanel;
-    private JTextField usernameField, passwordField;
+    private JTextField usernameField;
+    private JPasswordField passwordField;
     private JButton signInButton, forgotButton;
     public LoginScreen(){
         super();
@@ -48,24 +49,9 @@ JPanel foregroundP, backgroundP,logoPanel;
         logoPanel.revalidate();
         logoPanel.repaint();
 
-
-        /*
-        ImageIcon image2 = new ImageIcon("SolarApplication/images/loginBackground.png");
-        JLabel imageLabel2 = new JLabel();
-        imageLabel2.setIcon(image);
-        imageLabel2.setBounds(1, 1, 600, 250);
-
-        backgroundP.add(imageLabel2);
-        backgroundP.revalidate();
-        backgroundP.repaint();
-
-         */
-
         Border topBorder = BorderFactory.createMatteBorder(5, 0, 0, 0, Color.RED); // Only top border
         Border leftBorder = BorderFactory.createMatteBorder(0, 5, 0, 0, Color.GREEN); // Only left border
         Border bottomBorder = BorderFactory.createMatteBorder(0, 0, 5, 0, Color.BLUE); // Only bottom border
-
-        // Combine borders using CompoundBorder
         Border compoundBorder = BorderFactory.createCompoundBorder(topBorder, leftBorder);
         compoundBorder = BorderFactory.createCompoundBorder(compoundBorder, bottomBorder);
 
@@ -93,12 +79,12 @@ JPanel foregroundP, backgroundP,logoPanel;
         label2.setFont(new Font("Arial", Font.BOLD, 18));
         label2.setForeground(Color.decode("#D85461"));
 
+
+
         signInButton.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
                     boolean valid = true;
-                    boolean correctUsername = false;
-                    boolean correctPassword = false;
                     //clears the previous label
                     if (!Objects.equals(label.getText(), "")) {
                         foregroundP.remove(label);
@@ -109,9 +95,11 @@ JPanel foregroundP, backgroundP,logoPanel;
                     }
 
 
-                    username = usernameField.getText();
+
+                     /* REMOVE :
                     if (username.isEmpty() || username.equals("Enter your username")) {
-                      label.setText("Enter your username");
+
+                        label.setText("Enter your username");
                         foregroundP.add(label);
                         valid = false;
                     } else {
@@ -119,7 +107,7 @@ JPanel foregroundP, backgroundP,logoPanel;
                         foregroundP.add(label);
                     }
 
-                  password = passwordField.getText();
+                    password = passwordField.getText();
                     if (password.isEmpty() || password.equals("Enter your password")) {
                         label2.setText("Enter your password");
                         foregroundP.add(label2);
@@ -128,11 +116,19 @@ JPanel foregroundP, backgroundP,logoPanel;
                         label2.setText("Password: " + password);
                         foregroundP.add(label2);
                     }
+
+                     */
                     foregroundP.revalidate();
                     foregroundP.repaint();
+
+                    /*
                     if (valid) {
+
+                        /*
                         correctUsername = controller.validate_username(username);
                         correctPassword = controller.validate_password(password);
+
+
                         if (!correctUsername) {
                             if (!Objects.equals(label.getText(), "")) {
                                 foregroundP.remove(label);
@@ -170,11 +166,10 @@ JPanel foregroundP, backgroundP,logoPanel;
 
 
                 }
+                */
 
-            });
-
-
-
+                }
+        });
     }
 
 
@@ -284,5 +279,53 @@ JPanel foregroundP, backgroundP,logoPanel;
 
     }
 
+    public JButton getLoginButton() {
+        return signInButton;
     }
+
+    public JTextField getUsernameField() {
+        return usernameField;
+    }
+
+    public void setUsernameField(JTextField usernameField) {
+        this.usernameField = usernameField;
+    }
+
+    public JPasswordField getPasswordField() {
+        return passwordField;
+    }
+
+    public void setPasswordField(JPasswordField passwordField) {
+        this.passwordField = passwordField;
+    }
+
+    public JButton getSignInButton() {
+        return signInButton;
+    }
+
+    public void setSignInButton(JButton signInButton) {
+        this.signInButton = signInButton;
+    }
+
+    public JButton getForgotButton() {
+        return forgotButton;
+    }
+
+    public void setForgotButton(JButton forgotButton) {
+        this.forgotButton = forgotButton;
+    }
+
+    public void printInvalidUsername() {
+        JLabel label = new JLabel("Your username is invalid, please re-enter");
+        label.setBounds(50, 160, 300, 50);
+        label.setFont(new Font("Arial", Font.BOLD, 18));
+        label.setForeground(Color.decode("#D85461"));
+        foregroundP.add(label);
+        foregroundP.revalidate();
+        foregroundP.repaint();
+
+    }
+}
+
+
 
