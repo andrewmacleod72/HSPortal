@@ -4,30 +4,29 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Scanner;
 import java.util.ArrayList;
-import java.sql.*;
+import java.sql.*; // delete?
 
 public class Controller {
     private String username, password;
     DbConnect database = new DbConnect();
 
-
-    //  static Connection sqlConn = DbConnect.getMysqlConnection(); // database connection (possibly not needed)
     ArrayList<User> users = new ArrayList<>();
     LoginScreen loginScreen;
     Scanner sc = new Scanner(System.in);
 
     public Controller() {
-        SwingUtilities.invokeLater(() -> {
-//            this.database = database;
-            loginScreen = new LoginScreen();
-            loginScreen.getLoginButton().addActionListener(new ActionListener() {
-                @Override
-                public void actionPerformed(ActionEvent e) {
-                    validateLogin();
-                }
-            });
-            //System.out.println("Student object: " + s);
-        });
+        Boolean test = database.signUpSchool("Boclair Academy", "72 School Avenue", "07527162356", "BoclairAcademy@school.com", "boclair123");
+        System.out.println(test);
+//        SwingUtilities.invokeLater(() -> {
+//            loginScreen = new LoginScreen();
+//            loginScreen.getLoginButton().addActionListener(new ActionListener() {
+//                @Override
+//                public void actionPerformed(ActionEvent e) {
+//                    validateLogin();
+//                }
+//            });
+//            //System.out.println("Student object: " + s);
+//        });
     }
 
     public void validateLogin() {
@@ -55,12 +54,16 @@ public class Controller {
                     }
                 }
                 if (validPassword) {
+//                    4
+//                    Albatros09
                     System.out.println(username + " is valid");
                     System.out.println(password + " is their password");
                     System.out.println("Firstname: " + database.getFirstName(username));
                     System.out.println("Lastname: " + database.getLastName(username));
+                    System.out.println("Address: " + database.getAddress(username));
                     System.out.println("Merits: " + database.getMerit(username));
                     System.out.println("Demerits: " + database.getDemerit(username));
+                    System.out.println("Subjects: " + database.viewCurriculum(username));
                     role = database.getRole(username);
                     User.Role roleS;
                     switch (role) {

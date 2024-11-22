@@ -48,7 +48,7 @@ public class DbConnect {
         return validate(new String[]{password, userID}, query);
     }
 
-
+//    query method that executes SELECT query's
     public String executeQuery(String query, String columnName) {
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query);
              ResultSet resultSet = preparedStatement.executeQuery()) {
@@ -61,6 +61,17 @@ public class DbConnect {
         } catch (SQLException e) {
             e.printStackTrace();
             return null;
+        }
+    }
+
+//    query method that executes UPDATE, INSERT, DELETE query's
+    public boolean executeChangeQuery(String query) {
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            int rowsAffected = preparedStatement.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
         }
     }
 
@@ -103,6 +114,77 @@ public class DbConnect {
         String query = "SELECT Demerit FROM Student WHERE StudentID = " + userID;
         return executeQuery(query, "Demerit");
     }
+
+    public String viewCurriculum(String userID){
+        String query = "SELECT Demerit FROM Student WHERE StudentID = " + userID;
+        return executeQuery(query, "Demerit");
+    }
+
+//    Setters
+//    School Sign up
+
+    public Boolean signUpSchool(String schoolName, String address, String phone, String email, String password) {
+        int approved = 0; // School initially pending approval
+        String query = "INSERT INTO SchoolManager (SchoolName, Address, PhoneNumber, Email, approved) " +
+                "VALUES (?, ?, ?, ?, ?)";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, schoolName);
+            preparedStatement.setString(2, address);
+            preparedStatement.setString(3, phone);
+            preparedStatement.setString(4, email);
+            preparedStatement.setInt(5, approved);
+
+            int rowsAffected = preparedStatement.executeUpdate();
+            return rowsAffected > 0 && addManagerDetails(address, email, password);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public String getManagerSchoolID(String email) {
+        String query = "SELECT SchoolID FROM SchoolManager WHERE Email = ?";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, email); // Bind email securely
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                if (resultSet.next()) {
+                    return resultSet.getString("SchoolID");
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null; // Return null if no result found
+    }
+
+    public Boolean addManagerDetails(String address, String email, String password) {
+        String schoolID = getManagerSchoolID(email);
+        if (schoolID == null) {
+            return false;
+        }
+        String query = "INSERT INTO User (Address, Email, Password, SchoolID) VALUES (?, ?, ?, ?)";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, address);
+            preparedStatement.setString(2, email);
+            preparedStatement.setString(3, password);
+            preparedStatement.setString(4, schoolID);
+
+            int rowsAffected = preparedStatement.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+//    public Boolean approveSchool(String schoolID, String userID){
+//
+//    }
+//
+//    public Boolean rejectSchool(String schoolID, String userID){
+//
+//    }
 
     public void closeConnection() {
         try {
