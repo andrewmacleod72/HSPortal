@@ -120,7 +120,7 @@ public class DbConnect {
         return executeQuery(query, "Demerit");
     }
 
-//    Setters
+
 //    School Sign up
 
     public Boolean signUpSchool(String schoolName, String address, String phone, String email, String password) {
@@ -155,7 +155,7 @@ public class DbConnect {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        return null; // Return null if no result found
+        return null;
     }
 
     public Boolean addManagerDetails(String address, String email, String password) {
@@ -178,10 +178,13 @@ public class DbConnect {
         }
     }
 
+    // Sets approvded to 1
+
 //    public Boolean approveSchool(String schoolID, String userID){
 //
 //    }
-//
+
+// Deletes school?
 //    public Boolean rejectSchool(String schoolID, String userID){
 //
 //    }
