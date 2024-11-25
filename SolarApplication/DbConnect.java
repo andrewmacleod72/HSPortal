@@ -50,7 +50,7 @@ public class DbConnect {
         return validate(new String[]{password, userID}, query);
     }
 
-//    query method that executes SELECT query's
+    //    query method that executes SELECT query's
     public String executeQuery(String query, String columnName) {
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query);
              ResultSet resultSet = preparedStatement.executeQuery()) {
@@ -66,7 +66,7 @@ public class DbConnect {
         }
     }
 
-//    query method that executes UPDATE, INSERT, DELETE query's
+    //    query method that executes UPDATE, INSERT, DELETE query's
     public boolean executeChangeQuery(String query) {
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
             int rowsAffected = preparedStatement.executeUpdate();
@@ -144,10 +144,10 @@ public class DbConnect {
         String namesQuery = "SELECT SubjectName FROM Subject WHERE SubjectID = ?";
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(namesQuery)) {
             for (String s : subjects) {
-                preparedStatement.setString(1, s); 
+                preparedStatement.setString(1, s);
                 try (ResultSet resultSet = preparedStatement.executeQuery()) {
                     if (resultSet.next()) {
-                        subjectNames.add(resultSet.getString("SubjectName")); 
+                        subjectNames.add(resultSet.getString("SubjectName"));
                     }
                 }
             }

@@ -1,0 +1,57 @@
+package repos;
+
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+public class UserRepo extends BaseRepo {
+
+    private boolean validate(String[] values, String query) {
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            for (int i = 0; i < values.length; i++) {
+                preparedStatement.setString(i + 1, values[i]); // Set each parameter in the query
+            }
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                return resultSet.next();
+            } catch (SQLException e) {
+                e.printStackTrace();
+                return false;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public boolean validateUsername(String userID) {
+        String query = "SELECT * FROM User WHERE UserID = ?";
+        return validate(new String[]{userID}, query);
+    }
+
+    public boolean validatePassword(String password, String userID) {
+        String query = "SELECT * FROM User WHERE password = ? AND userID = ?";
+        return validate(new String[]{password, userID}, query);
+    }
+
+    public String getRole(String userID) {
+        String query = "SELECT Role FROM User WHERE UserID = " + userID;
+        return executeQuery(query, "Role");
+    }
+
+    public String getAddress(String userID) {
+        String query = "SELECT Address FROM User WHERE UserID = " + userID;
+        return executeQuery(query, "Address");
+    }
+
+    public String getEmail(String userID) {
+        String query = "SELECT Email FROM User WHERE UserID = " + userID;
+        return executeQuery(query, "Email");
+    }
+
+    public String getSchoolID(String userID) {
+        String query = "SELECT SchoolID FROM User WHERE UserID = " + userID;
+        return executeQuery(query, "SchoolID");
+    }
+
+
+}
