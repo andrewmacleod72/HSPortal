@@ -1,4 +1,6 @@
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class DbConnect {
     private static Connection mysqlConn = null;
@@ -160,15 +162,15 @@ public class DbConnect {
 //    School Sign up
 
     public Boolean signUpSchool(String schoolName, String address, String phone, String email, String password) {
-        int approved = 0; // School initially pending approval
-        String query = "INSERT INTO SchoolManager (SchoolName, Address, PhoneNumber, Email, approved) " +
+        int status = 0; // School initially pending approval
+        String query = "INSERT INTO SchoolManager (SchoolName, Address, PhoneNumber, Email, status) " +
                 "VALUES (?, ?, ?, ?, ?)";
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
             preparedStatement.setString(1, schoolName);
             preparedStatement.setString(2, address);
             preparedStatement.setString(3, phone);
             preparedStatement.setString(4, email);
-            preparedStatement.setInt(5, approved);
+            preparedStatement.setInt(5, status);
 
             int rowsAffected = preparedStatement.executeUpdate();
             return rowsAffected > 0 && addManagerDetails(address, email, password);
