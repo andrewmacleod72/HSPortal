@@ -6,13 +6,14 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 public class TeacherScreen extends UserScreen {
-    private JLabel schoolName, userName, merits;
+    private JLabel schoolName, userName;
     private Teacher teacher;
-    private JButton accountDetails, viewClasses, uploadMaterial;
+    private JButton accountDetails, viewClasses, uploadMaterial, deleteMaterial;
     private ArrayList<Subject> classList;
 
 
     public TeacherScreen(Teacher teacher, ArrayList<Subject> classList) {
+        super(teacher);
         this.teacher = teacher;
         this.classList = classList;
         if (teacher == null) {
@@ -57,16 +58,6 @@ public class TeacherScreen extends UserScreen {
         outputLabel.setFont(new Font("Arial", Font.PLAIN, 15));
         leftPanel.add(outputLabel);
 
-        outputLabel = new JLabel("Merits:");
-        outputLabel.setBounds(25,480,300,25);
-        outputLabel.setFont(new Font("Arial", Font.PLAIN, 30));
-        leftPanel.add(outputLabel);
-
-        merits = new JLabel(String.valueOf(meritC));
-        merits.setBounds(240,480,300,25);
-        merits.setFont(new Font("Arial", Font.BOLD, 27));
-        merits.setForeground(Color.decode("#D44646"));
-        leftPanel.add(merits);
     }
 
     private void set_mainFrame(int number_subjects) {
@@ -88,7 +79,7 @@ public class TeacherScreen extends UserScreen {
             outputLabel2.setFont(new Font("Arial", Font.PLAIN, 20));
             mainPanel.add(outputLabel2);
 
-            JLabel outputLabel3 = new JLabel("Attendance:" );
+            JLabel outputLabel3 = new JLabel("Year:" );
             outputLabel3.setBounds(25, 50 + (300 * i), 300, 100);
             outputLabel3.setFont(new Font("Arial", Font.PLAIN, 18));
             mainPanel.add(outputLabel3);
@@ -103,28 +94,34 @@ public class TeacherScreen extends UserScreen {
             mainPanel.add(attendanceLabel);
 
 
-            JButton teacher1Button = new JButton("Mrs Example");
-            teacher1Button.setBounds(450, 50 + (300 * i), 250, 30);
-            teacher1Button.setFont(new Font("Arial", Font.PLAIN, 12));
-            teacher1Button.setOpaque(true);
-            teacher1Button.setBackground(Color.decode("#3351DA"));
-            teacher1Button.setForeground(Color.decode("#FFFFFF"));
-            teacher1Button.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
-            mainPanel.add(teacher1Button);
+            JButton viewStudentList = new JButton("View Student List");
+            viewStudentList.setBounds(325, 50 + (300 * i), 250, 50);
+            viewStudentList.setFont(new Font("Arial", Font.PLAIN, 18));
+            viewStudentList.setOpaque(true);
+            viewStudentList.setBackground(Color.decode("#8AA29E"));
+            viewStudentList.setForeground(Color.decode("#FFFFFF"));
+            viewStudentList.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+            mainPanel.add(viewStudentList);
 
-            if (teacher_count > 0) {
-                JButton teacher2Button = new JButton("Mr Example");
-                teacher2Button.setBounds(450, 90 + (300 * i), 250, 30);
-                teacher2Button.setFont(new Font("Arial", Font.PLAIN, 12));
-                teacher2Button.setOpaque(true);
-                teacher2Button.setBackground(Color.decode("#3351DA"));
-                teacher2Button.setForeground(Color.decode("#FFFFFF"));
-                teacher2Button.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
-                mainPanel.add(teacher2Button);
-                teacher_count--;
-            } else {
-                teacher_count++;
-            }
+            JButton uploadTeachMClassGiven = new JButton("Upload teaching material");
+            uploadTeachMClassGiven.setBounds(600, 50 + (300 * i), 250, 50);
+            uploadTeachMClassGiven.setFont(new Font("Arial", Font.PLAIN, 18));
+            uploadTeachMClassGiven.setOpaque(true);
+            uploadTeachMClassGiven.setBackground(Color.decode("#8AA29E"));
+            uploadTeachMClassGiven.setForeground(Color.decode("#FFFFFF"));
+            uploadTeachMClassGiven.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+            mainPanel.add(uploadTeachMClassGiven);
+
+            //1125 - 250 =
+            //925 - 875 = 50
+            JButton deleteTeachingMaterial = new JButton("Delete teaching material");
+            deleteTeachingMaterial.setBounds(875, 50 + (300 * i), 250, 50);
+            deleteTeachingMaterial.setFont(new Font("Arial", Font.PLAIN, 18));
+            deleteTeachingMaterial.setOpaque(true);
+            deleteTeachingMaterial.setBackground(Color.decode("#8AA29E"));
+            deleteTeachingMaterial.setForeground(Color.decode("#FFFFFF"));
+            deleteTeachingMaterial.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+            mainPanel.add(deleteTeachingMaterial);
 
 
             String[] columnNames = {"Name", "Date Uploaded", "Date Modified", "File Type", "Link"};
@@ -164,17 +161,9 @@ public class TeacherScreen extends UserScreen {
 
 
     protected void add_buttons(){
-        accountDetails = new JButton("Account Details");
-        accountDetails.setBounds(25, 350, 250,50);
-        accountDetails.setFont(new Font("Inter", Font.PLAIN, 20));
-        accountDetails.setOpaque(true);
-        accountDetails.setBackground(Color.decode("#686963"));
-        accountDetails.setForeground(Color.decode("#FFFFFF"));
-        accountDetails.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2)); // 1-point border
-        leftPanel.add(accountDetails);
 
         viewClasses = new JButton("View Classes");
-        viewClasses.setBounds(25, 415, 250,50);
+        viewClasses.setBounds(25, 430, 250,50);
         viewClasses.setFont(new Font("Inter", Font.PLAIN, 20));
         viewClasses.setOpaque(true);
         viewClasses.setBackground(Color.decode("#686963"));
@@ -183,12 +172,14 @@ public class TeacherScreen extends UserScreen {
         leftPanel.add(viewClasses);
 
         uploadMaterial = new JButton("Upload Teaching Material");
-        uploadMaterial.setBounds(25, 480, 250,50);
+        uploadMaterial.setBounds(25, 510, 250,50);
         uploadMaterial.setFont(new Font("Inter", Font.PLAIN, 20));
         uploadMaterial.setOpaque(true);
         uploadMaterial.setBackground(Color.decode("#686963"));
         uploadMaterial.setForeground(Color.decode("#FFFFFF"));
         uploadMaterial.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2)); // 1-point border
+        leftPanel.add(uploadMaterial);
+
         leftPanel.add(uploadMaterial);
 
         viewClasses.addActionListener(new ActionListener() {

@@ -1,39 +1,39 @@
 public class Student extends User {
 
     private final String studentID;
-    private String firstname;
-    private String lastname;
+    private String  merit, demerit;
 
-    public Student(String userId, String password, Role role, String email, String schoolId, String firstname, String surname) {
-        super(userId, password, email, schoolId, Role.STUDENT, firstname, surname);
+    public Student(String userId, String password, Role role, String email, String schoolId, String firstname, String surname, String merit, String demerit, String schoolName) {
+        super(userId, password, email, schoolId, Role.STUDENT, firstname, surname, schoolName);
         this.studentID = userId;
+        this.merit = merit;
+        this.demerit = demerit;
     }
+
+
+    public void setMerit(String merit){
+        this.merit = merit;
+    }
+
+    public void setDemerit(String demerit){
+        this.demerit = demerit;
+    }
+    public String getMerit() {
+        return merit;
+    }
+
+    public String getDemerit() {
+        return demerit;
+    }
+
 
     public String getStudentID() {
         return studentID;
     }
 
-    public String getFirstname() {
-        return firstname;
-    }
 
-    public void setFirstname(String firstname) {
-        this.firstname = firstname;
-    }
-
-    public String getLastname() {
-        return lastname;
-    }
-
-    public void setLastname(String lastname) {
-        this.lastname = lastname;
-    }
 
     /*
-        public __ viewCurriculum() {
-
-        }
-
         public __ recordAttendance(String subjectId) {
 
         }

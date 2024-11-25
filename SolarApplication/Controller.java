@@ -34,9 +34,25 @@ public class Controller {
             subjects.add(new Subject(101,false,"PhysicsB", 100, 50, "100", false));
             subjects.add(new Subject(102,false,"PhysicsC", 100, 50, "100", false));
 
-            Teacher t = new Teacher("25","12345", User.Role.TEACHER, "T@tmail.com","1","12/03/1988", "Jill", "Henderson");
-            TeacherScreen ts = new TeacherScreen(t, subjects);
+          //  Teacher t = new Teacher("25","12345", User.Role.TEACHER, "T@tmail.com","1","12/03/1988", "Jill", "Henderson");
+          //  TeacherScreen ts = new TeacherScreen(t, subjects);
         });
+    }
+
+    public void link_teacherSubjectYear(){
+        /*
+        SELECT CORRECT ROWS DEPENDING ON THE TEACHER ID:
+        ArrayList<String> validRows = null;
+        if (teacher_id == teacher_subject.getTeacherID()) {
+            validRows.add(
+        }
+
+        if (t.id == teacher_subject.tId && subject.id == teacher_subject.sId) {
+            return teacher_subject(TeacherSubjectId).getAcademicYear();
+        }
+
+         */
+
     }
 
     public void validateLogin() {
@@ -88,7 +104,7 @@ public class Controller {
                             subjects.add(new Subject(100,false,"PhysicsA", 100, 50, "100", false));
                             subjects.add(new Subject(101,false,"PhysicsB", 100, 50, "100", false));
                             subjects.add(new Subject(102,false,"PhysicsC", 100, 50, "100", false));
-                            Student student = new Student(username,password, roleS, database.getEmail(username), database.getSchoolID(username), "EXAMPLE", "ABC" );
+                            Student student = new Student(username,password, roleS, database.getEmail(username), database.getSchoolID(username), database.getFirstName(username), database.getLastName(username), database.getMerit(username),database.getDemerit(username), "SCHOOL PENDING");
                             StudentScreen s = new StudentScreen(student, subjects);
                             break;
                         case "Teacher":
