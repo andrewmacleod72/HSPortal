@@ -4,13 +4,14 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+
 class studentTest {
 
     private Student student;
+    User.Role role = null;
 
     @BeforeEach
     public void setUp() {
-        User.Role role = null;
         // Create a new Student object before each test
         student = new Student(1, "Albatros09", role.STUDENT, "jconsidine22@stals.org.uk", "schoolId", "Joseph", "Considine", 10, 5);
     }
@@ -58,7 +59,5 @@ class studentTest {
         student.setLastname("Mcphie");
         assertEquals("Mcphie", student.getLastname());
     }
-
-
-
 }
+
