@@ -214,16 +214,39 @@ public class DbConnect {
         }
     }
 
-    // Sets approvded to 1
+    // sets status to 1 if school is approved
+    public Boolean approveSchool(String schoolID, String userID) {
+        if (schoolID == null || schoolID.isEmpty()) {
+            return false;
+        }
 
-//    public Boolean approveSchool(String schoolID, String userID){
-//
-//    }
+        String query = "UPDATE SchoolManager SET status = 1 WHERE SchoolID = ?";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, schoolID);
+            int rowsAffected = preparedStatement.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 
-// Deletes school?
-//    public Boolean rejectSchool(String schoolID, String userID){
-//
-//    }
+    // implemented to delete the school from table instead of keeping field with diff status
+    public Boolean rejectSchool(String schoolID, String userID){
+        if (schoolID == null || schoolID.isEmpty()) {
+            return false;
+        }
+
+        String query = "DELETE FROM SchoolManager WHERE SchoolID = ?";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, schoolID);
+            int rowsAffected = preparedStatement.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 
     public void closeConnection() {
         try {
