@@ -192,8 +192,31 @@ public class TeacherScreen extends UserScreen {
     }
 
 
+    public JButton getViewClasses() {
+        return viewClasses;
+    }
 
+    public void setViewClasses(JButton viewClasses) {
+        this.viewClasses = viewClasses;
+    }
 
+    public JButton getUploadMaterial() {
+        return uploadMaterial;
+    }
 
+    public void setUploadMaterial(JButton uploadMaterial) {
+        this.uploadMaterial = uploadMaterial;
+    }
 
+    public JButton getDeleteMaterial() {
+        return deleteMaterial;
+    }
+
+    public void setDeleteMaterial(JButton deleteMaterial) {
+        this.deleteMaterial = deleteMaterial;
+    }
+
+    public void view_class_list() {
+
+    }
 }

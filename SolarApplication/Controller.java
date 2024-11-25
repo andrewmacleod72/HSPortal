@@ -90,8 +90,6 @@ public class Controller {
                     }
                 }
                 if (validPassword) {
-//                    4
-//                    Albatros09
                     System.out.println(username + " is valid");
                     System.out.println(password + " is their password");
                     System.out.println("Firstname: " + database.getFirstName(username));
@@ -119,13 +117,23 @@ public class Controller {
                             break;
                         case "Teacher":
                             System.out.println("Teacher detected");
-                            /*
+                            ArrayList<Subject> classList = new ArrayList<>();
+                            classList.add(new Subject(444,true,"Maths", 100, 50, "100", false));
+                            classList.add(new Subject(555,true,"English", 100, 70, "100", false));
+                            classList.add(new Subject(472,false,"Computer Science", 100, 50, "100", true));
+
                             roleS = User.Role.valueOf(database.getRole(username).toUpperCase());
-                            Teacher teacher = new Teacher(username,password, roleS, database.getEmail(username), database.getSchoolID(username), "01/01/2004" );
-                            TeacherScreen t = new TeacherScreen(teacher);
+                            Teacher teacher = new Teacher(username,password, roleS, database.getEmail(username), database.getSchoolID(username), "DOB PENDING", database.getFirstNameTeacher(username),database.getLastNameTeacher(username),"SCHOOL NAME PENDING" );
+                            TeacherScreen t = new TeacherScreen(teacher, classList);
+                            t.getViewClasses().addActionListener(new ActionListener() {
+                                @Override
+                                public void actionPerformed(ActionEvent e) {
+                                    view_class_list();
+                                }
+                            });
                             break;
 
-                             */
+
                     }
                 }
 
@@ -135,6 +143,28 @@ public class Controller {
 
         }
     }
+
+    public void view_class_list(String subject_id){
+
+
+
+        /*
+        get from curriculum => if (subject_id == curric.getSubjectId()) {
+        return studentId;
+
+
+         */
+    }
+
+    public ArrayList<String> getDetailsFromStudentId(String student_id) {
+        ArrayList<String> details = new ArrayList<>();
+        details.add(database.getFirstName(student_id));
+        details.add(database.getLastName(student_id));
+        details.add(student_id);
+        return details;
+    }
+
+
 /*
             if (password == null) {
                valid = false;

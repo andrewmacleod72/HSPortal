@@ -105,6 +105,17 @@ public class DbConnect {
         return executeQuery(query, "lastName");
     }
 
+    public String getFirstNameTeacher(String userID){
+        String query = "SELECT firstName FROM Teacher WHERE TeacherID = " + userID;
+        return executeQuery(query, "firstName");
+    }
+
+    public String getLastNameTeacher(String userID){
+        String query = "SELECT surname FROM Teacher WHERE TeacherID = " + userID;
+        return executeQuery(query, "surname");
+    }
+
+
     public String getMerit(String userID){
         String query = "SELECT Merit FROM Student WHERE StudentID = " + userID;
         return executeQuery(query, "Merit");
