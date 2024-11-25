@@ -25,6 +25,13 @@ public class Controller {
                     validateLogin();
                 }
             });
+
+            loginScreen.getClearButton().addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    clear_login();
+                }
+            });
 //          System.out.println("Student object: " + s);
             ArrayList<Subject> subjects = new ArrayList<>();
             subjects.add(new Subject(444,true,"Maths", 100, 50, "100", false));
@@ -39,6 +46,9 @@ public class Controller {
         });
     }
 
+    public void clear_login(){
+    loginScreen.clear_fields();
+    }
     public void link_teacherSubjectYear(){
         /*
         SELECT CORRECT ROWS DEPENDING ON THE TEACHER ID:

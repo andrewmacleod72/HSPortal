@@ -109,7 +109,7 @@ JPanel foregroundP, backgroundP,logoPanel;
 
         enterIDlabel = new JLabel("Enter User ID");
         enterIDlabel.setForeground(Color.decode("#FFFFFF"));
-        enterIDlabel.setBounds(50, 170, 250, 30);
+        enterIDlabel.setBounds(50, 170, 300, 30);
         enterIDlabel.setFont(new Font("Arial", Font.BOLD, 18));
         foregroundP.add(enterIDlabel);
 
@@ -194,7 +194,7 @@ JPanel foregroundP, backgroundP,logoPanel;
     private void add_buttons(){
         signInButton = new JButton("Start Learning!");
         signInButton.setBounds(50, 390, 250,50);
-        signInButton.setFont(new Font("Inter", Font.PLAIN, 20));
+        signInButton.setFont(new Font("Inter", Font.BOLD, 20));
         signInButton.setOpaque(true);
         signInButton.setBackground(Color.decode("#D85461"));
         signInButton.setForeground(Color.decode("#FFFFFF"));
@@ -202,7 +202,7 @@ JPanel foregroundP, backgroundP,logoPanel;
 
         forgotButton = new JButton("Forgot Password?");
         forgotButton.setBounds(50, 450, 150,50);
-        forgotButton.setFont(new Font("Inter", Font.PLAIN, 12));
+        forgotButton.setFont(new Font("Inter", Font.BOLD, 13));
         forgotButton.setOpaque(true);
         forgotButton.setBackground(Color.decode("#D85461"));
         forgotButton.setForeground(Color.decode("#FFFFFF"));
@@ -210,7 +210,7 @@ JPanel foregroundP, backgroundP,logoPanel;
 
         clearButton = new JButton("Clear");
         clearButton.setBounds(220, 450, 75,50);
-        clearButton.setFont(new Font("Inter", Font.PLAIN, 12));
+        clearButton.setFont(new Font("Inter", Font.BOLD, 15));
         clearButton.setOpaque(true);
         clearButton.setBackground(Color.decode("#D6C663"));
         clearButton.setForeground(Color.decode("#000000"));
@@ -224,7 +224,7 @@ JPanel foregroundP, backgroundP,logoPanel;
 
         signUpButton = new JButton("Sign Up");
         signUpButton.setBounds(75, 530, 200,50);
-        signUpButton.setFont(new Font("Inter", Font.PLAIN, 15));
+        signUpButton.setFont(new Font("Inter", Font.BOLD, 15));
         signUpButton.setOpaque(true);
         signUpButton.setBackground(Color.decode("#D9D9D9"));
         signUpButton.setForeground(Color.decode("#000000"));
@@ -287,8 +287,12 @@ JPanel foregroundP, backgroundP,logoPanel;
     public void printInvalidUsername() {
         clear_labels();
         enterIDlabel.setText("Please enter a valid username");
-        enterIDlabel.setForeground(Color.decode("#D85461"));
+        enterIDlabel.setForeground(Color.RED);
         enterIDlabel.setFont(new Font("Arial", Font.BOLD, 18));
+
+        enterPasswordLabel.setText("Enter your password");
+        enterPasswordLabel.setForeground(Color.decode("#FFFFFF"));
+
         foregroundP.revalidate();
         foregroundP.repaint();
 
@@ -296,16 +300,20 @@ JPanel foregroundP, backgroundP,logoPanel;
 
     public void printInvalidPassword() {
         clear_labels();
+        enterIDlabel.setText("Enter Used ID");
+        enterIDlabel.setForeground(Color.decode("#FFFFFF"));
+
         enterPasswordLabel.setText("Your password is incorrect");
         enterPasswordLabel.setFont(new Font("Arial", Font.BOLD, 18));
-        enterPasswordLabel.setForeground(Color.decode("#D85461"));
+        enterPasswordLabel.setForeground(Color.RED);
         foregroundP.revalidate();
         foregroundP.repaint();
 
     }
 
     public void clear_fields() {
-
+        usernameField.setText("");
+        passwordField.setText("");
     }
 }
 

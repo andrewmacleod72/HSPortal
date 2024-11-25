@@ -311,14 +311,6 @@ public class StudentScreen extends UserScreen {
             closeButton.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
             curr_panel.add(closeButton);
 
-        //TODO REMOVE ------------------------------------------------------------ //
-        textField = new JTextField("HELLO");
-        textField.setForeground(Color.BLACK);
-        textField.setEditable(false);
-        textField.setBounds(10, 630, 50, 40);
-        textField.setFont(new Font("Arial", Font.BOLD, 14));
-        curr_panel.add(textField);
-
         ArrayList<Subject> optional = new ArrayList<Subject>();
         optional.add(new Subject(200, false, "Business", 120, 50, "101", true));
         optional.add(new Subject(201, false, "Admin", 120, 50, "101", true));
