@@ -8,7 +8,7 @@ import java.util.ArrayList;
 public class TeacherScreen extends UserScreen {
     private JLabel schoolName, userName;
     private Teacher teacher;
-    private JButton accountDetails, viewClasses, uploadMaterial, deleteMaterial;
+    private JButton accountDetails, viewClasses, uploadMaterial, deleteMaterial, viewStudentList;
     private ArrayList<Subject> classList;
 
 
@@ -94,7 +94,7 @@ public class TeacherScreen extends UserScreen {
             mainPanel.add(attendanceLabel);
 
 
-            JButton viewStudentList = new JButton("View Student List");
+            viewStudentList = new JButton("View Student List");
             viewStudentList.setBounds(325, 50 + (300 * i), 250, 50);
             viewStudentList.setFont(new Font("Arial", Font.PLAIN, 18));
             viewStudentList.setOpaque(true);
@@ -218,5 +218,13 @@ public class TeacherScreen extends UserScreen {
 
     public void view_class_list() {
 
+    }
+
+    public JButton getViewStudentList() {
+        return viewStudentList;
+    }
+
+    public void setViewStudentList(JButton viewStudentList) {
+        this.viewStudentList = viewStudentList;
     }
 }

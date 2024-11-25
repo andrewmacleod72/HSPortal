@@ -1,4 +1,5 @@
 import java.sql.*;
+import java.util.ArrayList;
 
 public class DbConnect {
     private static Connection mysqlConn = null;
@@ -187,6 +188,29 @@ public class DbConnect {
             e.printStackTrace();
             return false;
         }
+    }
+
+    //returns an arrayList of the studentIds in a certain subject
+    public ArrayList<String> getStudentsInCurriculum(String subject_id) {
+        String query = "SELECT student_id_column FROM your_table_name WHERE subject_id_column = ?";
+        ArrayList<String> studentIds = new ArrayList<>();
+        try {
+            // Prepare the SQL statement
+            PreparedStatement statement = mysqlConn.prepareStatement(query);
+
+            // Execute the query
+            ResultSet resultSet = statement.executeQuery();
+
+            // Process the result set
+            while (resultSet.next()) {
+                studentIds.add(resultSet.getString("student_id_column")); // Retrieve as String
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace(); // Log exception (consider using a logger for better error tracking)
+        }
+
+        return studentIds;
     }
 
     // Sets approvded to 1

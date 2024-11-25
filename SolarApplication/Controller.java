@@ -105,6 +105,7 @@ public class Controller {
                             //TESTING REMOVE LATER
                             System.out.println("Student detected");
                             roleS = User.Role.valueOf(database.getRole(username).toUpperCase());
+                            loginScreen.close();
                             ArrayList<Subject> subjects = new ArrayList<>();
                             subjects.add(new Subject(444,true,"Maths", 100, 50, "100", false));
                             subjects.add(new Subject(555,true,"English", 100, 70, "100", false));
@@ -118,6 +119,7 @@ public class Controller {
                         case "Teacher":
                             System.out.println("Teacher detected");
                             ArrayList<Subject> classList = new ArrayList<>();
+                            loginScreen.close();
                             classList.add(new Subject(444,true,"Maths", 100, 50, "100", false));
                             classList.add(new Subject(555,true,"English", 100, 70, "100", false));
                             classList.add(new Subject(472,false,"Computer Science", 100, 50, "100", true));
@@ -125,12 +127,7 @@ public class Controller {
                             roleS = User.Role.valueOf(database.getRole(username).toUpperCase());
                             Teacher teacher = new Teacher(username,password, roleS, database.getEmail(username), database.getSchoolID(username), "DOB PENDING", database.getFirstNameTeacher(username),database.getLastNameTeacher(username),"SCHOOL NAME PENDING" );
                             TeacherScreen t = new TeacherScreen(teacher, classList);
-                            t.getViewClasses().addActionListener(new ActionListener() {
-                                @Override
-                                public void actionPerformed(ActionEvent e) {
-                                    view_class_list();
-                                }
-                            });
+                            teacher_screen_functions(t);
                             break;
 
 
@@ -144,9 +141,23 @@ public class Controller {
         }
     }
 
+    public void teacher_screen_functions(TeacherScreen t) {
+        t.getViewStudentList().addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                System.out.println("View class list!");
+              //  view_class_list("1");
+            }
+        });
+    }
+
     public void view_class_list(String subject_id){
+        ArrayList<Student> students;
+        ArrayList<String> studentIdInClass = database.getStudentsInCurriculum(subject_id);
 
-
+        for (int i = 0; i < studentIdInClass.size(); i++) {
+            System.out.println(studentIdInClass.get(i));
+        }
 
         /*
         get from curriculum => if (subject_id == curric.getSubjectId()) {

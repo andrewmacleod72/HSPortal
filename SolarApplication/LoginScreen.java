@@ -315,6 +315,10 @@ JPanel foregroundP, backgroundP,logoPanel;
         usernameField.setText("");
         passwordField.setText("");
     }
+
+    public void close(){
+        frame.dispose();
+    }
 }
 
 
