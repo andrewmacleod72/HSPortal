@@ -26,6 +26,16 @@ public class Controller {
                 }
             });
 //          System.out.println("Student object: " + s);
+            ArrayList<Subject> subjects = new ArrayList<>();
+            subjects.add(new Subject(444,true,"Maths", 100, 50, "100", false));
+            subjects.add(new Subject(555,true,"English", 100, 70, "100", false));
+            subjects.add(new Subject(472,false,"Computer Science", 100, 50, "100", true));
+            subjects.add(new Subject(100,false,"PhysicsA", 100, 50, "100", false));
+            subjects.add(new Subject(101,false,"PhysicsB", 100, 50, "100", false));
+            subjects.add(new Subject(102,false,"PhysicsC", 100, 50, "100", false));
+
+            Teacher t = new Teacher("25","12345", User.Role.TEACHER, "T@tmail.com","1","12/03/1988", "Jill", "Henderson");
+            TeacherScreen ts = new TeacherScreen(t, subjects);
         });
     }
 
@@ -71,15 +81,25 @@ public class Controller {
                             //TESTING REMOVE LATER
                             System.out.println("Student detected");
                             roleS = User.Role.valueOf(database.getRole(username).toUpperCase());
+                            ArrayList<Subject> subjects = new ArrayList<>();
+                            subjects.add(new Subject(444,true,"Maths", 100, 50, "100", false));
+                            subjects.add(new Subject(555,true,"English", 100, 70, "100", false));
+                            subjects.add(new Subject(472,false,"Computer Science", 100, 50, "100", true));
+                            subjects.add(new Subject(100,false,"PhysicsA", 100, 50, "100", false));
+                            subjects.add(new Subject(101,false,"PhysicsB", 100, 50, "100", false));
+                            subjects.add(new Subject(102,false,"PhysicsC", 100, 50, "100", false));
                             Student student = new Student(username,password, roleS, database.getEmail(username), database.getSchoolID(username), "EXAMPLE", "ABC" );
-                            StudentScreen s = new StudentScreen(student, null);
+                            StudentScreen s = new StudentScreen(student, subjects);
                             break;
                         case "Teacher":
                             System.out.println("Teacher detected");
+                            /*
                             roleS = User.Role.valueOf(database.getRole(username).toUpperCase());
                             Teacher teacher = new Teacher(username,password, roleS, database.getEmail(username), database.getSchoolID(username), "01/01/2004" );
-                            TeacherScreen t = new TeacherScreen();
+                            TeacherScreen t = new TeacherScreen(teacher);
                             break;
+
+                             */
                     }
                 }
 
