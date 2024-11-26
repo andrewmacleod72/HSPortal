@@ -1,4 +1,6 @@
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class DbConnect {
     private static Connection mysqlConn = null;
@@ -61,17 +63,6 @@ public class DbConnect {
         } catch (SQLException e) {
             e.printStackTrace();
             return null;
-        }
-    }
-
-//    query method that executes UPDATE, INSERT, DELETE query's
-    public boolean executeChangeQuery(String query) {
-        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
-            int rowsAffected = preparedStatement.executeUpdate();
-            return rowsAffected > 0;
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return false;
         }
     }
 
@@ -142,10 +133,10 @@ public class DbConnect {
         String namesQuery = "SELECT SubjectName FROM Subject WHERE SubjectID = ?";
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(namesQuery)) {
             for (String s : subjects) {
-                preparedStatement.setString(1, s); 
+                preparedStatement.setString(1, s);
                 try (ResultSet resultSet = preparedStatement.executeQuery()) {
                     if (resultSet.next()) {
-                        subjectNames.add(resultSet.getString("SubjectName")); 
+                        subjectNames.add(resultSet.getString("SubjectName"));
                     }
                 }
             }
@@ -158,6 +149,11 @@ public class DbConnect {
 
 
 //    School Sign up
+
+    public String viewSchools() {
+        String query = "SELECT SchoolName FROM SchoolManager";
+        return executeQuery(query, "SchoolName");
+    }
 
     public Boolean signUpSchool(String schoolName, String address, String phone, String email, String password) {
         int status = 0; // School initially pending approval
@@ -240,6 +236,50 @@ public class DbConnect {
         String query = "DELETE FROM SchoolManager WHERE SchoolID = ?";
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
             preparedStatement.setString(1, schoolID);
+            int rowsAffected = preparedStatement.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    // SETTERS
+
+    //    query method that executes UPDATE, INSERT, DELETE query's
+    public boolean executeChangeQuery(String query) {
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            int rowsAffected = preparedStatement.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    // Increments students merit by 1
+    public boolean updateMerit(String studentID){
+        String query = "UPDATE Student SET Merit = Merit + 1 WHERE StudentID = " + studentID;
+        return (executeChangeQuery(query));
+    }
+
+    // Increments students Demerit by 1
+    public boolean updateDemerit(String studentID){
+        String query = "UPDATE Student SET Demerit = Demerit + 1 WHERE StudentID = " + studentID;
+        return (executeChangeQuery(query));
+    }
+
+    // SUBJECTS
+
+    public Boolean addSubject(String name, String max, String pass, String core, String schoolID) {
+        String query = "INSERT INTO Subject (SubjectName, MaxMarks, PassMarks, CoreSubject, SchoolID) VALUES (?, ?, ?, ?, ?)";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, name);
+            preparedStatement.setString(2, max);
+            preparedStatement.setString(3, pass);
+            preparedStatement.setString(4, core);
+            preparedStatement.setString(5, schoolID);
+
             int rowsAffected = preparedStatement.executeUpdate();
             return rowsAffected > 0;
         } catch (SQLException e) {
