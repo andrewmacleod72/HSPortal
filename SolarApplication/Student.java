@@ -29,11 +29,11 @@ public class Student extends User {
         this.lastname = lastname;
     }
 
-    /*
-        public __ viewCurriculum() {
+    public void viewCurriculum(String studentID) {
 
         }
 
+        /*
         public __ recordAttendance(String subjectId) {
 
         }

@@ -1,14 +1,19 @@
 //Imports
+
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Scanner;
 import java.util.ArrayList;
-import java.sql.*; // delete?
+
+import repos.StudentRepo;
+import repos.UserRepo;
 
 public class Controller {
     private String username, password;
-    DbConnect database = new DbConnect();
+
+    UserRepo userRepo = new UserRepo();
+    StudentRepo studentRepo = new StudentRepo();
 
     ArrayList<User> users = new ArrayList<>();
     LoginScreen loginScreen;
@@ -49,14 +54,14 @@ public class Controller {
         if (username.isEmpty() || username.equals("Enter your username")) {
             loginScreen.printInvalidUsername();
         } else {
-            if (database.validateUsername(username)) {
+            if (userRepo.validateUsername(username)) {
                 validUsername = true;
                 System.out.println("Username is valid");
                 if (password.isEmpty() || password.equals("Enter your password")) {
                     loginScreen.printInvalidPassword();
                 } else {
                     //password not null:
-                    if (database.validatePassword(password,username)) {
+                    if (userRepo.validatePassword(password,username)) {
                         //valid password
                         validPassword = true;
                     } else {
@@ -68,19 +73,22 @@ public class Controller {
 //                    Albatros09
                     System.out.println(username + " is valid");
                     System.out.println(password + " is their password");
-                    System.out.println("Firstname: " + database.getFirstName(username));
-                    System.out.println("Lastname: " + database.getLastName(username));
-                    System.out.println("Address: " + database.getAddress(username));
-                    System.out.println("Merits: " + database.getMerit(username));
-                    System.out.println("Demerits: " + database.getDemerit(username));
-                    System.out.println("Subjects: " + database.viewCurriculum(username));
-                    role = database.getRole(username);
+                    role = userRepo.getRole(username);
                     User.Role roleS;
                     switch (role) {
                         case "Student":
                             //TESTING REMOVE LATER
                             System.out.println("Student detected");
-                            roleS = User.Role.valueOf(database.getRole(username).toUpperCase());
+
+                            //test data
+                            System.out.println("Firstname: " + studentRepo.getFirstName(username));
+                            System.out.println("Lastname: " + studentRepo.getLastName(username));
+                            System.out.println("Address: " + userRepo.getAddress(username));
+                            System.out.println("Merits: " + studentRepo.getMerit(username));
+                            System.out.println("Demerits: " + studentRepo.getDemerit(username));
+                            System.out.println("Subjects: " + studentRepo.viewCurriculum(username));
+
+                            roleS = User.Role.valueOf(userRepo.getRole(username).toUpperCase());
                             ArrayList<Subject> subjects = new ArrayList<>();
                             subjects.add(new Subject(444,true,"Maths", 100, 50, "100", false));
                             subjects.add(new Subject(555,true,"English", 100, 70, "100", false));
@@ -88,7 +96,7 @@ public class Controller {
                             subjects.add(new Subject(100,false,"PhysicsA", 100, 50, "100", false));
                             subjects.add(new Subject(101,false,"PhysicsB", 100, 50, "100", false));
                             subjects.add(new Subject(102,false,"PhysicsC", 100, 50, "100", false));
-                            Student student = new Student(username,password, roleS, database.getEmail(username), database.getSchoolID(username), "EXAMPLE", "ABC" );
+                            Student student = new Student(username,password, roleS, userRepo.getEmail(username), userRepo.getSchoolID(username), "EXAMPLE", "ABC" );
                             StudentScreen s = new StudentScreen(student, subjects);
                             break;
                         case "Teacher":
