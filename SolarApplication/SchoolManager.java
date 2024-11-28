@@ -12,7 +12,7 @@ public class SchoolManager extends User {
     public SchoolManager(String userId, String password, String email, String schoolId,
                          String schoolName, String status, String phoneNumber, String address,
                          int maxOptional, String subjectsPassedReq, int minOptional, String firstname, String surname) {
-        super(userId, password, email, schoolId, Role.MANAGER, firstname, surname);
+        super(userId, password, email, schoolId, Role.MANAGER, firstname, surname, schoolName);
         this.schoolId = String.valueOf(userId);
         this.schoolName = schoolName;
         this.status = status;

@@ -14,7 +14,7 @@ public class StudentScreen extends UserScreen {
    private ArrayList<Subject> subjects;
     private int number_subjects;
     public StudentScreen(Student student, ArrayList<Subject> subjects){
-        //super();
+        super(student);
         this.student = student;
         this.subjects = subjects;
         //boolean st;
@@ -34,17 +34,17 @@ public class StudentScreen extends UserScreen {
         } else {
             set_mainFrame(subjects.size());
         }
-        add_left_labels(student.getStudentID(),student.getFirstname(),student.getLastname(),51,10,student.getRole().toString());
+        add_left_labels(student.getStudentID(),student.getFirstname(),student.getSurname(),student.getRole().toString());
     }
 
-    protected void add_left_labels(String id,String firstname, String surname, int meritC, int demeritC, String role){
+    protected void add_left_labels(String id,String firstname, String surname, String role){
 
         mainPanel.remove(outputLabel);
         mainPanel.remove(memoryLabel);
 
-        schoolName = new JLabel("Example Academy");
-        schoolName.setFont(new Font("Arial", Font.PLAIN, 20));
-        schoolName.setBounds(1, 10, 250, 250);
+        schoolName = new JLabel(student.getSchoolName());
+        schoolName.setFont(new Font("Arial", Font.PLAIN, 25));
+        schoolName.setBounds(1, 15, 250, 250);
         topPanel.add(schoolName);
 
         userName = new JLabel(firstname + " " + surname);
@@ -67,7 +67,7 @@ public class StudentScreen extends UserScreen {
         outputLabel.setFont(new Font("Arial", Font.PLAIN, 30));
         leftPanel.add(outputLabel);
 
-        merits = new JLabel(String.valueOf(meritC));
+        merits = new JLabel(student.getMerit());
         merits.setBounds(240,480,300,25);
         merits.setFont(new Font("Arial", Font.BOLD, 27));
         merits.setForeground(Color.decode("#D44646"));
@@ -78,7 +78,7 @@ public class StudentScreen extends UserScreen {
         outputLabel.setFont(new Font("Arial", Font.PLAIN, 30));
         leftPanel.add(outputLabel);
 
-        demerits = new JLabel(String.valueOf(demeritC)); //TODO get demerits from database
+        demerits = new JLabel(student.getDemerit());
         demerits.setBounds(240,520,300,25);
         demerits.setFont(new Font("Arial", Font.BOLD, 27));
         demerits.setForeground(Color.decode("#D44646"));
@@ -179,15 +179,6 @@ public class StudentScreen extends UserScreen {
     }
 
     protected void add_buttons(){
-        accountDetails = new JButton("Account Details");
-        accountDetails.setBounds(25, 350, 250,50);
-        accountDetails.setFont(new Font("Inter", Font.PLAIN, 20));
-        accountDetails.setOpaque(true);
-        accountDetails.setBackground(Color.decode("#686963"));
-        accountDetails.setForeground(Color.decode("#FFFFFF"));
-        accountDetails.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2)); // 1-point border
-        leftPanel.add(accountDetails);
-
         viewSubjects = new JButton("View Subjects");
         viewSubjects.setBounds(25, 415, 250,50);
         viewSubjects.setFont(new Font("Inter", Font.PLAIN, 20));
@@ -319,14 +310,6 @@ public class StudentScreen extends UserScreen {
             closeButton.setForeground(Color.decode("#FFFFFF"));
             closeButton.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
             curr_panel.add(closeButton);
-
-        //TODO REMOVE ------------------------------------------------------------ //
-        textField = new JTextField("HELLO");
-        textField.setForeground(Color.BLACK);
-        textField.setEditable(false);
-        textField.setBounds(10, 630, 50, 40);
-        textField.setFont(new Font("Arial", Font.BOLD, 14));
-        curr_panel.add(textField);
 
         ArrayList<Subject> optional = new ArrayList<Subject>();
         optional.add(new Subject(200, false, "Business", 120, 50, "101", true));
