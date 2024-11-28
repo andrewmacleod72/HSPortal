@@ -15,8 +15,8 @@ JPanel foregroundP, backgroundP,logoPanel;
     protected JPanel centralPanel, backgroundPanel;
     private JTextField usernameField;
     private JPasswordField passwordField;
-    private JButton signInButton, forgotButton;
-    private JLabel label, label2;
+    private JButton signInButton, forgotButton, clearButton, signUpButton;
+    private JLabel label, label2, enterIDlabel, enterPasswordLabel;
     public LoginScreen(){
         super();
         System.out.println("LOGIN SCREEN CREATED");
@@ -26,7 +26,7 @@ JPanel foregroundP, backgroundP,logoPanel;
         foregroundP = new JPanel();
         foregroundP.setBackground(Color.decode("#686963"));
         foregroundP.setLayout(null);
-        foregroundP.setBounds((foregroundP.getX() + screenWidth) / 6, 100, 400, 600);
+        foregroundP.setBounds((foregroundP.getX() + screenWidth) / 6, 100, 350, 600);
 
         backgroundP = new JPanel();
         backgroundP.setBackground(Color.BLACK);
@@ -107,16 +107,20 @@ JPanel foregroundP, backgroundP,logoPanel;
         label.setForeground(Color.decode("#FFFFFF"));
         foregroundP.add(label);
 
-        /*
+        enterIDlabel = new JLabel("Enter User ID");
+        enterIDlabel.setForeground(Color.decode("#FFFFFF"));
+        enterIDlabel.setBounds(50, 170, 300, 30);
+        enterIDlabel.setFont(new Font("Arial", Font.BOLD, 18));
+        foregroundP.add(enterIDlabel);
 
 
-        JLabel label2 = new JLabel("Enter Password");
-        label2.setBounds(50, 300, 250, 30);
-        label2.setFont(new Font("Arial", Font.BOLD, 40));
-        label2.setForeground(Color.GRAY);
-        foregroundP.add(label2);
+        enterPasswordLabel = new JLabel("Enter Password");
+        enterPasswordLabel.setForeground(Color.decode("#FFFFFF"));
+        enterPasswordLabel.setBounds(50, 270, 250, 30);
+        enterPasswordLabel.setFont(new Font("Arial", Font.BOLD, 18));
+        foregroundP.add(enterPasswordLabel);
 
-         */
+
 
     }
 
@@ -189,21 +193,59 @@ JPanel foregroundP, backgroundP,logoPanel;
 
     private void add_buttons(){
         signInButton = new JButton("Start Learning!");
-        signInButton.setBounds(50, 400, 250,50);
-        signInButton.setFont(new Font("Inter", Font.PLAIN, 20));
+        signInButton.setBounds(50, 390, 250,50);
+        signInButton.setFont(new Font("Inter", Font.BOLD, 20));
         signInButton.setOpaque(true);
         signInButton.setBackground(Color.decode("#D85461"));
         signInButton.setForeground(Color.decode("#FFFFFF"));
         foregroundP.add(signInButton);
 
         forgotButton = new JButton("Forgot Password?");
-        forgotButton.setBounds(90, 500, 170,50);
-        forgotButton.setFont(new Font("Inter", Font.PLAIN, 15));
+        forgotButton.setBounds(50, 450, 150,50);
+        forgotButton.setFont(new Font("Inter", Font.BOLD, 13));
         forgotButton.setOpaque(true);
         forgotButton.setBackground(Color.decode("#D85461"));
         forgotButton.setForeground(Color.decode("#FFFFFF"));
         foregroundP.add(forgotButton);
 
+        clearButton = new JButton("Clear");
+        clearButton.setBounds(220, 450, 75,50);
+        clearButton.setFont(new Font("Inter", Font.BOLD, 15));
+        clearButton.setOpaque(true);
+        clearButton.setBackground(Color.decode("#D6C663"));
+        clearButton.setForeground(Color.decode("#000000"));
+        foregroundP.add(clearButton);
+
+        JLabel label = new JLabel("-  -  or  -  -");
+        label.setBounds(140,490,300,50);
+        label.setFont(new Font("Arial", Font.BOLD, 15));
+        label.setForeground(Color.decode("#FFFFFF"));
+        foregroundP.add(label);
+
+        signUpButton = new JButton("Sign Up");
+        signUpButton.setBounds(75, 530, 200,50);
+        signUpButton.setFont(new Font("Inter", Font.BOLD, 15));
+        signUpButton.setOpaque(true);
+        signUpButton.setBackground(Color.decode("#D9D9D9"));
+        signUpButton.setForeground(Color.decode("#000000"));
+        foregroundP.add(signUpButton);
+
+    }
+
+    public JButton getClearButton() {
+        return clearButton;
+    }
+
+    public void setClearButton(JButton clearButton) {
+        this.clearButton = clearButton;
+    }
+
+    public JButton getSignUpButton() {
+        return signUpButton;
+    }
+
+    public void setSignUpButton(JButton signUpButton) {
+        this.signUpButton = signUpButton;
     }
 
     public JButton getLoginButton() {
@@ -244,11 +286,13 @@ JPanel foregroundP, backgroundP,logoPanel;
 
     public void printInvalidUsername() {
         clear_labels();
-        label = new JLabel("Please enter a valid username");
-        label.setBounds(50, 160, 300, 50);
-        label.setFont(new Font("Arial", Font.BOLD, 16));
-        label.setForeground(Color.decode("#D85461"));
-        foregroundP.add(label);
+        enterIDlabel.setText("Please enter a valid username");
+        enterIDlabel.setForeground(Color.RED);
+        enterIDlabel.setFont(new Font("Arial", Font.BOLD, 18));
+
+        enterPasswordLabel.setText("Enter your password");
+        enterPasswordLabel.setForeground(Color.decode("#FFFFFF"));
+
         foregroundP.revalidate();
         foregroundP.repaint();
 
@@ -256,14 +300,24 @@ JPanel foregroundP, backgroundP,logoPanel;
 
     public void printInvalidPassword() {
         clear_labels();
-        label2 = new JLabel("Your password is incorrect");
-        label2.setBounds(50, 260, 300, 50);
-        label2.setFont(new Font("Arial", Font.BOLD, 18));
-        label2.setForeground(Color.decode("#D85461"));
-        foregroundP.add(label2);
+        enterIDlabel.setText("Enter Used ID");
+        enterIDlabel.setForeground(Color.decode("#FFFFFF"));
+
+        enterPasswordLabel.setText("Your password is incorrect");
+        enterPasswordLabel.setFont(new Font("Arial", Font.BOLD, 18));
+        enterPasswordLabel.setForeground(Color.RED);
         foregroundP.revalidate();
         foregroundP.repaint();
 
+    }
+
+    public void clear_fields() {
+        usernameField.setText("");
+        passwordField.setText("");
+    }
+
+    public void close(){
+        frame.dispose();
     }
 }
 
