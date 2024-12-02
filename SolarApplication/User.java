@@ -6,9 +6,9 @@ public class User {
     protected String schoolId;
     protected Role role;
 
-    public User(String userId, String password, String email, String schoolId, Role role) {
+    public User(String userId, String email, String schoolId, Role role) {
         this.userId = userId;
-        this.encryptedPassword = HashPassword.hash(password);
+   //     this.encryptedPassword = HashPassword.hash(password);
         this.email = email;
         this.schoolId = schoolId;
         this.role = role;
@@ -19,9 +19,9 @@ public class User {
         return encryptedPassword;
     }
 
-    public void setEncryptedPassword(String encryptedPassword) {
+    /* public void setEncryptedPassword(String encryptedPassword) {
         this.encryptedPassword = encryptedPassword;
-    }
+    } */
 
     public String getUserId() {
         return userId;

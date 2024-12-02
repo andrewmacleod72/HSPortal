@@ -8,13 +8,13 @@ import java.util.List;
 
 public class StudentRepo extends BaseRepo {
 
-    public String getFirstName(String userID) {
-        String query = "SELECT firstName FROM Student WHERE StudentID = " + userID;
+    public String getFirstname(String userID) {
+        String query = "SELECT firstname FROM Student WHERE StudentID = " + userID;
         return executeQuery(query, "firstName");
     }
 
-    public String getLastName(String userID) {
-        String query = "SELECT lastName FROM Student WHERE StudentID = " + userID;
+    public String getSurname(String userID) {
+        String query = "SELECT surname FROM Student WHERE StudentID = " + userID;
         return executeQuery(query, "lastName");
     }
 
