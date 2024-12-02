@@ -3,8 +3,8 @@ public class Teacher extends User {
     private final String teacherId;
     private String dob;
 
-    public Teacher(String userId, String password, Role role, String email, String schoolId, String dob, String firstname, String surname, String schoolName) {
-        super(userId, password, email, schoolId, Role.TEACHER, firstname, surname, schoolName);
+    public Teacher(String userId, String password, Role role, String email, String schoolId, String dob, String firstname, String surname) {
+        super(userId, password, email, schoolId, Role.TEACHER, firstname, surname);
         this.teacherId = String.valueOf(userId);
         this.dob = dob;
     }

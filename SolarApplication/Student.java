@@ -29,6 +29,9 @@ public class Student extends User {
         this.lastname = lastname;
     }
 
+    public String getMerit() {
+        return "12";
+    }
     public void viewCurriculum(String studentID) {
 
         }
