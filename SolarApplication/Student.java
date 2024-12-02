@@ -7,8 +7,8 @@ public class Student extends UserInfo {
     private ArrayList<Subject> subjects;
     private String firstname, surname, merit, demerit;
 
-    public Student(String userId, String password, Role role, String email, String schoolId, String firstname, String surname, String merit, String demerit, ArrayList<Subject> subjects) {
-        super(userId, password, Role.STUDENT, email, schoolId, firstname, surname, subjects);
+    public Student(String userId,Role role, String email, String schoolId, String firstname, String surname, String merit, String demerit, ArrayList<Subject> subjects) {
+        super(userId, Role.STUDENT, email, schoolId, firstname, surname, subjects);
         this.studentID = userId;
         this.firstname = firstname;
         this.surname = surname;

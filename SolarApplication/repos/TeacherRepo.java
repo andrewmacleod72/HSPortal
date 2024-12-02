@@ -12,7 +12,7 @@ public class TeacherRepo extends BaseRepo {
         return executeQuery(query, "SchoolID");
     }
 
-    public String getFirstName(String teacherID) {
+    public String getFirstname(String teacherID) {
         String query = "SELECT firstname FROM Teacher WHERE TeacherID = " + teacherID;
         return executeQuery(query, "firstname");
     }
