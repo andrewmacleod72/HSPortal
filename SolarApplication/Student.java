@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class Student extends User {
+public class Student extends UserInfo {
 
     private final String studentID;
 
@@ -8,7 +8,7 @@ public class Student extends User {
     private String firstname, surname, merit, demerit;
 
     public Student(String userId, String password, Role role, String email, String schoolId, String firstname, String surname, String merit, String demerit, ArrayList<Subject> subjects) {
-        super(userId, password, email, schoolId, Role.STUDENT);
+        super(userId, password, Role.STUDENT, email, schoolId, firstname, surname, subjects);
         this.studentID = userId;
         this.firstname = firstname;
         this.surname = surname;

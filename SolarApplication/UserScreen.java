@@ -7,10 +7,10 @@ import java.util.ArrayList;
 
 public abstract class UserScreen extends GUI{
     protected JPanel mainPanel, leftPanel, topPanel;
-    protected User user;
+    protected UserInfo user;
 
 
-    public UserScreen(User user){
+    public UserScreen(UserInfo user){
         super();
         this.user = user;
 
@@ -146,7 +146,7 @@ public abstract class UserScreen extends GUI{
         });
     }
 
-    protected void view_account_details(User user){
+    protected void view_account_details(UserInfo user){
             JFrame account_details_frame = new JFrame(user.getFirstname() + " " + user.getSurname() + "'s Account Details");
             account_details_frame.setSize(400, 550);
             account_details_frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
@@ -186,12 +186,12 @@ public abstract class UserScreen extends GUI{
             outputLabel.setFont(new Font("Arial", Font.PLAIN, 18));
             curr_panel.add(outputLabel);
 
-            //TODO get what school they're in
+           /* //TODO get what school they're in
             outputLabel = new JLabel("school: " + user.getSchoolName());
             outputLabel.setBounds(45, 220, 300, 100);
             outputLabel.setFont(new Font("Arial", Font.PLAIN, 18));
             curr_panel.add(outputLabel);
-
+*/
 
             JButton changePasswordButton = new JButton("change password");
         changePasswordButton.setBounds(100, 340, 200, 50);

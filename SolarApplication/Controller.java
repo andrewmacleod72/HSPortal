@@ -7,6 +7,7 @@ import java.util.Scanner;
 import java.util.ArrayList;
 
 import repos.StudentRepo;
+import repos.TeacherRepo;
 import repos.UserRepo;
 
 public class Controller {
@@ -14,6 +15,7 @@ public class Controller {
 
     UserRepo userRepo = new UserRepo();
     StudentRepo studentRepo = new StudentRepo();
+    TeacherRepo teacherRepo = new TeacherRepo();
 
     ArrayList<User> users = new ArrayList<>();
     LoginScreen loginScreen;
@@ -39,29 +41,30 @@ public class Controller {
             subjects.add(new Subject(101,false,"PhysicsB", 100, 50, "100", false));
             subjects.add(new Subject(102,false,"PhysicsC", 100, 50, "100", false));
 
-            Teacher t = new Teacher("25","12345", User.Role.TEACHER, "T@tmail.com","1","12/03/1988", "Jill", "Henderson");
+
+            Teacher t = new Teacher("25","12345", User.Role.TEACHER, "T@tmail.com","1","12/03/1988", teacherRepo.getFirstName("25"), teacherRepo.getSurname("25"), subjects);
             TeacherScreen ts = new TeacherScreen(t, subjects);
         });
     }
 
     public void validateLogin() {
-        String username = loginScreen.getUsernameField().getText();
+        String userId = loginScreen.getUsernameField().getText();
         char[] passwordA = loginScreen.getPasswordField().getPassword();
         String password = new String(passwordA);
         String role;
         boolean valid;
         boolean validUsername, validPassword = false;
-        if (username.isEmpty() || username.equals("Enter your username")) {
+        if (userId.isEmpty() || userId.equals("Enter your username")) {
             loginScreen.printInvalidUsername();
         } else {
-            if (userRepo.validateUsername(username)) {
+            if (userRepo.validateUsername(userId)) {
                 validUsername = true;
                 System.out.println("Username is valid");
                 if (password.isEmpty() || password.equals("Enter your password")) {
                     loginScreen.printInvalidPassword();
                 } else {
                     //password not null:
-                    if (userRepo.validatePassword(password,username)) {
+                    if (userRepo.validatePassword(password,userId)) {
                         //valid password
                         validPassword = true;
                     } else {
@@ -71,24 +74,25 @@ public class Controller {
                 if (validPassword) {
 //                    4
 //                    Albatros09
-                    System.out.println(username + " is valid");
+                    System.out.println(userId + " is valid");
                     System.out.println(password + " is their password");
-                    role = userRepo.getRole(username);
+                    role = userRepo.getRole(userId);
                     User.Role roleS;
                     switch (role) {
                         case "Student":
                             //TESTING REMOVE LATER
+                            String studentId = userId;
                             System.out.println("Student detected");
 
                             //test data
-                            System.out.println("Firstname: " + studentRepo.getFirstName(username));
-                            System.out.println("Lastname: " + studentRepo.getLastName(username));
-                            System.out.println("Address: " + userRepo.getAddress(username));
-                            System.out.println("Merits: " + studentRepo.getMerit(username));
-                            System.out.println("Demerits: " + studentRepo.getDemerit(username));
-                            System.out.println("Subjects: " + studentRepo.viewCurriculum(username));
+                            System.out.println("Firstname: " + studentRepo.getFirstName(studentId));
+                            System.out.println("Lastname: " + studentRepo.getLastName(studentId));
+                            System.out.println("Address: " + userRepo.getAddress(studentId));
+                            System.out.println("Merits: " + studentRepo.getMerit(studentId));
+                            System.out.println("Demerits: " + studentRepo.getDemerit(studentId));
+                            System.out.println("Subjects: " + studentRepo.viewCurriculum(studentId));
 
-                            roleS = User.Role.valueOf(userRepo.getRole(username).toUpperCase());
+                            roleS = User.Role.valueOf(userRepo.getRole(studentId).toUpperCase());
                             ArrayList<Subject> subjects = new ArrayList<>();
                             subjects.add(new Subject(444,true,"Maths", 100, 50, "100", false));
                             subjects.add(new Subject(555,true,"English", 100, 70, "100", false));
@@ -96,7 +100,7 @@ public class Controller {
                             subjects.add(new Subject(100,false,"PhysicsA", 100, 50, "100", false));
                             subjects.add(new Subject(101,false,"PhysicsB", 100, 50, "100", false));
                             subjects.add(new Subject(102,false,"PhysicsC", 100, 50, "100", false));
-                            Student student = new Student(username,password, roleS, userRepo.getEmail(username), userRepo.getSchoolID(username), "EXAMPLE", "ABC" , "1", "2", subjects);
+                            Student student = new Student(studentId,password, roleS, userRepo.getEmail(studentId), userRepo.getSchoolID(studentId), "EXAMPLE", "ABC" , "1", "2", subjects);
                             StudentScreen s = new StudentScreen(student, subjects);
                             break;
                         case "Teacher":

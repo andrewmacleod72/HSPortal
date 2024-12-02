@@ -52,7 +52,7 @@ public class StudentRepo extends BaseRepo {
          */
 
         // gets all subjectNames from list of SubjectIDs and adds to list
-        String namesQuery = "SELECT SubjectName FROM Subject WHERE SubjectID = ?";
+        String namesQuery = "SELECT * FROM Subject WHERE SubjectID = ?";
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(namesQuery)) {
             for (String s : subjects) {
                 preparedStatement.setString(1, s);
