@@ -3,10 +3,10 @@ public class Subject {
     private boolean core_subject, pending;
     private String subject_name;
     private int max_marks;
-    private int pass_marks;
+    private int pass_marks, attendance;
     private String school_id;
 
-    public Subject(int subject_id, boolean core_subject, String subject_name, int max_marks, int pass_marks, String school_id, boolean pending){
+    public Subject(int subject_id, boolean core_subject, String subject_name, int max_marks, int pass_marks, String school_id, boolean pending, int attendance){
         this.subject_id = subject_id;
         this.core_subject = core_subject;
         this.subject_name = subject_name;
@@ -14,10 +14,19 @@ public class Subject {
         this.pass_marks = pass_marks;
         this.school_id = school_id;
         this.pending = pending;
+        this.attendance = attendance;
     }
 
     public boolean isPending() {
         return pending;
+    }
+
+    public int getAttendance() {
+        return attendance;
+    }
+
+    public void setAttendance(int attendance) {
+        this.attendance = attendance;
     }
 
     public void setPending(boolean pending) {
