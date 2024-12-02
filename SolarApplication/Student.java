@@ -15,10 +15,7 @@ public class Student extends UserInfo {
         this.merit = merit;
         this.demerit = demerit;
         this.subjects = subjects;
-
-
     }
-
 
     public ArrayList<Subject> getSubjects() {
         return subjects;

@@ -2,6 +2,7 @@
 
 import repos.StudentRepo;
 import repos.TeacherRepo;
+import repos.SchoolManagerRepo;
 import repos.UserRepo;
 
 import javax.swing.*;
@@ -16,13 +17,14 @@ public class Controller {
     UserRepo userRepo = new UserRepo();
     StudentRepo studentRepo = new StudentRepo();
     TeacherRepo teacherRepo = new TeacherRepo();
+    SchoolManagerRepo manageRepo = new SchoolManagerRepo();
 
     ArrayList<User> users = new ArrayList<>();
     LoginScreen loginScreen;
     Scanner sc = new Scanner(System.in);
 
     public Controller() {
-//        Boolean test = database.signUpSchool("Boclair Academy", "72 School Avenue", "07527162356", "BoclairAcademy@school.com", "boclair123");
+//        Boolean test = manageRepo.signUpSchool("Boclair Academy", "72 School Avenue", "07527162356", "BoclairAcademy@school.com", "boclair123");
 //        System.out.println(test);
         SwingUtilities.invokeLater(() -> {
             loginScreen = new LoginScreen();

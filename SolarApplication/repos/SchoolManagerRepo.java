@@ -82,12 +82,14 @@ public class SchoolManagerRepo extends BaseRepo {
         if (schoolID == null) {
             return false;
         }
-        String query = "INSERT INTO User (Address, Email, Password, SchoolID) VALUES (?, ?, ?, ?)";
+        String role = "Manager";
+        String query = "INSERT INTO User (Address, Email, Role, Password, SchoolID) VALUES (?, ?, ?, ?, ?)";
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
             preparedStatement.setString(1, address);
             preparedStatement.setString(2, email);
-            preparedStatement.setString(3, password);
-            preparedStatement.setString(4, schoolID);
+            preparedStatement.setString(3, role);
+            preparedStatement.setString(4, password);
+            preparedStatement.setString(5, schoolID);
 
             int rowsAffected = preparedStatement.executeUpdate();
             return rowsAffected > 0;

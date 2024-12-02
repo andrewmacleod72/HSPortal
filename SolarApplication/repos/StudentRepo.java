@@ -15,7 +15,7 @@ public class StudentRepo extends BaseRepo {
 
     public String getSurname(String userID) {
         String query = "SELECT surname FROM Student WHERE StudentID = " + userID;
-        return executeQuery(query, "lastName");
+        return executeQuery(query, "surname");
     }
 
     public String getMerit(String userID) {

@@ -22,6 +22,4 @@ public class Teacher extends UserInfo {
     public void setDob(String dob) {
         this.dob = dob;
     }
-
-
 }
