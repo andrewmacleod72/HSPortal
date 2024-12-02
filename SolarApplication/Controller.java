@@ -71,12 +71,12 @@ public class Controller {
                     role = userRepo.getRole(userId);
 
                     ArrayList<Subject> subjects = new ArrayList<>();
-                    subjects.add(new Subject(444, true, "Maths", 100, 50, "100", false));
-                    subjects.add(new Subject(555, true, "English", 100, 70, "100", false));
-                    subjects.add(new Subject(472, false, "Computer Science", 100, 50, "100", true));
-                    subjects.add(new Subject(100, false, "PhysicsA", 100, 50, "100", false));
-                    subjects.add(new Subject(101, false, "PhysicsB", 100, 50, "100", false));
-                    subjects.add(new Subject(102, false, "PhysicsC", 100, 50, "100", false));
+                    subjects.add(new Subject(444, true, "Maths", 100, 50, "100", false, 100));
+                    subjects.add(new Subject(555, true, "English", 100, 70, "100", false, 98));
+                    subjects.add(new Subject(472, false, "Computer Science", 100, 50, "100", true, 97));
+                    subjects.add(new Subject(100, false, "PhysicsA", 100, 50, "100", false, 100));
+                    subjects.add(new Subject(101, false, "PhysicsB", 100, 50, "100", false, 75));
+                    subjects.add(new Subject(102, false, "PhysicsC", 100, 50, "100", false, 80));
 
                     User.Role roleS;
 
