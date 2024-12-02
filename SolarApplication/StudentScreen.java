@@ -42,10 +42,10 @@ public class StudentScreen extends UserScreen {
         mainPanel.remove(outputLabel);
         mainPanel.remove(memoryLabel);
 
-        schoolName = new JLabel(student.getSchoolName());
+       /* schoolName = new JLabel(student.getSchoolName());
         schoolName.setFont(new Font("Arial", Font.PLAIN, 25));
         schoolName.setBounds(1, 15, 250, 250);
-        topPanel.add(schoolName);
+        topPanel.add(schoolName); */
 
         userName = new JLabel(firstname + " " + surname);
         userName.setBounds(25,265,300,25);
