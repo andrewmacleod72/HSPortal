@@ -1,8 +1,8 @@
 //Imports
 
+import repos.SchoolManagerRepo;
 import repos.StudentRepo;
 import repos.TeacherRepo;
-import repos.SchoolManagerRepo;
 import repos.UserRepo;
 
 import javax.swing.*;
@@ -17,14 +17,14 @@ public class Controller {
     UserRepo userRepo = new UserRepo();
     StudentRepo studentRepo = new StudentRepo();
     TeacherRepo teacherRepo = new TeacherRepo();
-    SchoolManagerRepo manageRepo = new SchoolManagerRepo();
+    SchoolManagerRepo managerRepo = new SchoolManagerRepo();
 
     ArrayList<User> users = new ArrayList<>();
     LoginScreen loginScreen;
     Scanner sc = new Scanner(System.in);
 
     public Controller() {
-//        Boolean test = manageRepo.signUpSchool("Boclair Academy", "72 School Avenue", "07527162356", "BoclairAcademy@school.com", "boclair123");
+//        Boolean test = database.signUpSchool("Boclair Academy", "72 School Avenue", "07527162356", "BoclairAcademy@school.com", "boclair123");
 //        System.out.println(test);
         SwingUtilities.invokeLater(() -> {
             loginScreen = new LoginScreen();
@@ -108,6 +108,14 @@ public class Controller {
                             Teacher t = new Teacher(teacherId, roleS, userRepo.getEmail(teacherId), userRepo.getSchoolID(teacherId), teacherRepo.getDOB(teacherId), teacherRepo.getFirstname(teacherId), teacherRepo.getSurname(teacherId), subjects);
                             TeacherScreen ts = new TeacherScreen(t, subjects);
                             break;
+
+                        case "Manager"    :
+                            System.out.println("Manager detected");
+
+                            String schoolId = userId;
+                            roleS = User.Role.valueOf(userRepo.getRole(schoolId).toUpperCase());
+                            SchoolManager m = new SchoolManager(schoolId, managerRepo.getEmail(schoolId), managerRepo.getSchoolName(schoolId), managerRepo.getStatus(schoolId), managerRepo.getPhoneNumber(schoolId), managerRepo.getAddress(schoolId), managerRepo.getOptionalSubjectsMax(schoolId), managerRepo.getOptionalSubjectsMin(schoolId), managerRepo.getSubjectPassedReq(schoolId));
+                            ManagerScreen ms = new ManagerScreen(m);
                     }
                 }
 
