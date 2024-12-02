@@ -13,8 +13,8 @@ public class SubjectRepo extends BaseRepo {
     }
 
     public String getCoreSubject(String subjectID) {
-        String query = "SELECT CoreSubect FROM Subject WHERE SubjectID = " + subjectID;
-        return executeQuery(query, "CoreSubect");
+        String query = "SELECT CoreSubject FROM Subject WHERE SubjectID = " + subjectID;
+        return executeQuery(query, "CoreSubject");
     }
 
 }
