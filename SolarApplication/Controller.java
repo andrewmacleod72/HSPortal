@@ -96,7 +96,7 @@ public class Controller {
                             subjects.add(new Subject(100,false,"PhysicsA", 100, 50, "100", false));
                             subjects.add(new Subject(101,false,"PhysicsB", 100, 50, "100", false));
                             subjects.add(new Subject(102,false,"PhysicsC", 100, 50, "100", false));
-                            Student student = new Student(username,password, roleS, userRepo.getEmail(username), userRepo.getSchoolID(username), "EXAMPLE", "ABC" );
+                            Student student = new Student(username,password, roleS, userRepo.getEmail(username), userRepo.getSchoolID(username), "EXAMPLE", "ABC" , "1", "2", subjects);
                             StudentScreen s = new StudentScreen(student, subjects);
                             break;
                         case "Teacher":

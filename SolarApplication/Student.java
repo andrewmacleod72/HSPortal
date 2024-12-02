@@ -1,16 +1,31 @@
+import java.util.ArrayList;
+
 public class Student extends User {
 
     private final String studentID;
-    private String firstname;
-    private String lastname;
 
-    public Student(String userId, String password, Role role, String email, String schoolId, String firstname, String surname) {
-        super(userId, password, email, schoolId, Role.STUDENT, firstname, surname);
+    private ArrayList<Subject> subjects;
+    private String firstname, surname, merit, demerit;
+
+    public Student(String userId, String password, Role role, String email, String schoolId, String firstname, String surname, String merit, String demerit, ArrayList<Subject> subjects) {
+        super(userId, password, email, schoolId, Role.STUDENT);
         this.studentID = userId;
+        this.firstname = firstname;
+        this.surname = surname;
+        this.merit = merit;
+        this.demerit = demerit;
+        this.subjects = subjects;
+
+
     }
 
-    public String getStudentID() {
-        return studentID;
+
+    public ArrayList<Subject> getSubjects() {
+        return subjects;
+    }
+
+    public void setSubjects(ArrayList<Subject> subjects) {
+        this.subjects = subjects;
     }
 
     public String getFirstname() {
@@ -21,17 +36,34 @@ public class Student extends User {
         this.firstname = firstname;
     }
 
-    public String getLastname() {
-        return lastname;
+    public String getSurname() {
+        return surname;
     }
 
-    public void setLastname(String lastname) {
-        this.lastname = lastname;
+    public void setSurname(String surname) {
+        this.surname = surname;
     }
 
     public String getMerit() {
-        return "12";
+        return merit;
     }
+
+    public void setMerit(String merit) {
+        this.merit = merit;
+    }
+
+    public String getDemerit() {
+        return demerit;
+    }
+
+    public void setDemerit(String demerit) {
+        this.demerit = demerit;
+    }
+
+    public String getStudentID() {
+        return studentID;
+    }
+
     public void viewCurriculum(String studentID) {
 
         }
