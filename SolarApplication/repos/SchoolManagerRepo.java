@@ -26,19 +26,24 @@ public class SchoolManagerRepo extends BaseRepo {
         return executeQuery(query, "Email");
     }
 
-    public String getOptionalSubjectsMax(String schoolID) {
+    public String getStatus(String schoolID) {
+        String query = "SELECT status FROM SchoolManager WHERE SchoolID = '" + schoolID + "'";
+        return executeQuery(query, "status");
+    }
+
+    public Integer getOptionalSubjectsMax(String schoolID) {
         String query = "SELECT optionalSubjectsMax FROM SchoolManager WHERE SchoolID = '" + schoolID + "'";
-        return executeQuery(query, "optionalSubjectsMax");
+        return Integer.parseInt(executeQuery(query, "optionalSubjectsMax"));
     }
 
-    public String getOptionalSubjectsMin(String schoolID) {
+    public Integer getOptionalSubjectsMin(String schoolID) {
         String query = "SELECT optionalSubjectsMin FROM SchoolManager WHERE SchoolID = '" + schoolID + "'";
-        return executeQuery(query, "optionalSubjectsMin");
+        return Integer.parseInt(executeQuery(query, "optionalSubjectsMin"));
     }
 
-    public String getSubjectPassedReq(String schoolID) {
+    public Integer getSubjectPassedReq(String schoolID) {
         String query = "SELECT subjectPassedReq FROM SchoolManager WHERE SchoolID = '" + schoolID + "'";
-        return executeQuery(query, "subjectPassedReq");
+        return Integer.parseInt(executeQuery(query, "subjectPassedReq"));
     }
 
     //    School Sign up
