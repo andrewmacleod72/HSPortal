@@ -11,7 +11,7 @@ public class SchoolManager extends User {
 
     public SchoolManager(String userId, String email,
                          String schoolName, String status, String phoneNumber, String address,
-                         int maxOptional, int minOptional, int subjectsPassedReq ) {
+                         int maxOptional, int minOptional, int subjectsPassedReq) {
         super(userId, email, userId, Role.MANAGER);
         this.schoolId = String.valueOf(userId);
         this.schoolName = schoolName;

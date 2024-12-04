@@ -1,12 +1,13 @@
 public class Subject {
-    private int subject_id;
+    private String subject_id;
     private boolean core_subject, pending;
     private String subject_name;
-    private int max_marks;
-    private int pass_marks, attendance;
+    private String max_marks;
+    private String pass_marks;
+    private float attendance;
     private String school_id;
 
-    public Subject(int subject_id, boolean core_subject, String subject_name, int max_marks, int pass_marks, String school_id, boolean pending, int attendance){
+    public Subject(String subject_id, boolean core_subject, String subject_name, String max_marks, String pass_marks, String school_id, boolean pending, float attendance){
         this.subject_id = subject_id;
         this.core_subject = core_subject;
         this.subject_name = subject_name;
@@ -21,7 +22,7 @@ public class Subject {
         return pending;
     }
 
-    public int getAttendance() {
+    public float getAttendance() {
         return attendance;
     }
 
@@ -33,11 +34,11 @@ public class Subject {
         this.pending = pending;
     }
 
-    public int getSubject_id() {
+    public String getSubject_id() {
         return subject_id;
     }
 
-    public void setSubject_id(int subject_id) {
+    public void setSubject_id(String subject_id) {
         this.subject_id = subject_id;
     }
 
@@ -57,19 +58,19 @@ public class Subject {
         this.subject_name = subject_name;
     }
 
-    public int getMax_marks() {
+    public String getMax_marks() {
         return max_marks;
     }
 
-    public void setMax_marks(int max_marks) {
+    public void setMax_marks(String max_marks) {
         this.max_marks = max_marks;
     }
 
-    public int getPass_marks() {
+    public String getPass_marks() {
         return pass_marks;
     }
 
-    public void setPass_marks(int pass_marks) {
+    public void setPass_marks(String pass_marks) {
         this.pass_marks = pass_marks;
     }
 

@@ -1,9 +1,12 @@
 package repos;
 
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TeachingMaterialRepo extends BaseRepo{
 
@@ -32,11 +35,6 @@ public class TeachingMaterialRepo extends BaseRepo{
         return executeQuery(query, "link");
     }
 
-    // needs checked
-    public String getSchoolID(String materialID) {
-        String query = "SELECT SchoolID FROM TeachingMaterial WHERE MaterialID = " + materialID;
-        return executeQuery(query, "SchoolID");
-    }
 
     public Boolean addTeacherMaterial(String materialName, String link, String SchoolId, String teacherID, String subjectIDs) {
         String date = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
@@ -57,4 +55,24 @@ public class TeachingMaterialRepo extends BaseRepo{
             return false;
         }
     }
+
+    public List<String> getTeachingMaterialIDs(String teacherId) {
+
+        List<String> teachingMaterialIDs = new ArrayList<>();
+
+        // gets all TeachingMaterialIDs from TeacherMaterial where SubjectID matches
+        String query = "SELECT TeachingMaterialID FROM TeacherMaterial WHERE SubjectID = ?";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, teacherId);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    teachingMaterialIDs.add(resultSet.getString("TeachingMaterialID"));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return teachingMaterialIDs;
+    }
+
 }
