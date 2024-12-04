@@ -1,0 +1,63 @@
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Assertions;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+
+class studentTest {
+
+    private Student student;
+    User.Role role = null;
+
+    @BeforeEach
+    public void setUp() {
+        // Create a new Student object before each test
+        student = new Student(101, "testexample", role.STUDENT, "studentTest@gmail.com", "schoolId", "Andrew", "Meechan", 10, 5);
+    }
+
+    @Test
+    public void testGetStudentID() {
+        // Test the getStudentID method
+        assertEquals(101, student.getStudentID());
+    }
+
+    @Test
+    public void testGetFirstname() {
+        // Test the getFirstname method
+        assertEquals("Andrew", student.getFirstname());
+    }
+
+    @Test
+    public void testGetLastname() {
+        // Test the getLastname method
+        assertEquals("Meechan", student.getLastname());
+    }
+
+    @Test
+    public void testGetMeritC() {
+        // Test the getMeritC method
+        assertEquals(10, student.getMeritC());
+    }
+
+    @Test
+    public void testGetDemeritC() {
+        // Test the getDemeritC method
+        assertEquals(5, student.getDemeritC());
+    }
+
+    @Test
+    public void testSetFirstname() {
+        // Test the setFirstname method
+        student.setFirstname("Connor");
+        assertEquals("Connor", student.getFirstname());
+    }
+
+    @Test
+    public void testSetLastname() {
+        // Test the setLastname method
+        student.setLastname("Mcphie");
+        assertEquals("Mcphie", student.getLastname());
+    }
+}
+
