@@ -36,96 +36,102 @@ public class Controller {
         });
     }
 
-    public ArrayList<Subject> populateSubjects(String userId) {
-        ArrayList<Subject> subjects = new ArrayList<>();
+        public ArrayList<Subject> populateSubjects (String userId){
+            ArrayList<Subject> subjects = new ArrayList<>();
 
-        if (userRepo.getRole(userId).equals("Student")) {
-            List<String> subjectIds = studentRepo.getSubjectList(userId);
+            if (userRepo.getRole(userId).equals("Student")) {
+                List<String> subjectIds = studentRepo.getSubjectList(userId);
 
-            for (String subjectId : subjectIds) {
-                String subject_id = subjectId;
-                boolean core_subject = subjectRepo.getCoreSubject(subjectId);
-                String subject_name = subjectRepo.getSubjectName(subjectId);
-                String max_marks = subjectRepo.getMaxMarks(subjectId);
-                String pass_marks = subjectRepo.getPassMarks(subjectId);
-                String school_id = subjectRepo.getSchoolID(subjectId);
-                boolean pending = subjectRepo.getPending(subjectId);
-                float attendance = attendanceRepo.getAttendanceTotal(userId, subjectId);
+                for (String subjectId : subjectIds) {
+                    String subject_id = subjectId;
+                    boolean core_subject = subjectRepo.getCoreSubject(subjectId);
+                    String subject_name = subjectRepo.getSubjectName(subjectId);
+                    String max_marks = subjectRepo.getMaxMarks(subjectId);
+                    String pass_marks = subjectRepo.getPassMarks(subjectId);
+                    String school_id = subjectRepo.getSchoolID(subjectId);
+                    boolean pending = subjectRepo.getPending(subjectId);
+                    float attendance = attendanceRepo.getAttendanceTotal(userId, subjectId);
 
-                Subject subject = new Subject(subject_id, core_subject, subject_name, max_marks, pass_marks, school_id, pending, attendance);
-                subjects.add(subject);
+                    Subject subject = new Subject(subject_id, core_subject, subject_name, max_marks, pass_marks, school_id, pending, attendance);
+                    subjects.add(subject);
+                }
             }
+            return subjects;
         }
-        return subjects;
-    }
 
-    public ArrayList<Student> populateStudents(String userId) {
-        ArrayList<Student> students = new ArrayList<>();
+        public ArrayList<Student> populateStudents (String teacherId){
+            ArrayList<Student> students = new ArrayList<>();
 
-        if (!userRepo.getRole(userId).equals("Student")) {
-            List<String> studentIds = studentRepo.getStudentIds();
+            List<String> studentIds = studentRepo.getStudentIdsForTeacher(teacherId); // New DB Method
 
             for (String studentId : studentIds) {
                 String firstname = studentRepo.getFirstname(studentId);
                 String surname = studentRepo.getSurname(studentId);
                 String merit = studentRepo.getMerit(studentId);
                 String demerit = studentRepo.getDemerit(studentId);
-                ArrayList<Subject> subjects = populateSubjects(studentId);
+                ArrayList<Subject> subjects = populateSubjects(studentId); // Fetch subjects per student
 
-                Student student = new Student(studentId, User.Role.STUDENT, userRepo.getEmail(studentId),
+                Student student = new Student(
+                        studentId,
+                        User.Role.STUDENT,
+                        userRepo.getEmail(studentId),
                         userRepo.getSchoolID(studentId),
-                        studentRepo.getFirstname(studentId),
-                        studentRepo.getSurname(studentId),
-                        studentRepo.getMerit(studentId),
-                        studentRepo.getDemerit(studentId),
-                        subjects);
+                        firstname,
+                        surname,
+                        merit,
+                        demerit,
+                        subjects
+                );
 
                 students.add(student);
             }
+            return students;
         }
-        return students;
-    }
 
-    public ArrayList<TeacherMaterial> populateMaterials(String userId) {
-        ArrayList<TeacherMaterial> teacherMaterials = new ArrayList<>();
+        public ArrayList<TeachingMaterial> populateMaterials (String userId){
+            ArrayList<TeachingMaterial> teachingMaterials = new ArrayList<>();
 
-        if (!userRepo.getRole(userId).equals("Student")) {
-            List<String> materialIds = materialRepo.getTeachingMaterialIDs(userId);
+            if (!userRepo.getRole(userId).equals("Student")) {
+                List<String> materialIds = materialRepo.getTeachingMaterialIDs(userId);
 
-            for (String materialId : materialIds) {
-                String materialName = materialRepo.getMaterialName(materialId);
-                String uploadDate = materialRepo.getUploadDate(materialId);
-                String materialURL = materialRepo.getLink(materialId);
+                for (String materialId : materialIds) {
+                    String materialName = materialRepo.getMaterialName(materialId);
+                    String uploadDate = materialRepo.getUploadDate(materialId);
+                    String materialURL = materialRepo.getLink(materialId);
 
-                TeacherMaterial teacherMaterial = new TeacherMaterial(materialId, materialName, uploadDate, materialURL);
-                teacherMaterials.add(teacherMaterial);
+                    TeachingMaterial teachingMaterial = new TeachingMaterial(materialId, materialName, uploadDate, materialURL);
+                    teachingMaterials.add(teachingMaterial);
+                }
             }
+            return teachingMaterials;
         }
-        return teacherMaterials;
-    }
 
-    public List<TeacherClass> populateTeacherClasses(String userId) {
-        List<TeacherClass> teacherClasses = new ArrayList<>();
-        ArrayList<TeacherMaterial> teacherMaterials = populateMaterials(userId);
+        public List<TeacherClass> populateTeacherClasses (String teacherId){
+            List<TeacherClass> teacherClasses = new ArrayList<>();
+            ArrayList<TeachingMaterial> teachingMaterials = populateMaterials(teacherId);
 
-        if (!userRepo.getRole(userId).equals("Student")) {
-            List<String> teacherClassIds = teacherRepo.getTeacherClassIDs(userId);
+            List<String> subjectIds = teacherRepo.getSubjectListForTeacher(teacherId); // New DB Method
 
-            for (String teacherClassId : teacherClassIds) {
-                String subject_name = subjectRepo.getSubjectName(teacherClassId);
-                String max_marks = subjectRepo.getMaxMarks(teacherClassId);
-                String pass_marks = subjectRepo.getPassMarks(teacherClassId);
-                ArrayList<Student> students = populateStudents(teacherClassId);
+            for (String subjectId : subjectIds) {
+                String subjectName = subjectRepo.getSubjectName(subjectId);
+                String maxMarks = subjectRepo.getMaxMarks(subjectId);
+                String passMarks = subjectRepo.getPassMarks(subjectId);
+                ArrayList<Student> students = populateStudents(teacherId); // Fetch students per class
 
-                TeacherClass teacherClass = new TeacherClass(teacherClassId, subject_name, max_marks, pass_marks, students, teacherMaterials);
+                TeacherClass teacherClass = new TeacherClass(
+                        subjectId,
+                        subjectName,
+                        maxMarks,
+                        passMarks,
+                        students,
+                        teachingMaterials
+                );
+
                 teacherClasses.add(teacherClass);
             }
+
+            return teacherClasses;
         }
-        return teacherClasses;
-    }
-
-
-
 
     public void validateLogin() {
         String userId = loginScreen.getUsernameField().getText();

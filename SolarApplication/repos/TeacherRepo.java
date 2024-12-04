@@ -1,7 +1,5 @@
 package repos;
 
-import com.mysql.cj.xdevapi.AddResult;
-
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -31,33 +29,36 @@ public class TeacherRepo extends BaseRepo {
     }
 
     // Increments students merit by 1
-    public boolean updateMerit(String studentID){
+    public boolean updateMerit(String studentID) {
         String query = "UPDATE Student SET Merit = Merit + 1 WHERE StudentID = " + studentID;
         return (executeChangeQuery(query));
     }
 
     // Increments students Demerit by 1
-    public boolean updateDemerit(String studentID){
+    public boolean updateDemerit(String studentID) {
         String query = "UPDATE Student SET Demerit = Demerit + 1 WHERE StudentID = " + studentID;
         return (executeChangeQuery(query));
     }
 
-    public List<String> getTeacherClassIDs(String teacherId) {
+    public List<String> getSubjectListForTeacher(String teacherID) {
 
-        List<String> teacherClassIDs = new ArrayList<>();
+        List<String> subjects = new ArrayList<>();
 
-        // gets all SubjectID from  where StudentID matches in list
-        String query = "SELECT TeacherClassID FROM TeacherSubject WHERE TeacherID = ?";
+        // Gets all SubjectIDs from TeacherSubject where TeacherID matches
+        String query = "SELECT SubjectID FROM TeacherSubject WHERE TeacherID = ?";
+
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
-            preparedStatement.setString(1, teacherId);
+            preparedStatement.setString(1, teacherID);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 while (resultSet.next()) {
-                    teacherClassIDs.add(resultSet.getString("TeacherClassID"));
+                    subjects.add(resultSet.getString("SubjectID"));
                 }
             }
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        return teacherClassIDs;
+        return subjects;
     }
+
+
 }

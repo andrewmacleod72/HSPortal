@@ -24,4 +24,6 @@ public class TeacherSubjectRepo extends BaseRepo {
         String query = "SELECT subjectID FROM TeacherSubject WHERE TeacherSubjectID = " + teacherSubjectID;
         return executeQuery(query, "subjectID");
     }
+
+
 }

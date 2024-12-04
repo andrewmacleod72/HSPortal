@@ -5,7 +5,7 @@ import java.sql.SQLException;
 
 public class SubjectRepo extends BaseRepo {
 
-    private AttendanceRepo attendanceRepo;
+    public AttendanceRepo attendanceRepo;
 
     public SubjectRepo() {
         this.attendanceRepo = new AttendanceRepo();  // Initialize AttendanceRepo

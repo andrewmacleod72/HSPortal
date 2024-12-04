@@ -5,12 +5,12 @@ public class TeacherClass {
     private String subject_name;
     private String max_marks;
     private String pass_marks;
-    private ArrayList<String> students;
-    private ArrayList<String> teachingMaterials;
+    private ArrayList<Student> students;
+    private ArrayList<TeachingMaterial> teachingMaterials;
 
     // Constructor
     public TeacherClass(String teacherClassID, String subject_name, String max_marks, String pass_marks,
-                        ArrayList<String> students, ArrayList<String> teachingMaterials) {
+                        ArrayList<Student> students, ArrayList<TeachingMaterial> teachingMaterials) {
         this.teacherClassID = teacherClassID;
         this.subject_name = subject_name;
         this.max_marks = max_marks;
@@ -52,13 +52,12 @@ public class TeacherClass {
         this.pass_marks = pass_marks;
     }
 
-    public ArrayList<String> getTeachingMaterials() {
+    public ArrayList<TeachingMaterial> getTeachingMaterials() {
         return teachingMaterials;
     }
 
-    public void setTeachingMaterials(ArrayList<String> teachingMaterials) {
+    public void setTeachingMaterials(ArrayList<TeachingMaterial> teachingMaterials) {
         this.teachingMaterials = teachingMaterials;
     }
-
 
 }

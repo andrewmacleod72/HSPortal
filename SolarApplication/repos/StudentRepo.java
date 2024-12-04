@@ -47,4 +47,28 @@ public class StudentRepo extends BaseRepo {
         return subjects;
     }
 
+    public List<String> getStudentIdsForTeacher(String teacherId) {
+        List<String> studentIds = new ArrayList<>();
+        String query = """
+        SELECT DISTINCT c.StudentID
+        FROM Curriculum c
+        INNER JOIN TeacherSubject ts ON c.subjectID = ts.subjectID
+        WHERE ts.TeacherID = ?
+    """;
+
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, teacherId);
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    studentIds.add(resultSet.getString("StudentID"));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return studentIds;
+    }
+
+
 }

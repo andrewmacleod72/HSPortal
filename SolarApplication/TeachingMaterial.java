@@ -1,10 +1,10 @@
-public class TeacherMaterial {
+public class TeachingMaterial {
     private String materialID;
     private String uploadDate;
     private String materialName;
     private String materialURL;
 
-    public TeacherMaterial(String materialID, String uploadDate, String materialName, String materialURL) {
+    public TeachingMaterial(String materialID, String uploadDate, String materialName, String materialURL) {
         this.materialID = materialID;
         this.uploadDate = uploadDate;
         this.materialName = materialName;
