@@ -1,5 +1,6 @@
 package repos;
 
+import java.security.cert.Certificate;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -44,6 +45,21 @@ public class SchoolManagerRepo extends BaseRepo {
     public Integer getSubjectPassedReq(String schoolID) {
         String query = "SELECT subjectPassedReq FROM SchoolManager WHERE SchoolID = '" + schoolID + "'";
         return Integer.parseInt(executeQuery(query, "subjectPassedReq"));
+    }
+
+    public boolean updateOptSubjectsMax(String SchoolID, String optSubjMax){
+        String query = "UPDATE SchoolManager SET optionalSubjectsMax = " +  optSubjMax + " WHERE SchoolID = " + SchoolID;
+        return (executeChangeQuery(query));
+    }
+
+    public boolean updateOptSubjectsMin(String SchoolID, String optSubjMin){
+        String query = "UPDATE SchoolManager SET optionalSubjectsMin = " +  optSubjMin + " WHERE SchoolID = " + SchoolID;
+        return (executeChangeQuery(query));
+    }
+
+    public boolean updateSubjectsReq(String SchoolID, String subjReq){
+        String query = "UPDATE SchoolManager SET subjectPassedReq = " +  subjReq + " WHERE SchoolID = " + SchoolID;
+        return (executeChangeQuery(query));
     }
 
     //    School Sign up
@@ -140,6 +156,70 @@ public class SchoolManagerRepo extends BaseRepo {
             preparedStatement.setString(1, schoolID);
             int rowsAffected = preparedStatement.executeUpdate();
             return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+
+//    Add Student
+    public Boolean addStudentDetails(String SchoolID, String firstname, String surname, String SchoolYear, String email) {
+        int merit = 0;
+        int demerit = 0;
+        int certificate = 0;
+        String StudentID = getStudentID(email);
+        if (StudentID == null) {
+            return false;
+        }
+        String query = "INSERT INTO Student (StudentID, firstname, surname, SchoolYear, CertificateQualified, Merit, Demerit, SchoolID) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, StudentID);
+            preparedStatement.setString(2, firstname);
+            preparedStatement.setString(3, surname);
+            preparedStatement.setString(4, SchoolYear);
+            preparedStatement.setInt(5, certificate);
+            preparedStatement.setInt(6, merit);
+            preparedStatement.setInt(7, demerit);
+            preparedStatement.setString(8, SchoolID);
+
+            int rowsAffected = preparedStatement.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public String getStudentID(String email) {
+        String query = "SELECT UserID FROM User WHERE Email = ?";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, email);
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                if (resultSet.next()) {
+                    return resultSet.getString("UserID");
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public Boolean addStudent(String SchoolID, String firstname, String surname, String address, String email, String password, String SchoolYear) {
+        String role = "Student";
+        String query = "INSERT INTO User (Address, Email, Role, Password, SchoolID) VALUES (?, ?, ?, ?, ?)";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, address);
+            preparedStatement.setString(2, email);
+            preparedStatement.setString(3, role);
+            preparedStatement.setString(4, password);
+            preparedStatement.setString(5, SchoolID);
+
+            int rowsAffected = preparedStatement.executeUpdate();
+            return rowsAffected > 0 && addStudentDetails(SchoolID, firstname, surname, SchoolYear, email);
         } catch (SQLException e) {
             e.printStackTrace();
             return false;

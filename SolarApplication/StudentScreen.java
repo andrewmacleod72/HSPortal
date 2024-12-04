@@ -139,7 +139,23 @@ public class StudentScreen extends UserScreen {
                 teacher_count++;
             }
 
+            teacher1Button = new JButton("Link");
+            teacher1Button.setBounds(1125, 150, 250, 15);
+            teacher1Button.setFont(new Font("Arial", Font.PLAIN, 6));
+            teacher1Button.setOpaque(true);
+            teacher1Button.setBackground(Color.decode("#3351DA"));
+            teacher1Button.setForeground(Color.decode("#FFFFFF"));
+            teacher1Button.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
 
+            teacher1Button = new JButton("Link");
+            teacher1Button.setBounds(1125, 175, 250, 15);
+            teacher1Button.setFont(new Font("Arial", Font.PLAIN, 6));
+            teacher1Button.setOpaque(true);
+            teacher1Button.setBackground(Color.decode("#3351DA"));
+            teacher1Button.setForeground(Color.decode("#FFFFFF"));
+            teacher1Button.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+
+            mainPanel.add(teacher1Button);
             String[] columnNames = {"Name", "Date Uploaded", "Date Modified", "File Type", "Link"};
 
             Object[][] data = {

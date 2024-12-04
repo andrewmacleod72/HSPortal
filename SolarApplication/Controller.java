@@ -16,13 +16,15 @@ public class Controller {
     TeacherRepo teacherRepo = new TeacherRepo();
     SchoolManagerRepo managerRepo = new SchoolManagerRepo();
     TeachingMaterialRepo materialRepo = new TeachingMaterialRepo();
+    ExamSeriesRepo examSeriesRepo = new ExamSeriesRepo();
+    ExamRecordRepo examRecordRepo = new ExamRecordRepo();
 
     ArrayList<User> users = new ArrayList<>();
     LoginScreen loginScreen;
     Scanner sc = new Scanner(System.in);
 
     public Controller() {
-        boolean test = materialRepo.addTeacherMaterial("TestData", "www.test.com", "1", "3", "1");
+        boolean test = managerRepo.addStudent("1", "James", "Smith", "23 Smithy Road", "jamesmsith@hotmail.com", "123", "S5");
         System.out.println(test);
 //        SwingUtilities.invokeLater(() -> {
 //            loginScreen = new LoginScreen();
@@ -32,7 +34,6 @@ public class Controller {
 //                    validateLogin();
 //                }
 //            });
-//          System.out.println("Student object: " + s);
 //        });
     }
 

@@ -28,6 +28,19 @@ public class TeacherRepo extends BaseRepo {
         return executeQuery(query, "surname");
     }
 
+    // Increments students merit by 1
+    public boolean updateMerit(String studentID){
+        String query = "UPDATE Student SET Merit = Merit + 1 WHERE StudentID = " + studentID;
+        return (executeChangeQuery(query));
+    }
+
+    // Increments students Demerit by 1
+    public boolean updateDemerit(String studentID){
+        String query = "UPDATE Student SET Demerit = Demerit + 1 WHERE StudentID = " + studentID;
+        return (executeChangeQuery(query));
+    }
+
+
     public Boolean addTeacherDetails(String DOB, String SchoolID, String firstname, String surname, String email) {
         String TeacherID = getTeacherID(email);
         if (TeacherID == null) {
