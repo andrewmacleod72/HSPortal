@@ -17,6 +17,7 @@ public class StudentScreen extends UserScreen {
         super(student);
         this.student = student;
         this.subjects = subjects;
+        subjects = student.getSubjects();
         //boolean st;
         if (student == null) {
             System.out.println("NULL0");
@@ -324,10 +325,6 @@ public class StudentScreen extends UserScreen {
         closeButton.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
         curr_panel.add(closeButton);
 
-        ArrayList<Subject> optional = new ArrayList<Subject>();
-        optional.add(new Subject(200, false, "Business", 120, 50, "101", true, 100));
-        optional.add(new Subject(201, false, "Admin", 120, 50, "101", true, 100));
-        optional.add(new Subject(202, false, "Economics", 120, 50, "101", true, 100));
 
         closeButton.addActionListener(new ActionListener() {
             @Override
@@ -353,7 +350,7 @@ public class StudentScreen extends UserScreen {
                         editClass.addActionListener(new ActionListener() {
                             @Override
                             public void actionPerformed(ActionEvent e) {
-                                edit_curric_screen(optional, subjects.get(finalI), curr_panel);
+                                edit_curric_screen(student.getSubjects(), subjects.get(finalI), curr_panel);
                             }
                         });
 

@@ -28,9 +28,8 @@ public class StudentRepo extends BaseRepo {
         return executeQuery(query, "Demerit");
     }
 
-    public List<String> viewCurriculum(String studentID) {
+    public List<String> getSubjectList(String studentID) {
 
-        List<String> subjectNames = new ArrayList<>();
         List<String> subjects = new ArrayList<>();
 
         // gets all SubjectID from Curriculum where StudentID matches in list
@@ -45,26 +44,7 @@ public class StudentRepo extends BaseRepo {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-
-        /*
-            //uncomment below to return the list of subject ids
-            return subjects
-         */
-
-        // gets all subjectNames from list of SubjectIDs and adds to list
-        String namesQuery = "SELECT * FROM Subject WHERE SubjectID = ?";
-        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(namesQuery)) {
-            for (String s : subjects) {
-                preparedStatement.setString(1, s);
-                try (ResultSet resultSet = preparedStatement.executeQuery()) {
-                    if (resultSet.next()) {
-                        subjectNames.add(resultSet.getString("SubjectName"));
-                    }
-                }
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        return subjectNames; // Return the list of SubjectNames
+        return subjects;
     }
+
 }

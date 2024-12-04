@@ -47,6 +47,11 @@ public class SchoolManagerRepo extends BaseRepo {
         return Integer.parseInt(executeQuery(query, "subjectPassedReq"));
     }
 
+    public Integer getSchoolID(String schoolID) {
+        String query = "SELECT schoolid FROM SchoolManager WHERE  = '" + schoolID + "'";
+        return Integer.parseInt(executeQuery(query, "subjectPassedReq"));
+    }
+
     public boolean updateOptSubjectsMax(String SchoolID, String optSubjMax){
         String query = "UPDATE SchoolManager SET optionalSubjectsMax = " +  optSubjMax + " WHERE SchoolID = " + SchoolID;
         return (executeChangeQuery(query));
@@ -107,6 +112,63 @@ public class SchoolManagerRepo extends BaseRepo {
                 return false;
             }
             return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    // ADDING TEACHER METHODS BELOW
+    public Boolean addTeacherDetails(String DOB, String SchoolID, String firstname, String surname, String email) {
+        String TeacherID = getTeacherID(email);
+        if (TeacherID == null) {
+            return false;
+        }
+        String query = "INSERT INTO Teacher (TeacherID, DOB, SchoolID, firstname, surname) " +
+                "VALUES (?, ?, ?, ?, ?)";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, TeacherID);
+            preparedStatement.setString(2, DOB);
+            preparedStatement.setString(3, SchoolID);
+            preparedStatement.setString(4, firstname);
+            preparedStatement.setString(5, surname);
+
+            int rowsAffected = preparedStatement.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public String getTeacherID(String email) {
+        String query = "SELECT UserID FROM User WHERE Email = ?";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, email);
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                if (resultSet.next()) {
+                    return resultSet.getString("UserID");
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public Boolean addTeacher(String DOB, String SchoolID, String firstname, String surname, String address, String email, String password) {
+        String role = "Teacher";
+        String query = "INSERT INTO User (Address, Email, Role, Password, SchoolID) VALUES (?, ?, ?, ?, ?)";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, address);
+            preparedStatement.setString(2, email);
+            preparedStatement.setString(3, role);
+            preparedStatement.setString(4, password);
+            preparedStatement.setString(5, SchoolID);
+
+            int rowsAffected = preparedStatement.executeUpdate();
+            return rowsAffected > 0 && addTeacherDetails(DOB, SchoolID, firstname, surname, email);
         } catch (SQLException e) {
             e.printStackTrace();
             return false;

@@ -5,6 +5,8 @@ import com.mysql.cj.xdevapi.AddResult;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TeacherRepo extends BaseRepo {
 
@@ -40,60 +42,22 @@ public class TeacherRepo extends BaseRepo {
         return (executeChangeQuery(query));
     }
 
+    public List<String> getTeacherClassIDs(String teacherId) {
 
-    public Boolean addTeacherDetails(String DOB, String SchoolID, String firstname, String surname, String email) {
-        String TeacherID = getTeacherID(email);
-        if (TeacherID == null) {
-            return false;
-        }
-        String query = "INSERT INTO Teacher (TeacherID, DOB, SchoolID, firstname, surname) " +
-                "VALUES (?, ?, ?, ?, ?)";
+        List<String> teacherClassIDs = new ArrayList<>();
+
+        // gets all SubjectID from  where StudentID matches in list
+        String query = "SELECT TeacherClassID FROM TeacherSubject WHERE TeacherID = ?";
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
-            preparedStatement.setString(1, TeacherID);
-            preparedStatement.setString(2, DOB);
-            preparedStatement.setString(3, SchoolID);
-            preparedStatement.setString(4, firstname);
-            preparedStatement.setString(5, surname);
-
-            int rowsAffected = preparedStatement.executeUpdate();
-            return rowsAffected > 0;
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return false;
-        }
-    }
-
-    public String getTeacherID(String email) {
-        String query = "SELECT UserID FROM User WHERE Email = ?";
-        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
-            preparedStatement.setString(1, email);
-
+            preparedStatement.setString(1, teacherId);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
-                if (resultSet.next()) {
-                    return resultSet.getString("UserID");
+                while (resultSet.next()) {
+                    teacherClassIDs.add(resultSet.getString("TeacherClassID"));
                 }
             }
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        return null;
-    }
-
-    public Boolean addTeacher(String DOB, String SchoolID, String firstname, String surname, String address, String email, String password) {
-        String role = "Teacher";
-        String query = "INSERT INTO User (Address, Email, Role, Password, SchoolID) VALUES (?, ?, ?, ?, ?)";
-        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
-            preparedStatement.setString(1, address);
-            preparedStatement.setString(2, email);
-            preparedStatement.setString(3, role);
-            preparedStatement.setString(4, password);
-            preparedStatement.setString(5, SchoolID);
-
-            int rowsAffected = preparedStatement.executeUpdate();
-            return rowsAffected > 0 && addTeacherDetails(DOB, SchoolID, firstname, surname, email);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return false;
-        }
+        return teacherClassIDs;
     }
 }

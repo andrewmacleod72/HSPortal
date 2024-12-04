@@ -6,36 +6,126 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Controller {
     private String username, password;
 
     UserRepo userRepo = new UserRepo();
+    SubjectRepo subjectRepo = new SubjectRepo();
     StudentRepo studentRepo = new StudentRepo();
     TeacherRepo teacherRepo = new TeacherRepo();
     SchoolManagerRepo managerRepo = new SchoolManagerRepo();
+    AttendanceRepo attendanceRepo = new AttendanceRepo();
     TeachingMaterialRepo materialRepo = new TeachingMaterialRepo();
-    ExamSeriesRepo examSeriesRepo = new ExamSeriesRepo();
-    ExamRecordRepo examRecordRepo = new ExamRecordRepo();
 
     ArrayList<User> users = new ArrayList<>();
     LoginScreen loginScreen;
     Scanner sc = new Scanner(System.in);
 
     public Controller() {
-        boolean test = managerRepo.addStudent("1", "James", "Smith", "23 Smithy Road", "jamesmsith@hotmail.com", "123", "S5");
-        System.out.println(test);
-//        SwingUtilities.invokeLater(() -> {
-//            loginScreen = new LoginScreen();
-//            loginScreen.getLoginButton().addActionListener(new ActionListener() {
-//                @Override
-//                public void actionPerformed(ActionEvent e) {
-//                    validateLogin();
-//                }
-//            });
-//        });
+        SwingUtilities.invokeLater(() -> {
+            loginScreen = new LoginScreen();
+            loginScreen.getLoginButton().addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    validateLogin();
+                }
+            });
+        });
     }
+
+    public ArrayList<Subject> populateSubjects(String userId) {
+        ArrayList<Subject> subjects = new ArrayList<>();
+
+        if (userRepo.getRole(userId).equals("Student")) {
+            List<String> subjectIds = studentRepo.getSubjectList(userId);
+
+            for (String subjectId : subjectIds) {
+                String subject_id = subjectId;
+                boolean core_subject = subjectRepo.getCoreSubject(subjectId);
+                String subject_name = subjectRepo.getSubjectName(subjectId);
+                String max_marks = subjectRepo.getMaxMarks(subjectId);
+                String pass_marks = subjectRepo.getPassMarks(subjectId);
+                String school_id = subjectRepo.getSchoolID(subjectId);
+                boolean pending = subjectRepo.getPending(subjectId);
+                float attendance = attendanceRepo.getAttendanceTotal(userId, subjectId);
+
+                Subject subject = new Subject(subject_id, core_subject, subject_name, max_marks, pass_marks, school_id, pending, attendance);
+                subjects.add(subject);
+            }
+        }
+        return subjects;
+    }
+
+    public ArrayList<Student> populateStudents(String userId) {
+        ArrayList<Student> students = new ArrayList<>();
+
+        if (!userRepo.getRole(userId).equals("Student")) {
+            List<String> studentIds = studentRepo.getStudentIds();
+
+            for (String studentId : studentIds) {
+                String firstname = studentRepo.getFirstname(studentId);
+                String surname = studentRepo.getSurname(studentId);
+                String merit = studentRepo.getMerit(studentId);
+                String demerit = studentRepo.getDemerit(studentId);
+                ArrayList<Subject> subjects = populateSubjects(studentId);
+
+                Student student = new Student(studentId, User.Role.STUDENT, userRepo.getEmail(studentId),
+                        userRepo.getSchoolID(studentId),
+                        studentRepo.getFirstname(studentId),
+                        studentRepo.getSurname(studentId),
+                        studentRepo.getMerit(studentId),
+                        studentRepo.getDemerit(studentId),
+                        subjects);
+
+                students.add(student);
+            }
+        }
+        return students;
+    }
+
+    public ArrayList<TeacherMaterial> populateMaterials(String userId) {
+        ArrayList<TeacherMaterial> teacherMaterials = new ArrayList<>();
+
+        if (!userRepo.getRole(userId).equals("Student")) {
+            List<String> materialIds = materialRepo.getTeachingMaterialIDs(userId);
+
+            for (String materialId : materialIds) {
+                String materialName = materialRepo.getMaterialName(materialId);
+                String uploadDate = materialRepo.getUploadDate(materialId);
+                String materialURL = materialRepo.getLink(materialId);
+
+                TeacherMaterial teacherMaterial = new TeacherMaterial(materialId, materialName, uploadDate, materialURL);
+                teacherMaterials.add(teacherMaterial);
+            }
+        }
+        return teacherMaterials;
+    }
+
+    public List<TeacherClass> populateTeacherClasses(String userId) {
+        List<TeacherClass> teacherClasses = new ArrayList<>();
+        ArrayList<TeacherMaterial> teacherMaterials = populateMaterials(userId);
+
+        if (!userRepo.getRole(userId).equals("Student")) {
+            List<String> teacherClassIds = teacherRepo.getTeacherClassIDs(userId);
+
+            for (String teacherClassId : teacherClassIds) {
+                String subject_name = subjectRepo.getSubjectName(teacherClassId);
+                String max_marks = subjectRepo.getMaxMarks(teacherClassId);
+                String pass_marks = subjectRepo.getPassMarks(teacherClassId);
+                ArrayList<Student> students = populateStudents(teacherClassId);
+
+                TeacherClass teacherClass = new TeacherClass(teacherClassId, subject_name, max_marks, pass_marks, students, teacherMaterials);
+                teacherClasses.add(teacherClass);
+            }
+        }
+        return teacherClasses;
+    }
+
+
+
 
     public void validateLogin() {
         String userId = loginScreen.getUsernameField().getText();
@@ -69,32 +159,30 @@ public class Controller {
                     System.out.println(password + " is their password");
                     role = userRepo.getRole(userId);
 
-                    ArrayList<Subject> subjects = new ArrayList<>();
-                    subjects.add(new Subject(444, true, "Maths", 100, 50, "100", false, 100));
-                    subjects.add(new Subject(555, true, "English", 100, 70, "100", false, 98));
-                    subjects.add(new Subject(472, false, "Computer Science", 100, 50, "100", true, 97));
-                    subjects.add(new Subject(100, false, "PhysicsA", 100, 50, "100", false, 100));
-                    subjects.add(new Subject(101, false, "PhysicsB", 100, 50, "100", false, 75));
-                    subjects.add(new Subject(102, false, "PhysicsC", 100, 50, "100", false, 80));
-
                     User.Role roleS;
+
+                    ArrayList<Subject> subjects = new ArrayList<>(); // Declare subjects here so it can be used in all cases
 
                     switch (role) {
                         case "Student":
-                            //TESTING REMOVE LATER
+                            // Handle student login
                             String studentId = userId;
                             System.out.println("Student detected");
 
-                            //test data
-                            System.out.println("Firstname: " + studentRepo.getFirstname(studentId));
-                            System.out.println("Lastname: " + studentRepo.getSurname(studentId));
-                            System.out.println("Address: " + userRepo.getAddress(studentId));
-                            System.out.println("Merits: " + studentRepo.getMerit(studentId));
-                            System.out.println("Demerits: " + studentRepo.getDemerit(studentId));
-                            System.out.println("Subjects: " + studentRepo.viewCurriculum(studentId));
+                            // Get student details and subjects
 
                             roleS = User.Role.valueOf(userRepo.getRole(studentId).toUpperCase());
-                            Student student = new Student(studentId, roleS, userRepo.getEmail(studentId), userRepo.getSchoolID(studentId), studentRepo.getFirstname(studentId), studentRepo.getSurname(studentId), studentRepo.getMerit(studentId), studentRepo.getDemerit(studentId), subjects);
+                            subjects = populateSubjects(studentId);
+
+                            Student student = new Student(studentId, roleS, userRepo.getEmail(studentId),
+                                    userRepo.getSchoolID(studentId),
+                                    studentRepo.getFirstname(studentId),
+                                    studentRepo.getSurname(studentId),
+                                    studentRepo.getMerit(studentId),
+                                    studentRepo.getDemerit(studentId),
+                                    subjects);
+
+                            // Show the student screen
                             StudentScreen s = new StudentScreen(student, subjects);
                             break;
 
@@ -106,6 +194,8 @@ public class Controller {
                             roleS = User.Role.valueOf(userRepo.getRole(teacherId).toUpperCase());
                             Teacher t = new Teacher(teacherId, roleS, userRepo.getEmail(teacherId), userRepo.getSchoolID(teacherId), teacherRepo.getDOB(teacherId), teacherRepo.getFirstname(teacherId), teacherRepo.getSurname(teacherId), subjects);
                             TeacherScreen ts = new TeacherScreen(t, subjects);
+
+
                             break;
 
                         case "Manager"    :
@@ -114,6 +204,7 @@ public class Controller {
                             String schoolId = userId;
                             roleS = User.Role.valueOf(userRepo.getRole(schoolId).toUpperCase());
                             SchoolManager m = new SchoolManager(schoolId, managerRepo.getEmail(schoolId), managerRepo.getSchoolName(schoolId), managerRepo.getStatus(schoolId), managerRepo.getPhoneNumber(schoolId), managerRepo.getAddress(schoolId), managerRepo.getOptionalSubjectsMax(schoolId), managerRepo.getOptionalSubjectsMin(schoolId), managerRepo.getSubjectPassedReq(schoolId));
+                            //TODO create manager screen here
                     }
                 }
 

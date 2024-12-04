@@ -5,6 +5,17 @@ import java.sql.SQLException;
 
 public class SubjectRepo extends BaseRepo {
 
+    private AttendanceRepo attendanceRepo;
+
+    public SubjectRepo() {
+        this.attendanceRepo = new AttendanceRepo();  // Initialize AttendanceRepo
+    }
+
+    public String getSubjectName(String subjectID) {
+        String query = "SELECT SubjectName FROM Subject WHERE SubjectID = " + subjectID;
+        return executeQuery(query, "SubjectName");
+    }
+
     public String getMaxMarks(String subjectID) {
         String query = "SELECT MaxMarks FROM Subject WHERE SubjectID = " + subjectID;
         return executeQuery(query, "MaxMarks");
@@ -19,6 +30,12 @@ public class SubjectRepo extends BaseRepo {
         String query = "SELECT CoreSubject FROM Subject WHERE SubjectID = " + subjectID;
         return executeQuery(query, "CoreSubject");
     }
+
+    public String getSchoolID(String subjectID) {
+        String query = "SELECT SchoolID FROM Subject WHERE SubjectID = " + subjectID;
+        return executeQuery(query, "SchoolID");
+    }
+
 
     public Boolean addSubject(String name, String max, String pass, String core, String schoolID) {
         String query = "INSERT INTO Subject (SubjectName, MaxMarks, PassMarks, CoreSubject, SchoolID) VALUES (?, ?, ?, ?, ?)";
