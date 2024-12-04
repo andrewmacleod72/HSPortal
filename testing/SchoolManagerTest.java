@@ -16,7 +16,7 @@ public class SchoolManagerTest {
 
     @BeforeEach
     public void setUp() {
-        this.schoolmanager = new SchoolManager(10, "group18", "HighSchool@gmail.com", "10", "Border Academy", "Active", "123-456-7890", "123 London Road", 5, "Mathematics, Computing science", 2);
+        this.schoolmanager = new SchoolManager("10", "HighSchool@gmail.com", "Border Academy", "10", "0141245672", "123 London Road", 5, 2, 2);
     }
 
     @Test
@@ -86,8 +86,8 @@ public class SchoolManagerTest {
 
     @Test
     public void testSetSubjectsPassedReq() {
-        this.schoolmanager.setSubjectsPassedReq("Mathematics, Computing science");
-        Assertions.assertEquals("Mathematics, Computing science", this.schoolmanager.getSubjectsPassedReq(), "Subjects Passed Requirement should be updated to 'Mathematics, Computing science'");
+        this.schoolmanager.setSubjectsPassedReq(4);
+        Assertions.assertEquals("4", this.schoolmanager.getSubjectsPassedReq(), "Subjects Passed Requirement should be updated to 4");
     }
 
     @Test

@@ -2,6 +2,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+
 public class TeacherTest {
 
     private Teacher teacher;
@@ -10,8 +12,18 @@ public class TeacherTest {
     @BeforeEach
     public void setUp() {
         // Initialize a Teacher object before each test
-        teacher = new Teacher(60, "TestingPassword", User.Role.TEACHER, "AndrewMcleod@followfollow.org.uk", "9", "1999-11-24");
+        role = User.Role.TEACHER;
+        ArrayList<Subject> subjects = new ArrayList<>();
+        subjects.add(new Subject(444, true, "Maths", 100, 50, "100", false, 100));
+        subjects.add(new Subject(555, true, "English", 100, 70, "100", false, 98));
+        subjects.add(new Subject(472, false, "Computer Science", 100, 50, "100", true, 97));
+        subjects.add(new Subject(100, false, "PhysicsA", 100, 50, "100", false, 100));
+        subjects.add(new Subject(101, false, "PhysicsB", 100, 50, "100", false, 75));
+        subjects.add(new Subject(102, false, "PhysicsC", 100, 50, "100", false, 80));
+
+        teacher = new Teacher("60",  role, "AndrewMcleod@followfollow.org.uk", "9", "1999-11-24" , "Andrew" ,  "Mcleod" , subjects );
     }
+
 
     @Test
     public void testGetTeacherId() {

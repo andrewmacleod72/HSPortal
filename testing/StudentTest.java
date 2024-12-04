@@ -1,63 +1,71 @@
-import org.junit.jupiter.api.*;
-import org.junit.jupiter.api.Assertions;
-import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 
-class studentTest {
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class StudentTest {
 
     private Student student;
-    User.Role role = null;
+    private ArrayList<Subject> subjects;
 
     @BeforeEach
     public void setUp() {
-        // Create a new Student object before each test
-        student = new Student(101, "testexample", role.STUDENT, "studentTest@gmail.com", "schoolId", "Andrew", "Meechan", 10, 5);
+        // Initialize subjects list and Student object before each test
+        subjects = new ArrayList<>();
+        subjects.add(new Subject(1 , true, "Mathematics", 100, 50, "9", false, 100 ));
+        subjects.add(new Subject(4 , false, "Computing Science", 100, 50, "9", false, 100));
+
+        student = new Student("123", User.Role.STUDENT, "AlexBeattie@gmail.com", "1",
+                "Alex", "Beattie", "Good", "None", subjects);
     }
 
     @Test
-    public void testGetStudentID() {
-        // Test the getStudentID method
-        assertEquals(101, student.getStudentID());
-    }
-
-    @Test
-    public void testGetFirstname() {
-        // Test the getFirstname method
-        assertEquals("Andrew", student.getFirstname());
-    }
-
-    @Test
-    public void testGetLastname() {
-        // Test the getLastname method
-        assertEquals("Meechan", student.getLastname());
-    }
-
-    @Test
-    public void testGetMeritC() {
-        // Test the getMeritC method
-        assertEquals(10, student.getMeritC());
-    }
-
-    @Test
-    public void testGetDemeritC() {
-        // Test the getDemeritC method
-        assertEquals(5, student.getDemeritC());
+    public void testConstructorAndGetters() {
+        // Test constructor and getter methods
+        assertEquals("123", student.getStudentID(), "Student ID should be '123'");
+        assertEquals("Alex", student.getFirstname(), "Firstname should be 'Alex'");
+        assertEquals("Beattie", student.getSurname(), "Surname should be 'Beattie'");
+        assertEquals("Good", student.getMerit(), "Merit should be 'Good'");
+        assertEquals("None", student.getDemerit(), "Demerit should be 'None'");
+        assertEquals(subjects, student.getSubjects(), "Subjects should match the initialized list");
     }
 
     @Test
     public void testSetFirstname() {
-        // Test the setFirstname method
-        student.setFirstname("Connor");
-        assertEquals("Connor", student.getFirstname());
+        // Test setter for firstname
+        student.setFirstname("Alex");
+        assertEquals("Alex", student.getFirstname(), "Firstname should be updated to 'Alex'");
     }
 
     @Test
-    public void testSetLastname() {
-        // Test the setLastname method
-        student.setLastname("Mcphie");
-        assertEquals("Mcphie", student.getLastname());
+    public void testSetSurname() {
+        // Test setter for surname
+        student.setSurname("Beattie");
+        assertEquals("Beattie", student.getSurname(), "Surname should be updated to 'Beattie'");
+    }
+
+    @Test
+    public void testSetMerit() {
+        // Test setter for merit
+        student.setMerit("Excellent");
+        assertEquals("Excellent", student.getMerit(), "Merit should be updated to 'Excellent'");
+    }
+
+    @Test
+    public void testSetDemerit() {
+        // Test setter for demerit
+        student.setDemerit("Minor");
+        assertEquals("Minor", student.getDemerit(), "Demerit should be updated to 'Minor'");
+    }
+
+    @Test
+    public void testSetSubjects() {
+        // Test setter for subjects
+        ArrayList<Subject> newSubjects = new ArrayList<>();
+        newSubjects.add(new Subject(4 , false, "Chemisty", 100, 50, "9", false, 100 ));
+        student.setSubjects(newSubjects);
+        assertEquals(newSubjects, student.getSubjects(), "Subjects should be updated to the new list");
     }
 }
-

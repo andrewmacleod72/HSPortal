@@ -115,7 +115,7 @@ public class Controller {
                             String schoolId = userId;
                             roleS = User.Role.valueOf(userRepo.getRole(schoolId).toUpperCase());
                             SchoolManager m = new SchoolManager(schoolId, managerRepo.getEmail(schoolId), managerRepo.getSchoolName(schoolId), managerRepo.getStatus(schoolId), managerRepo.getPhoneNumber(schoolId), managerRepo.getAddress(schoolId), managerRepo.getOptionalSubjectsMax(schoolId), managerRepo.getOptionalSubjectsMin(schoolId), managerRepo.getSubjectPassedReq(schoolId));
-                            ManagerScreen ms = new ManagerScreen(m);
+                            //ManagerScreen ms = new ManagerScreen(m);
                     }
                 }
 
