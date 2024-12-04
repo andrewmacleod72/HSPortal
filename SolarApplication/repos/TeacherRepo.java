@@ -60,5 +60,23 @@ public class TeacherRepo extends BaseRepo {
         return subjects;
     }
 
+    public List<String> getTeacherIdsForSchool(String schoolId) {
+        List<String> studentIds = new ArrayList<>();
+        String query = "SELECT TeacherID FROM Teacher WHERE SchoolID = ?";
+
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, schoolId);
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    studentIds.add(resultSet.getString("TeacherID"));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return studentIds;
+    }
+
 
 }

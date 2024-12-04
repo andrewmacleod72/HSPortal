@@ -1,7 +1,5 @@
 //Imports
-
 import repos.*;
-
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -108,6 +106,63 @@ public class Controller {
             }
             return teachingMaterials;
         }
+
+        public ArrayList<Student> getStudentsBySchool(String schoolID){
+            ArrayList<Student> students = new ArrayList<>();
+
+            List<String> studentIds = studentRepo.getStudentIdsForSchool(schoolID);
+
+            for (String studentId : studentIds) {
+                String firstname = studentRepo.getFirstname(studentId);
+                String surname = studentRepo.getSurname(studentId);
+                String merit = studentRepo.getMerit(studentId);
+                String demerit = studentRepo.getDemerit(studentId);
+                boolean certificate = studentRepo.getCertificate(studentId);
+                String schoolYear = studentRepo.getSchoolYear(studentId);
+
+                Student student = new Student(
+                        studentId,
+                        userRepo.getEmail(studentId),
+                        userRepo.getSchoolID(studentId),
+                        firstname,
+                        surname,
+                        merit,
+                        demerit,
+                        certificate,
+                        schoolYear,
+                        null
+                );
+
+                students.add(student);
+            }
+            return students;
+        }
+
+    public ArrayList<Teacher> getTeachersBySchool(String schoolID){
+        ArrayList<Teacher> teachers = new ArrayList<>();
+
+        List<String> teacherIDs = teacherRepo.getTeacherIdsForSchool(schoolID);
+
+        for (String teacherID : teacherIDs) {
+            String dob = teacherRepo.getDOB(teacherID);
+            String firstname = teacherRepo.getFirstname(teacherID);
+            String surname = teacherRepo.getSurname(teacherID);
+
+            Teacher teacher = new Teacher(
+                    teacherID,
+                    userRepo.getEmail(teacherID),
+                    userRepo.getSchoolID(teacherID),
+                    dob,
+                    firstname,
+                    surname,
+                    null
+            );
+
+            teachers.add(teacher);
+        }
+        return teachers;
+    }
+
 
         public ArrayList<TeacherClass> populateTeacherClassList (String teacherId){
             ArrayList<TeacherClass> teacherClassList = new ArrayList<>();
@@ -219,7 +274,7 @@ public class Controller {
                             roleS = User.Role.valueOf(userRepo.getRole(teacherId).toUpperCase());
 
                             // Create the teacher object
-                            Teacher t = new Teacher(teacherId, roleS, userRepo.getEmail(teacherId), userRepo.getSchoolID(teacherId), teacherRepo.getDOB(teacherId), teacherRepo.getFirstname(teacherId), teacherRepo.getSurname(teacherId), teacherClassList);
+                            Teacher t = new Teacher(teacherId, userRepo.getEmail(teacherId), userRepo.getSchoolID(teacherId), teacherRepo.getDOB(teacherId), teacherRepo.getFirstname(teacherId), teacherRepo.getSurname(teacherId), teacherClassList);
 
                             // Create the TeacherScreen object
                             TeacherScreen ts = new TeacherScreen(t, teacherClassList);

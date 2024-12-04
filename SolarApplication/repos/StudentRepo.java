@@ -1,5 +1,4 @@
 package repos;
-
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -80,5 +79,21 @@ public class StudentRepo extends BaseRepo {
         return studentIds;
     }
 
+    public List<String> getStudentIdsForSchool(String schoolId) {
+        List<String> studentIds = new ArrayList<>();
+        String query = "SELECT StudentID FROM Student WHERE SchoolID = ?";
 
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, schoolId);
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    studentIds.add(resultSet.getString("StudentID"));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return studentIds;
+    }
 }

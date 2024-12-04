@@ -41,7 +41,6 @@ public class SubjectRepo extends BaseRepo {
         return Boolean.parseBoolean(executeQuery(query, "pending"));
     }
 
-
     public Boolean addSubject(String name, String max, String pass, String core, String schoolID) {
         String query = "INSERT INTO Subject (SubjectName, MaxMarks, PassMarks, CoreSubject, SchoolID) VALUES (?, ?, ?, ?, ?)";
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
