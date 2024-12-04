@@ -106,9 +106,8 @@ public class Controller {
             return teachingMaterials;
         }
 
-        public List<TeacherClass> populateTeacherClasses (String teacherId){
-            List<TeacherClass> teacherClasses = new ArrayList<>();
-            ArrayList<TeachingMaterial> teachingMaterials = populateMaterials(teacherId);
+        public ArrayList<TeacherClass> populateTeacherClassList (String teacherId){
+            ArrayList<TeacherClass> teacherClassList = new ArrayList<>();
 
             List<String> subjectIds = teacherRepo.getSubjectListForTeacher(teacherId); // New DB Method
 
@@ -117,6 +116,7 @@ public class Controller {
                 String maxMarks = subjectRepo.getMaxMarks(subjectId);
                 String passMarks = subjectRepo.getPassMarks(subjectId);
                 ArrayList<Student> students = populateStudents(teacherId); // Fetch students per class
+                ArrayList<TeachingMaterial> teachingMaterials = populateMaterials(teacherId);
 
                 TeacherClass teacherClass = new TeacherClass(
                         subjectId,
@@ -127,10 +127,10 @@ public class Controller {
                         teachingMaterials
                 );
 
-                teacherClasses.add(teacherClass);
+                teacherClassList.add(teacherClass);
             }
 
-            return teacherClasses;
+            return teacherClassList;
         }
 
     public void validateLogin() {
@@ -167,11 +167,12 @@ public class Controller {
 
                     User.Role roleS;
 
-                    ArrayList<Subject> subjects = new ArrayList<>(); // Declare subjects here so it can be used in all cases
 
                     switch (role) {
                         case "Student":
                             // Handle student login
+                            ArrayList<Subject> subjects = new ArrayList<>();
+
                             String studentId = userId;
                             System.out.println("Student detected");
 
@@ -197,11 +198,26 @@ public class Controller {
 
                             String teacherId = userId;
 
+                            // Populate the teacherClassList
+                            ArrayList<TeacherClass> teacherClassList = populateTeacherClassList(teacherId);
+
+                            // Print the teacherClassList for debugging
+                            for (TeacherClass teacherClass : teacherClassList) {
+                                System.out.println("Subject: " + teacherClass.getSubjectName());
+                                System.out.println("Max Marks: " + teacherClass.getMaxMarks());
+                                System.out.println("Pass Marks: " + teacherClass.getPassMarks());
+                                System.out.println("Students: ");
+                                System.out.println("------------------------------------");
+                            }
+
+                            // Set the role of the teacher
                             roleS = User.Role.valueOf(userRepo.getRole(teacherId).toUpperCase());
-                            Teacher t = new Teacher(teacherId, roleS, userRepo.getEmail(teacherId), userRepo.getSchoolID(teacherId), teacherRepo.getDOB(teacherId), teacherRepo.getFirstname(teacherId), teacherRepo.getSurname(teacherId), subjects);
-                            TeacherScreen ts = new TeacherScreen(t, subjects);
 
+                            // Create the teacher object
+                            Teacher t = new Teacher(teacherId, roleS, userRepo.getEmail(teacherId), userRepo.getSchoolID(teacherId), teacherRepo.getDOB(teacherId), teacherRepo.getFirstname(teacherId), teacherRepo.getSurname(teacherId), teacherClassList);
 
+                            // Create the TeacherScreen object
+                            TeacherScreen ts = new TeacherScreen(t, teacherClassList);
                             break;
 
                         case "Manager"    :

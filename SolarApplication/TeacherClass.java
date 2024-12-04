@@ -28,29 +28,38 @@ public class TeacherClass {
         this.teacherClassID = teacherClassID;
     }
 
-    public String getSubject_name() {
+    public String getSubjectName() {
         return subject_name;
     }
 
-    public void setSubject_name(String subject_name) {
+    public void setSubjectName(String subject_name) {
         this.subject_name = subject_name;
     }
 
-    public String getMax_marks() {
+    public String getMaxMarks() {
         return max_marks;
     }
 
-    public void setMax_marks(String max_marks) {
+    public void setMaxMarks(String max_marks) {
         this.max_marks = max_marks;
     }
 
-    public String getPass_marks() {
+    public String getPassMarks() {
         return pass_marks;
     }
 
-    public void setPass_marks(String pass_marks) {
+    public void setPassMarks(String pass_marks) {
         this.pass_marks = pass_marks;
     }
+
+    public ArrayList<Student> getStudents() {
+        return students;
+    }
+
+    public void setStudents(ArrayList<Student> students) {
+        this.students = students;
+    }
+
 
     public ArrayList<TeachingMaterial> getTeachingMaterials() {
         return teachingMaterials;

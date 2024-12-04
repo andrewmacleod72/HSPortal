@@ -12,7 +12,7 @@ public class TeacherScreen extends UserScreen {
     private ArrayList<Subject> classList;
 
 
-    public TeacherScreen(Teacher teacher, ArrayList<Subject> classList) {
+    public TeacherScreen(Teacher teacher, ArrayList<TeacherClass> classList) {
         super(teacher);
         this.teacher = teacher;
         this.classList = classList;
