@@ -4,6 +4,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.stream.Collectors;
 
 public class ManagerScreen extends UserScreen{
@@ -321,7 +322,7 @@ public class ManagerScreen extends UserScreen{
                 // Filter data based on criteria (mock implementation for now)
                 Object[][] filteredData = {};
                 switch (selectedCriteria) {
-                    /*
+
                     case "Surname":
                         filteredData = sortBySurname(); // Example filter
                         break;
@@ -329,7 +330,7 @@ public class ManagerScreen extends UserScreen{
                         filteredData = sortByStudentID(); // Example filter
                         break;
                     case "Academic Year":
-                        filteredData = sortByAcademicYear(); // Example filter
+                      //  filteredData = sortByAcademicYear(); // Example filter
                         break;
                     case "Pending Subjects":
                         filteredData = sortByPendingSubjects(); // Example filter
@@ -338,16 +339,16 @@ public class ManagerScreen extends UserScreen{
                         filteredData = sortBySubjectCodes(); // Example filter
                         break;
                     case "Subject Code (Current Year)":
-                        filteredData = filterByCurrentYear(); // Example filter
+                      //  filteredData = filterByCurrentYear(); // Example filter
                         break;
                     case "Meeting Cert Requirement":
-                        filteredData = filterByCertRequirement(true);
+                      //  filteredData = filterByCertRequirement(true);
                         break;
                     case "Not Meeting Cert Requirement":
-                        filteredData = filterByCertRequirement(false);
+                      //  filteredData = filterByCertRequirement(false);
                         break;
 
-                     */
+
                     default:
                         // Clear table for "Select" or invalid options
                         filteredData = new Object[0][columnNames.length];
@@ -401,6 +402,138 @@ public class ManagerScreen extends UserScreen{
         frame.repaint();
         frame.revalidate();
     }
+
+    //SORTING AND FILTERING HELPER FUNCTIONS:
+    private Object[][] sortBySurname() {
+        ArrayList<Student> sortedStudents = new ArrayList<>(schoolManager.getAllStudents());
+        sortedStudents.sort(Comparator.comparing(Student::getSurname));
+
+        return convertStudentsToDataArray(sortedStudents);
+    }
+
+    private Object[][] sortByStudentID() {
+        ArrayList<Student> sortedStudents = new ArrayList<>(schoolManager.getAllStudents());
+        sortedStudents.sort(Comparator.comparing(Student::getStudentID));
+
+        return convertStudentsToDataArray(sortedStudents);
+    }
+//TODO
+    /*
+    private Object[][] sortByAcademicYear() {
+        ArrayList<Student> sortedStudents = new ArrayList<>(schoolManager.getAllStudents());
+        sortedStudents.sort(Comparator.comparing(Student::getAcademicYear)); // Assuming this method exists
+
+        return convertStudentsToDataArray(sortedStudents);
+    }
+     */
+
+    private Object[][] sortByPendingSubjects() {
+        ArrayList<Student> studentsWithPendingSubjects = new ArrayList<>();
+        for (Student s : schoolManager.getAllStudents()) {
+            if (!s.getPendingSubjects().isEmpty()) {
+                studentsWithPendingSubjects.add(s);
+            }
+        }
+
+        return convertStudentsToDataArray(studentsWithPendingSubjects);
+    }
+
+    private Object[][] sortBySubjectCodes() {
+        ArrayList<Student> studentsWithSubject = new ArrayList<>();
+
+        for (Student s : schoolManager.getAllStudents()) {
+            if (!s.getSubjects().isEmpty()) {
+                studentsWithSubject.add(s);
+            }
+        }
+
+        studentsWithSubject.sort((s1, s2) -> {
+            String subject1Name = s1.getSubjects().getFirst().getSubject_name();
+            String subject2Name = s2.getSubjects().getFirst().getSubject_name();
+            return subject2Name.compareTo(subject1Name);
+        });
+
+        return convertStudentsToDataArray(studentsWithSubject);
+    }
+
+    /*
+    private Object[][] filterByCurrentYear() {
+        ArrayList<Student> studentsWithCurrentYearSubject = new ArrayList<>();
+        int currentYear = 2024;  // This should be dynamic as well
+
+        for (Student s : schoolManager.getAllStudents()) {
+            for (Subject subj : s.getSubjects()) {
+                if (subj.getAcademicYear() == currentYear) {  // Assuming Subject has a method getAcademicYear()
+                    studentsWithCurrentYearSubject.add(s);
+                    break;
+                }
+            }
+        }
+
+        return convertStudentsToDataArray(studentsWithCurrentYearSubject);
+    }
+
+     */
+    /*
+    private Object[][] filterByCertRequirement(boolean meetsRequirement) {
+        ArrayList<Student> studentsByCert = new ArrayList<>();
+
+        for (Student s : schoolManager.getAllStudents()) {
+           if (s.getCertificateReq) {
+               studentsByCert.add(s);
+           }
+        }
+
+        return convertStudentsToDataArray(studentsByCert);
+    }
+
+
+    private Object[][] filterByCertRequirement(boolean meetsRequirement) {
+        ArrayList<Student> studentsByCert = new ArrayList<>();
+
+        for (Student s : schoolManager.getAllStudents()) {
+            boolean meetsCert = s.getMerit() >= schoolManager.getSubjectsPassedReq();  // Assuming getMerit() exists
+            if (meetsCert != meetsRequirement) {
+                studentsByCert.add(s);
+            }
+        }
+
+        return convertStudentsToDataArray(studentsByCert);
+    }
+
+     */
+    private Object[][] convertStudentsToDataArray(ArrayList<Student> students) {
+        Object[][] data = new Object[students.size()][8];
+
+
+        for (int i = 0; i < students.size(); i++) {
+            Student s = students.get(i);
+            String subjectsString = s.getSubjects().stream()
+                    .map(Subject::getSubject_name)
+                    .collect(Collectors.joining(", "));
+            String subjectsPendingString = s.getPendingSubjects().stream()
+                    .map(Subject::getSubject_name)
+                    .collect(Collectors.joining(", "));
+
+            data[i][0] = s.getFirstname() + " " + s.getSurname();   // Name
+            data[i][1] = s.getStudentID();                           // Student ID
+            data[i][2] = subjectsString;                              // Subjects
+            data[i][3] = subjectsString;
+            data[i][4] = subjectsPendingString;                      // Pending Subjects (you need to implement this method)
+            data[i][5] = s.getEmail();                                // Email
+            data[i][6] = s.getMerit();                                // Merit
+            data[i][7] = s.getDemerit();                         // Academic Year (you need to implement this method)
+        }
+
+        return data;
+    }
+
+
+
+
+
+
+
 
     private void setToCurriculum() {
         mainPanel.setLayout(null);
@@ -803,154 +936,6 @@ public class ManagerScreen extends UserScreen{
 
     }
 
-
-
-    /*
-    private void amendCurriculumScreen() {
-        JFrame amend_frame = new JFrame("View Curriculum");
-        int y = 0;
-        if (subjects.size() > 4) {
-            amend_frame.setSize(400, 720);
-            y = 200;
-        } else {
-            amend_frame.setSize(400, 520);
-        }
-        amend_frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        amend_frame.setVisible(true);
-        amend_frame.setResizable(false);
-
-        JPanel curr_panel = new JPanel();
-        curr_panel.setLayout(null);
-        amend_frame.add(curr_panel);
-        curr_panel.setBackground(Color.decode("#8AA29E"));
-
-        JLabel outputLabel = new JLabel(student.getFirstname() + "'s Curriculum");
-        outputLabel.setBounds(10, 10, 300, 100);
-        outputLabel.setFont(new Font("Arial", Font.PLAIN, 25));
-        curr_panel.add(outputLabel);
-
-
-        for (int i = 0; i < subjects.size(); i++) {
-            JTextField textField = new JTextField(subjects.get(i).getSubject_name() + "          " + subjects.get(i).getSubject_id());
-            textField.setForeground(Color.BLACK);
-            textField.setEditable(false);
-            textField.setBounds(10, 100 + (50 * i), 320, 40);
-            textField.setFont(new Font("Arial", Font.BOLD, 14));
-
-            if (subjects.get(i).isCore_subject()) {
-                textField.setBackground(Color.decode("#D44646"));
-            } else {
-
-                if (subjects.get(i).isPending()) {
-                    textField.setBackground(Color.decode("#D6C663"));
-
-                } else {
-                    textField.setBackground(Color.decode("#60D26C"));
-                }
-            }
-            curr_panel.add(textField);
-        }
-
-        JButton editButton = new JButton("edit curriculum");
-        editButton.setBounds(200, 380 + y, 100, 25);
-        editButton.setFont(new Font("Inter", Font.PLAIN, 12));
-        editButton.setOpaque(true);
-        editButton.setBackground(Color.decode("#D6C663"));
-        editButton.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
-        curr_panel.add(editButton);
-
-
-        outputLabel = new JLabel("Compulsory Subject");
-        outputLabel.setBounds(45, 300 + y, 300, 100);
-        outputLabel.setFont(new Font("Arial", Font.PLAIN, 12));
-        curr_panel.add(outputLabel);
-
-        outputLabel = new JLabel("Optional Subject");
-        outputLabel.setBounds(45, 330 + y, 300, 100);
-        outputLabel.setFont(new Font("Arial", Font.PLAIN, 12));
-        curr_panel.add(outputLabel);
-
-
-        outputLabel = new JLabel("Pending Change");
-        outputLabel.setBounds(45, 365 + y, 300, 100);
-        outputLabel.setFont(new Font("Arial", Font.PLAIN, 12));
-        curr_panel.add(outputLabel);
-
-
-
-        //just using these to generate some rectangle shapes to show colour
-        JTextField textField = new JTextField(" ");
-        textField.setBackground(Color.decode("#D44646"));
-        textField.setEditable(false);
-        textField.setBounds(10, 340 + y, 25, 25);
-        curr_panel.add(textField);
-
-
-        textField = new JTextField(" ");
-        textField.setBackground(Color.decode("#60D26C"));
-        textField.setEditable(false);
-        textField.setBounds(10, 370 + y, 25, 25);
-        curr_panel.add(textField);
-
-
-        textField = new JTextField(" ");
-        textField.setBackground(Color.decode("#D6C663"));
-        textField.setEditable(false);
-        textField.setBounds(10, 400 + y, 25, 25);
-        curr_panel.add(textField);
-
-        JButton closeButton = new JButton("close");
-        closeButton.setBounds(130, 430 + y, 100, 30);
-        closeButton.setFont(new Font("Inter", Font.PLAIN, 15));
-        closeButton.setOpaque(true);
-        closeButton.setBackground(Color.decode("#686963"));
-        closeButton.setForeground(Color.decode("#FFFFFF"));
-        closeButton.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
-        curr_panel.add(closeButton);
-
-        ArrayList<Subject> optional = new ArrayList<Subject>();
-        optional.add(new Subject(200, false, "Business", 120, 50, "101", true, 100));
-        optional.add(new Subject(201, false, "Admin", 120, 50, "101", true, 100));
-        optional.add(new Subject(202, false, "Economics", 120, 50, "101", true, 100));
-
-        closeButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                amend_frame.dispose();
-            }
-        });
-        final Subject[] replace = {null};
-        editButton.addActionListener(new ActionListener() {
-            //TODO remove
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                for (int i = 0; i < subjects.size(); i++) {
-                    if (subjects.get(i).isPending() || !subjects.get(i).isCore_subject()) {
-                        JButton editClass = new JButton("edit");
-                        editClass.setBounds(340, 100 + (50 * i), 40, 40);
-                        editClass.setFont(new Font("Inter", Font.PLAIN, 12));
-                        editClass.setOpaque(true);
-                        editClass.setBackground(Color.decode("#D6C663"));
-                        editClass.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
-                        curr_panel.add(editClass);
-                        int finalI = i;
-                        editClass.addActionListener(new ActionListener() {
-                            @Override
-                            public void actionPerformed(ActionEvent e) {
-                                edit_curric_screen(optional, subjects.get(finalI), curr_panel);
-                            }
-                        });
-
-
-                        curr_panel.repaint();
-                        curr_panel.revalidate();
-                    }
-                }
-            }
-        });
-    }
-
-     */
 
     private void edit_curric_screen(ArrayList<Subject> options, Subject replaced_class, JPanel prev_panel) {
         JFrame edit_frame = new JFrame("Optional subjects");

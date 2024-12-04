@@ -18,6 +18,16 @@ public class Student extends UserInfo {
         this.subjects = subjects;
     }
 
+    public ArrayList<Subject> getPendingSubjects() {
+       ArrayList<Subject> pendingSubjects = new ArrayList<>();
+       for (Subject s:subjects) {
+           if (s.isPending()) {
+               pendingSubjects.add(s);
+           }
+       }
+        return pendingSubjects;
+
+    }
     public ArrayList<Subject> getSubjects() {
         return subjects;
     }
