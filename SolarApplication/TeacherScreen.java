@@ -9,10 +9,10 @@ public class TeacherScreen extends UserScreen {
     private JLabel schoolName, userName;
     private Teacher teacher;
     private JButton accountDetails, viewClasses, uploadMaterial, deleteMaterial, viewStudentList;
-    private ArrayList<Subject> classList;
+    private ArrayList<TeacherClass> classList;
 
 
-    public TeacherScreen(Teacher teacher, ArrayList<Subject> classList) {
+    public TeacherScreen(Teacher teacher, ArrayList<TeacherClass> classList) {
         super(teacher);
         this.teacher = teacher;
         this.classList = classList;
@@ -68,13 +68,13 @@ public class TeacherScreen extends UserScreen {
         mainPanel.setPreferredSize(new Dimension(300, 300 * number_subjects));
         int teacher_count = 0;
         for (int i = 0; i < number_subjects; i++) {
-            JLabel outputLabel = new JLabel(classList.get(i).getSubject_name());
+            JLabel outputLabel = new JLabel(classList.get(i).getSubjectName());
             outputLabel.setBounds(25, 10 + (300 * i), 300, 100);
             outputLabel.setFont(new Font("Arial", Font.BOLD, 20));
             outputLabel.setForeground(Color.decode("#D85461"));
             mainPanel.add(outputLabel);
 
-            JLabel outputLabel2 = new JLabel(String.valueOf(classList.get(i).getSubject_id()));
+            JLabel outputLabel2 = new JLabel(String.valueOf(classList.get(i).getSubjectId()));
             outputLabel2.setBounds(250, 10 + (300 * i), 300, 100);
             outputLabel2.setFont(new Font("Arial", Font.PLAIN, 20));
             mainPanel.add(outputLabel2);

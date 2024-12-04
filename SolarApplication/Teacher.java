@@ -5,8 +5,8 @@ public class Teacher extends UserInfo {
     private final String teacherId;
     private String dob;
 
-    public Teacher(String userId, Role role, String email, String schoolId, String dob, String firstname, String surname, ArrayList<Subject> subjects) {
-        super(userId, Role.TEACHER, email, schoolId, firstname, surname, subjects);
+    public Teacher(String userId, Role role, String email, String schoolId, String dob, String firstname, String surname, ArrayList<TeacherClass> teacherClassList) {
+        super(userId, Role.TEACHER, email, schoolId, firstname, surname);
         this.teacherId = String.valueOf(userId);
         this.dob = dob;
     }
