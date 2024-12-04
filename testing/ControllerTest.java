@@ -1,4 +1,5 @@
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import javax.swing.*;
@@ -8,8 +9,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class ControllerTest {
 
+
+
     private Controller controller;
-    private MockUser  userRepo;
+    private MockUser Repo UserRepo;
     private MockStudentRepo studentRepo;
     private MockTeacherRepo teacherRepo;
     private MockSchoolManagerRepo managerRepo;
@@ -17,14 +20,14 @@ public class ControllerTest {
 
     @BeforeEach
     public void setUp() {
-        userRepo = new MockUser();
+        userRepo = new MockUser Repo();
         studentRepo = new MockStudentRepo();
         teacherRepo = new MockTeacherRepo();
         managerRepo = new MockSchoolManagerRepo();
         loginScreen = new MockLoginScreen();
 
         controller = new Controller();
-        controller.userRepo = userRepo;
+        controller.userRepo = UserRepo;
         controller.studentRepo = studentRepo;
         controller.teacherRepo = teacherRepo;
         controller.managerRepo = managerRepo;
@@ -82,7 +85,8 @@ public class ControllerTest {
     }
 
     // Mock classes for testing
-    private static class MockUser Repo extends UserRepo {
+    @Nested
+    public static class MockUser Repo extends UserRepo {
         private String validUsername;
         private String validPassword;
 
@@ -94,23 +98,23 @@ public class ControllerTest {
             this.validPassword = password;
         }
 
-        @Test
+        @Override
         public boolean validateUsername(String username) {
             return username.equals(validUsername);
         }
 
-        @Test
+        @Override
         public boolean validatePassword(String password, String username) {
             return password.equals(validPassword);
         }
 
-        @Test
+        @Override
         public String getRole(String username) {
             return "Student"; // or "Teacher", "Manager" based on your test case
         }
     }
 
-    private static class MockStudentRepo extends  studentRepo {
+    private static class MockStudentRepo extends StudentRepo {
         // Implement any necessary methods for testing
     }
 

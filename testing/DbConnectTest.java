@@ -33,7 +33,7 @@ public class DbConnectTest {
     @Test
     public void testValidatePassword_Valid() {
         String userID = "4";
-        String password = "Albatros09";
+        String password = "12345";
         assertTrue(dbConnect.validatePassword(password, userID), "Password should be valid");
     }
 
