@@ -27,7 +27,42 @@ public class Controller {
 //        Boolean test = manageRepo.signUpSchool("Boclair Academy", "72 School Avenue", "07527162356", "BoclairAcademy@school.com", "boclair123");
 //        System.out.println(test);
         SwingUtilities.invokeLater(() -> {
-           SchoolManager manager = new SchoolManager("999", "school@email.com", "100", "Shawlands Academy", "Approved", "08990574111", "G01 001", 4, 6, 3);
+            ArrayList<Subject> subjects = new ArrayList<>();
+            subjects.add(new Subject(444, true, "Maths", 100, 50, "100", false, 100));
+            subjects.add(new Subject(555, true, "English", 100, 70, "100", false, 98));
+            subjects.add(new Subject(472, false, "Computer Science", 100, 50, "100", true, 97));
+            subjects.add(new Subject(100, false, "PhysicsA", 100, 50, "100", false, 100));
+            subjects.add(new Subject(101, false, "PhysicsB", 100, 50, "100", false, 75));
+            subjects.add(new Subject(102, false, "PhysicsC", 100, 50, "100", false, 80));
+
+
+            String studentId = "4";
+            User.Role roleS = User.Role.valueOf(userRepo.getRole(studentId).toUpperCase());
+            Student student = new Student(studentId, roleS, userRepo.getEmail(studentId), userRepo.getSchoolID(studentId), studentRepo.getFirstname(studentId), studentRepo.getSurname(studentId), studentRepo.getMerit(studentId), studentRepo.getDemerit(studentId), subjects);
+
+            studentId = "6";
+            Student student2 = new Student(studentId, roleS, userRepo.getEmail(studentId), userRepo.getSchoolID(studentId), studentRepo.getFirstname(studentId), studentRepo.getSurname(studentId), studentRepo.getMerit(studentId), studentRepo.getDemerit(studentId), subjects);
+
+
+            studentId = "100";
+            Student student3 = new Student(studentId, roleS, userRepo.getEmail(studentId), userRepo.getSchoolID(studentId), studentRepo.getFirstname(studentId), studentRepo.getSurname(studentId), studentRepo.getMerit(studentId), studentRepo.getDemerit(studentId), subjects);
+
+            studentId = "112";
+            Student student4 = new Student(studentId, roleS, userRepo.getEmail(studentId), userRepo.getSchoolID(studentId), studentRepo.getFirstname(studentId), studentRepo.getSurname(studentId), studentRepo.getMerit(studentId), studentRepo.getDemerit(studentId), subjects);
+
+            ArrayList<Student> students = new ArrayList<>();
+            students.add(student);
+            students.add(student2);
+            students.add(student3);
+            students.add(student4);
+
+            String teacherId = "3";
+            roleS = User.Role.valueOf(userRepo.getRole(teacherId).toUpperCase());
+            Teacher t = new Teacher(teacherId, roleS, userRepo.getEmail(teacherId), userRepo.getSchoolID(teacherId), teacherRepo.getDOB(teacherId), teacherRepo.getFirstname(teacherId), teacherRepo.getSurname(teacherId), subjects);
+
+            ArrayList<Teacher> teachers = new ArrayList<>();
+            teachers.add(t);
+            SchoolManager manager = new SchoolManager("999", "school@email.com", "100", "Shawlands Academy", "Approved", "08990574111", "G01 001", 4, 6, 3, students, teachers, subjects);
            ManagerScreen ms = new ManagerScreen(manager);
 /*
 
