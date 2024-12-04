@@ -26,14 +26,19 @@ public class SubjectRepo extends BaseRepo {
         return executeQuery(query, "PassMarks");
     }
 
-    public String getCoreSubject(String subjectID) {
+    public Boolean getCoreSubject(String subjectID) {
         String query = "SELECT CoreSubject FROM Subject WHERE SubjectID = " + subjectID;
-        return executeQuery(query, "CoreSubject");
+        return Boolean.parseBoolean(executeQuery(query, "CoreSubject"));
     }
 
     public String getSchoolID(String subjectID) {
         String query = "SELECT SchoolID FROM Subject WHERE SubjectID = " + subjectID;
         return executeQuery(query, "SchoolID");
+    }
+
+    public Boolean getPending(String subjectID) {
+        String query = "SELECT pending FROM Subject WHERE SubjectID = " + subjectID;
+        return Boolean.parseBoolean(executeQuery(query, "pending"));
     }
 
 
