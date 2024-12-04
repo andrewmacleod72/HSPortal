@@ -24,18 +24,18 @@ public class Controller {
     Scanner sc = new Scanner(System.in);
 
     public Controller() {
-//        Boolean test = database.signUpSchool("Boclair Academy", "72 School Avenue", "07527162356", "BoclairAcademy@school.com", "boclair123");
-//        System.out.println(test);
-        SwingUtilities.invokeLater(() -> {
-            loginScreen = new LoginScreen();
-            loginScreen.getLoginButton().addActionListener(new ActionListener() {
-                @Override
-                public void actionPerformed(ActionEvent e) {
-                    validateLogin();
-                }
-            });
+       Boolean test = managerRepo.signUpSchool("Test Academy", "72 School Avenue", "07527162356", "TestSchool@school.com", "6969");
+        System.out.println(test);
+//        SwingUtilities.invokeLater(() -> {
+//            loginScreen = new LoginScreen();
+//            loginScreen.getLoginButton().addActionListener(new ActionListener() {
+//                @Override
+//                public void actionPerformed(ActionEvent e) {
+//                    validateLogin();
+//                }
+//            });
 //          System.out.println("Student object: " + s);
-        });
+//        });
     }
 
     public void validateLogin() {
@@ -115,7 +115,6 @@ public class Controller {
                             String schoolId = userId;
                             roleS = User.Role.valueOf(userRepo.getRole(schoolId).toUpperCase());
                             SchoolManager m = new SchoolManager(schoolId, managerRepo.getEmail(schoolId), managerRepo.getSchoolName(schoolId), managerRepo.getStatus(schoolId), managerRepo.getPhoneNumber(schoolId), managerRepo.getAddress(schoolId), managerRepo.getOptionalSubjectsMax(schoolId), managerRepo.getOptionalSubjectsMin(schoolId), managerRepo.getSubjectPassedReq(schoolId));
-                            ManagerScreen ms = new ManagerScreen(m);
                     }
                 }
 

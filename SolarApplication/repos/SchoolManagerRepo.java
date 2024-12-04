@@ -47,19 +47,50 @@ public class SchoolManagerRepo extends BaseRepo {
     }
 
     //    School Sign up
-    public Boolean signUpSchool(String schoolName, String address, String phone, String email, String password) {
-        int status = 0; // School initially pending approval
-        String query = "INSERT INTO SchoolManager (SchoolName, Address, PhoneNumber, Email, status) " +
-                "VALUES (?, ?, ?, ?, ?)";
+        public Boolean signUpSchool(String schoolName, String address, String phone, String email, String password) {
+        String role = "Manager";
+        String query = "INSERT INTO User (Address, Email, Role, Password) VALUES (?, ?, ?, ?)";
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
-            preparedStatement.setString(1, schoolName);
-            preparedStatement.setString(2, address);
-            preparedStatement.setString(3, phone);
-            preparedStatement.setString(4, email);
-            preparedStatement.setInt(5, status);
+            preparedStatement.setString(1, address);
+            preparedStatement.setString(2, email);
+            preparedStatement.setString(3, role);
+            preparedStatement.setString(4, password);
 
             int rowsAffected = preparedStatement.executeUpdate();
-            return rowsAffected > 0 && addManagerDetails(address, email, password);
+            return rowsAffected > 0 && addManagerDetails(schoolName, phone, address, email);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public Boolean addManagerDetails(String schoolName, String address, String phone, String email) {
+        int status = 0; // School initially pending approval
+        String schoolID = getManagerSchoolID(email);
+        if (schoolID == null) {
+            return false;
+        }
+        String query = "INSERT INTO SchoolManager (SchoolID, SchoolName, Address, PhoneNumber, Email, status) " +
+                "VALUES (?, ?, ?, ?, ?, ?)";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, schoolID);
+            preparedStatement.setString(2, schoolName);
+            preparedStatement.setString(3, address);
+            preparedStatement.setString(4, phone);
+            preparedStatement.setString(5, email);
+            preparedStatement.setInt(6, status);
+
+            int rowsAffected = preparedStatement.executeUpdate();
+            String updateUserID = "UPDATE User SET SchoolID = ? WHERE UserID = ?";
+            try (PreparedStatement updateStatement = mysqlConn.prepareStatement(updateUserID)) {
+                updateStatement.setString(1, schoolID);
+                updateStatement.setString(2, schoolID);
+                updateStatement.executeUpdate();
+            } catch (SQLException e) {
+                e.printStackTrace();
+                return false;
+            }
+            return rowsAffected > 0;
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
@@ -67,41 +98,19 @@ public class SchoolManagerRepo extends BaseRepo {
     }
 
     public String getManagerSchoolID(String email) {
-        String query = "SELECT SchoolID FROM SchoolManager WHERE Email = ?";
+        String query = "SELECT UserID FROM User WHERE Email = ?";
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
-            preparedStatement.setString(1, email); // Bind email securely
+            preparedStatement.setString(1, email);
 
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 if (resultSet.next()) {
-                    return resultSet.getString("SchoolID");
+                    return resultSet.getString("UserID");
                 }
             }
         } catch (SQLException e) {
             e.printStackTrace();
         }
         return null;
-    }
-
-    public Boolean addManagerDetails(String address, String email, String password) {
-        String schoolID = getManagerSchoolID(email);
-        if (schoolID == null) {
-            return false;
-        }
-        String role = "Manager";
-        String query = "INSERT INTO User (Address, Email, Role, Password, SchoolID) VALUES (?, ?, ?, ?, ?)";
-        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
-            preparedStatement.setString(1, address);
-            preparedStatement.setString(2, email);
-            preparedStatement.setString(3, role);
-            preparedStatement.setString(4, password);
-            preparedStatement.setString(5, schoolID);
-
-            int rowsAffected = preparedStatement.executeUpdate();
-            return rowsAffected > 0;
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return false;
-        }
     }
 
     // sets status to 1 if school is approved
@@ -126,7 +135,6 @@ public class SchoolManagerRepo extends BaseRepo {
         if (schoolID == null || schoolID.isEmpty()) {
             return false;
         }
-
         String query = "DELETE FROM SchoolManager WHERE SchoolID = ?";
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
             preparedStatement.setString(1, schoolID);

@@ -110,10 +110,6 @@ public class StudentScreen extends UserScreen {
             outputLabel3.setFont(new Font("Arial", Font.PLAIN, 18));
             mainPanel.add(outputLabel3);
 
-            //todo remove
-            int randomNumber = 80 + (int)(Math.random() * (100 - 80 + 1));
-
-
             JLabel attendanceLabel = new JLabel(String.valueOf(student.getSubjects().get(i).getAttendance()));
             attendanceLabel.setBounds(250, 50 + (300 * i), 300, 100);
             attendanceLabel.setFont(new Font("Arial", Font.PLAIN, 18));

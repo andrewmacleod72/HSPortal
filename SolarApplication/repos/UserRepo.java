@@ -53,5 +53,16 @@ public class UserRepo extends BaseRepo {
         return executeQuery(query, "SchoolID");
     }
 
-
+    public Boolean updatePassword(String userID, String pass) {
+        String query = "UPDATE User SET Password = ?  WHERE UserID = ?";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, pass);
+            preparedStatement.setString(2, userID);
+            int rowsAffected = preparedStatement.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 }
