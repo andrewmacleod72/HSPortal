@@ -24,7 +24,7 @@ public class StudentScreen extends UserScreen {
             System.out.println(student.getFirstname());
             setup_screen();
         }
-
+        add_profile_image();
     }
 
     private void setup_screen(){

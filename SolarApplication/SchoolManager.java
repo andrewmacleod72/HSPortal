@@ -6,12 +6,12 @@ public class SchoolManager extends User {
     private String phoneNumber;
     private String address;
     private int maxOptional;
-    private String subjectsPassedReq;
+    private int subjectsPassedReq;
     private int minOptional;
 
     public SchoolManager(String userId, String email, String schoolId,
                          String schoolName, String status, String phoneNumber, String address,
-                         int maxOptional, String subjectsPassedReq, int minOptional) {
+                         int maxOptional, int subjectsPassedReq, int minOptional) {
         super(userId, email, schoolId, Role.MANAGER);
         this.schoolId = String.valueOf(userId);
         this.schoolName = schoolName;
@@ -67,11 +67,11 @@ public class SchoolManager extends User {
         this.maxOptional = maxOptional;
     }
 
-    public String getSubjectsPassedReq() {
+    public int getSubjectsPassedReq() {
         return subjectsPassedReq;
     }
 
-    public void setSubjectsPassedReq(String subjectsPassedReq) {
+    public void setSubjectsPassedReq(int subjectsPassedReq) {
         this.subjectsPassedReq = subjectsPassedReq;
     }
 

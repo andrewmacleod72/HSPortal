@@ -27,6 +27,10 @@ public class Controller {
 //        Boolean test = manageRepo.signUpSchool("Boclair Academy", "72 School Avenue", "07527162356", "BoclairAcademy@school.com", "boclair123");
 //        System.out.println(test);
         SwingUtilities.invokeLater(() -> {
+           SchoolManager manager = new SchoolManager("999", "school@email.com", "100", "Shawlands Academy", "Approved", "08990574111", "G01 001", 4, 6, 3);
+           ManagerScreen ms = new ManagerScreen(manager);
+/*
+
             loginScreen = new LoginScreen();
             loginScreen.getLoginButton().addActionListener(new ActionListener() {
                 @Override
@@ -34,6 +38,10 @@ public class Controller {
                     validateLogin();
                 }
             });
+
+
+
+ */
 //          System.out.println("Student object: " + s);
         });
     }

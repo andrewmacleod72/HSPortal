@@ -22,6 +22,7 @@ public class TeacherScreen extends UserScreen {
             System.out.println(teacher.getFirstname());
             setup_screen();
         }
+        add_profile_image();
     }
     private void setup_screen(){
         add_buttons();
