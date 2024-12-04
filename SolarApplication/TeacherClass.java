@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
 public class TeacherClass {
-    private String teacherClassID;
+    private String subjectId;
     private String subject_name;
     private String max_marks;
     private String pass_marks;
@@ -9,9 +9,9 @@ public class TeacherClass {
     private ArrayList<TeachingMaterial> teachingMaterials;
 
     // Constructor
-    public TeacherClass(String teacherClassID, String subject_name, String max_marks, String pass_marks,
+    public TeacherClass(String subjectId, String subject_name, String max_marks, String pass_marks,
                         ArrayList<Student> students, ArrayList<TeachingMaterial> teachingMaterials) {
-        this.teacherClassID = teacherClassID;
+        this.subjectId = subjectId;
         this.subject_name = subject_name;
         this.max_marks = max_marks;
         this.pass_marks = pass_marks;
@@ -20,12 +20,12 @@ public class TeacherClass {
     }
 
     // Getters and Setters
-    public String getTeacherClassID() {
-        return teacherClassID;
+    public String getSubjectId() {
+        return subjectId;
     }
 
-    public void setTeacherClassID(String teacherClassID) {
-        this.teacherClassID = teacherClassID;
+    public void setSubjectId(String subjectId) {
+        this.subjectId = subjectId;
     }
 
     public String getSubjectName() {
