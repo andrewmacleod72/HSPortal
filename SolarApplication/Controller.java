@@ -1,9 +1,6 @@
 //Imports
 
-import repos.SchoolManagerRepo;
-import repos.StudentRepo;
-import repos.TeacherRepo;
-import repos.UserRepo;
+import repos.*;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -18,13 +15,14 @@ public class Controller {
     StudentRepo studentRepo = new StudentRepo();
     TeacherRepo teacherRepo = new TeacherRepo();
     SchoolManagerRepo managerRepo = new SchoolManagerRepo();
+    TeachingMaterialRepo materialRepo = new TeachingMaterialRepo();
 
     ArrayList<User> users = new ArrayList<>();
     LoginScreen loginScreen;
     Scanner sc = new Scanner(System.in);
 
     public Controller() {
-       Boolean test = managerRepo.signUpSchool("Test Academy", "72 School Avenue", "07527162356", "TestSchool@school.com", "6969");
+        boolean test = materialRepo.addTeacherMaterial("TestData", "www.test.com", "1", "3", "1");
         System.out.println(test);
 //        SwingUtilities.invokeLater(() -> {
 //            loginScreen = new LoginScreen();
