@@ -28,6 +28,16 @@ public class StudentRepo extends BaseRepo {
         return executeQuery(query, "Demerit");
     }
 
+    public boolean getCertificate(String userID) {
+        String query = "SELECT CertificateQualified FROM Student WHERE StudentID = " + userID;
+        return Boolean.parseBoolean(executeQuery(query, "CertificateQualified"));
+    }
+
+    public String getSchoolYear(String userID) {
+        String query = "SELECT SchoolYear FROM Student WHERE StudentID = " + userID;
+        return executeQuery(query, "SchoolYear");
+    }
+
     public List<String> getSubjectList(String studentID) {
 
         List<String> subjects = new ArrayList<>();

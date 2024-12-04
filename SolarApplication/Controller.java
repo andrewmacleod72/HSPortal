@@ -69,17 +69,20 @@ public class Controller {
                 String surname = studentRepo.getSurname(studentId);
                 String merit = studentRepo.getMerit(studentId);
                 String demerit = studentRepo.getDemerit(studentId);
+                boolean certificate = studentRepo.getCertificate(studentId);
+                String schoolYear = studentRepo.getSchoolYear(studentId);
                 ArrayList<Subject> subjects = populateSubjects(studentId); // Fetch subjects per student
 
                 Student student = new Student(
                         studentId,
-                        User.Role.STUDENT,
                         userRepo.getEmail(studentId),
                         userRepo.getSchoolID(studentId),
                         firstname,
                         surname,
                         merit,
                         demerit,
+                        certificate,
+                        schoolYear,
                         subjects
                 );
 
@@ -181,12 +184,14 @@ public class Controller {
                             roleS = User.Role.valueOf(userRepo.getRole(studentId).toUpperCase());
                             subjects = populateSubjects(studentId);
 
-                            Student student = new Student(studentId, roleS, userRepo.getEmail(studentId),
+                            Student student = new Student(studentId, userRepo.getEmail(studentId),
                                     userRepo.getSchoolID(studentId),
                                     studentRepo.getFirstname(studentId),
                                     studentRepo.getSurname(studentId),
                                     studentRepo.getMerit(studentId),
                                     studentRepo.getDemerit(studentId),
+                                    studentRepo.getCertificate(studentId),
+                                    studentRepo.getSchoolYear(studentId),
                                     subjects);
 
                             // Show the student screen
