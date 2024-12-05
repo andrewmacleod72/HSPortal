@@ -15,7 +15,7 @@ public class Controller {
     private String username, password;
 
     UserRepo userRepo = new UserRepo();
-    ControllerTest.MockStudentRepo studentRepo = new StudentRepo();
+    StudentRepo studentRepo = new StudentRepo();
     TeacherRepo teacherRepo = new TeacherRepo();
     SchoolManagerRepo managerRepo = new SchoolManagerRepo();
 
