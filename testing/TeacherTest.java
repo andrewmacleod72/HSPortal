@@ -2,6 +2,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.File;
 import java.util.ArrayList;
 
 public class TeacherTest {
@@ -11,17 +12,35 @@ public class TeacherTest {
 
     @BeforeEach
     public void setUp() {
-        // Initialize a Teacher object before each test
-        role = User.Role.TEACHER;
-        ArrayList<Subject> subjects = new ArrayList<>();
-        subjects.add(new Subject(444, true, "Maths", 100, 50, "100", false, 100));
-        subjects.add(new Subject(555, true, "English", 100, 70, "100", false, 98));
-        subjects.add(new Subject(472, false, "Computer Science", 100, 50, "100", true, 97));
-        subjects.add(new Subject(100, false, "PhysicsA", 100, 50, "100", false, 100));
-        subjects.add(new Subject(101, false, "PhysicsB", 100, 50, "100", false, 75));
-        subjects.add(new Subject(102, false, "PhysicsC", 100, 50, "100", false, 80));
 
-        teacher = new Teacher("60",  role, "AndrewMcleod@followfollow.org.uk", "9", "1999-11-24" , "Andrew" ,  "Mcleod" , subjects );
+        File examplePDF = new File("example.pdf");
+
+        ArrayList<TeachingMaterial> teachingmaterials = new ArrayList<>();
+        teachingmaterials.add(new TeachingMaterial("1", "2024/01/04", "pythagoras", examplePDF, "999" , "256","7"));
+
+
+
+        ArrayList<Subject> subjects = new ArrayList<>();
+        subjects.add(new Subject("7", false, "Art", "100", "30" , "9", false, teachingmaterials ,100 ));
+        subjects.add(new Subject("1" , true, "Mathematics", "100", "50", "9", false, teachingmaterials , 100 ));
+        subjects.add(new Subject("4" , false, "Computing Science", "100", "50", "9", false,teachingmaterials , 100));
+
+        ArrayList<Student> students = new ArrayList<>();
+        students.add(new Student("112", "jamessmith@gmail.com", "999", "James", "Smith", "50","10", subjects, true,"s1" ));
+
+
+        ArrayList<TeacherClass>  teacherclasses = new ArrayList<>();
+        teacherclasses.add(new TeacherClass("7", "1st year Mathematics", "100",  "50" , students , teachingmaterials));
+
+
+        ArrayList<Teacher> teachers = new ArrayList<>();
+        teachers.add(new Teacher("328", "liamjohnson@gmail.com", "999", "1980/03/01", "Liam", "Johnson", teacherclasses ));
+
+
+        // Initialize a Teacher object before each test
+
+
+        teacher = new Teacher("60",  "AndrewMcleod@followfollow.org.uk", "9", "1999-11-24" , "Andrew" ,  "Mcleod" , teacherclasses );
     }
 
 

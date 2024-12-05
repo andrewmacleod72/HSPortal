@@ -7,6 +7,9 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.File;
+import java.util.ArrayList;
+
 public class SchoolManagerTest {
     private SchoolManager schoolmanager;
     User.Role role = null;
@@ -16,7 +19,31 @@ public class SchoolManagerTest {
 
     @BeforeEach
     public void setUp() {
-        this.schoolmanager = new SchoolManager("10", "HighSchool@gmail.com", "Border Academy", "10", "0141245672", "123 London Road", 5, 2, 2);
+
+        File examplePDF = new File("example.pdf");
+
+        ArrayList<TeachingMaterial> teachingmaterials = new ArrayList<>();
+        teachingmaterials.add(new TeachingMaterial("1", "2024/01/04", "pythagoras", examplePDF, "999" , "256","7"));
+
+
+
+        ArrayList<Subject> subjects = new ArrayList<>();
+        subjects.add(new Subject("7", false, "Art", "100", "30" , "9", false, teachingmaterials ,100 ));
+        subjects.add(new Subject("1" , true, "Mathematics", "100", "50", "9", false, teachingmaterials , 100 ));
+        subjects.add(new Subject("4" , false, "Computing Science", "100", "50", "9", false,teachingmaterials , 100));
+
+     ArrayList<Student> students = new ArrayList<>();
+        students.add(new Student("112", "jamessmith@gmail.com", "999", "James", "Smith", "50","10", subjects, true,"s1" ));
+
+
+        ArrayList<TeacherClass>  teacherclasses = new ArrayList<>();
+        teacherclasses.add(new TeacherClass("7", "1st year Mathematics", "100",  "50" , students , teachingmaterials));
+
+
+        ArrayList<Teacher> teachers = new ArrayList<>();
+        teachers.add(new Teacher("328", "liamjohnson@gmail.com", "999", "1980/03/01", "Liam", "Johnson", teacherclasses ));
+
+        this.schoolmanager = new SchoolManager("10", "HighSchool@gmail.com", "Border Academy", true, "0141245672", "123 London Road", 5, 2, 2,students, teachers, subjects );
     }
 
     @Test
@@ -37,18 +64,18 @@ public class SchoolManagerTest {
 
     @Test
     public void testGetStatus() {
-        Assertions.assertEquals("Active", this.schoolmanager.getStatus(), "Status should be 'Active'");
+        Assertions.assertEquals(true, this.schoolmanager.getStatus(), "Status should be 'true'");
     }
 
     @Test
     public void testSetStatus() {
-        this.schoolmanager.setStatus("Inactive");
-        Assertions.assertEquals("Inactive", this.schoolmanager.getStatus(), "Status should be updated to 'Inactive'");
+        this.schoolmanager.setStatus(false);
+        Assertions.assertEquals(false, this.schoolmanager.getStatus(), "Status should be updated to 'Inactive'");
     }
 
     @Test
     public void testGetPhoneNumber() {
-        Assertions.assertEquals("123-456-7890", this.schoolmanager.getPhoneNumber(), "Phone Number should be '123-456-7890'");
+        Assertions.assertEquals("0141245672", this.schoolmanager.getPhoneNumber(), "Phone Number should be '0141245672'");
     }
 
     @Test
@@ -81,12 +108,12 @@ public class SchoolManagerTest {
 
     @Test
     public void testGetSubjectsPassedReq() {
-        Assertions.assertEquals("Mathematics, Computing science", this.schoolmanager.getSubjectsPassedReq(), "Subjects Passed Requirement should be 'Mathematics, Computing science'");
+        Assertions.assertEquals("2", this.schoolmanager.getSubjectsPassedReq(), "Subjects Passed Requirement should be '2'");
     }
 
     @Test
     public void testSetSubjectsPassedReq() {
-        this.schoolmanager.setSubjectsPassedReq(4);
+        this.schoolmanager.setSubjectsPassedReq(Integer.parseInt("4"));
         Assertions.assertEquals("4", this.schoolmanager.getSubjectsPassedReq(), "Subjects Passed Requirement should be updated to 4");
     }
 
