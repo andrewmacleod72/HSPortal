@@ -179,7 +179,7 @@ public class Controller {
             String maxMarks = subjectRepo.getMaxMarks(subjectID);
             String passMarks = subjectRepo.getPassMarks(subjectID);
             boolean isCore = subjectRepo.getCoreSubject(subjectID);
-            float attendance = attendanceRepo.getAttendanceTotal(subjectID);
+            float attendance = attendanceRepo.getAverageAttendance(subjectID);
             boolean isPending = subjectRepo.getPending(subjectID);
             ArrayList<TeachingMaterial> teachMaterial = new ArrayList<>();
 
@@ -191,9 +191,9 @@ public class Controller {
                     maxMarks,
                     passMarks,
                     schoolID,
-                    teachMaterial,
                     isPending,
-                    //attendance
+                    teachMaterial,
+                    attendance
 
             );
 
