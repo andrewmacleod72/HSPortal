@@ -1,7 +1,7 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import repos.UserRepo;
+import repos.*;
 
 import javax.swing.*;
 import java.util.ArrayList;
@@ -13,7 +13,7 @@ public class ControllerTest {
 
 
     private Controller controller;
-    private MockUser Repo; UserRepo;
+    private MockUserRepo UserRepo;
     private MockStudentRepo studentRepo;
     private MockTeacherRepo teacherRepo;
     private MockSchoolManagerRepo managerRepo;
@@ -21,27 +21,31 @@ public class ControllerTest {
 
     @BeforeEach
     public void setUp() {
-        UserRepo = new MockUser Repo();
+        UserRepo = new MockUserRepo();
         studentRepo = new MockStudentRepo();
         teacherRepo = new MockTeacherRepo();
         managerRepo = new MockSchoolManagerRepo();
         loginScreen = new MockLoginScreen();
 
         controller = new Controller();
-        controller.userRepo = UserRepo;
-        controller.studentRepo = studentRepo;
-        controller.teacherRepo = teacherRepo;
-        controller.managerRepo = managerRepo;
+        UserRepo userRepo = new UserRepo();
+       SubjectRepo subjectRepo = new SubjectRepo();
+       TeacherRepo teacherRepo = new TeacherRepo();
+       SchoolManagerRepo schoolRepo = new SchoolManagerRepo();
+        AttendanceRepo attendanceRepo = new AttendanceRepo();
+        TeachingMaterialRepo teachingMaterialRepo = new TeachingMaterialRepo();
+
+
         controller.loginScreen = loginScreen;
     }
 
     @Test
     public void testValidateLogin_ValidUsernameAndPassword() {
         // Arrange
-        loginScreen.setUsername("validUser ");
-        loginScreen.setPassword("validPassword");
-        UserRepo.setValidateUsername("validUser ");
-        UserRepo.setValidatePassword("validPassword");
+        loginScreen.setUsername("4");
+        loginScreen.setPassword("12345");
+        UserRepo.validateUsername("4");
+        UserRepo.validatePassword("12345" , "4");
 
         // Act
         controller.validateLogin();
@@ -55,9 +59,9 @@ public class ControllerTest {
     @Test
     public void testValidateLogin_InvalidUsername() {
         // Arrange
-        loginScreen.setUsername("invalidUser ");
-        loginScreen.setPassword("validPassword");
-        UserRepo.setValidateUsername("validUser ");
+        loginScreen.setUsername("12456754");
+        loginScreen.setPassword("invalid");
+        UserRepo.validateUsername("12456754 ");
 
         // Act
         controller.validateLogin();
@@ -71,10 +75,10 @@ public class ControllerTest {
     @Test
     public void testValidateLogin_InvalidPassword() {
         // Arrange
-        loginScreen.setUsername("validUser ");
-        loginScreen.setPassword("invalidPassword");
-        UserRepo.setValidateUsername("validUser ");
-        UserRepo.setValidatePassword("validPassword");
+        loginScreen.setUsername("4 ");
+        loginScreen.setPassword("12345");
+        UserRepo.validateUsername("4 ");
+        UserRepo.validatePassword("validPassword" , "4");
 
         // Act
         controller.validateLogin();
@@ -87,7 +91,7 @@ public class ControllerTest {
 
     // Mock classes for testing
     @Nested
-    public static class MockUser Repo extends UserRepo {
+    class MockUserRepo extends UserRepo {
         private String validUsername;
         private String validPassword;
 
