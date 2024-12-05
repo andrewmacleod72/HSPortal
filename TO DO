@@ -1,15 +1,27 @@
-Design Section
---User Requirements
---System Requirements
---Database Requirements
+Admin
+-------------------
+- Needs to be able to reset schoolManager password
+	
+Manager
+-------------------
+- Create new academic year?
+- Assign a teacher to subjects
+- For creating student accounts, a student is auto assigned a curriculum without optional subjects
 
-Implementation
---Functionality (main code and database setup)
---GUI (with focus on user input validation)
---Unit Testing
+Teacher
+-----------------
+- Enter marks achieved by students in the subject exam series
+- Display teaching material with id
+- delete view classes
+- Upload teaching material
 
-System Testing
--Test cases for user requirements and GUI.
+Student
+-----------------
+- Fix the ammend curric
+- Display teaching material and download
+- Subject teacher names
 
-Individual Report
--Reflection and justification of design choices.
+
+User
+------------
+- Change password
