@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class SchoolManager extends User {
 
     private final String schoolId;
@@ -9,10 +11,14 @@ public class SchoolManager extends User {
     private int subjectsPassedReq;
     private int minOptional;
 
+    ArrayList<Student> allStudents;
+    ArrayList<Teacher> allTeachers;
+    ArrayList<Subject> allSubjects;
     public SchoolManager(String userId, String email,
                          String schoolName, String status, String phoneNumber, String address,
-                         int maxOptional, int minOptional, int subjectsPassedReq) {
-        super(userId, email, userId, Role.MANAGER);
+                         int maxOptional, int minOptional, int subjectsPassedReq, ArrayList<Student> allStudents,
+                         ArrayList<Teacher> allTeachers, ArrayList<Subject> allSubjects) {
+        super(userId, email, userId);
         this.schoolId = String.valueOf(userId);
         this.schoolName = schoolName;
         this.status = status;
@@ -21,6 +27,37 @@ public class SchoolManager extends User {
         this.maxOptional = maxOptional;
         this.subjectsPassedReq = subjectsPassedReq;
         this.minOptional = minOptional;
+        this.allStudents = allStudents;
+        this.allTeachers = allTeachers;
+        this.allSubjects = allSubjects;
+    }
+
+    public void setSubjectsPassedReq(int subjectsPassedReq) {
+        this.subjectsPassedReq = subjectsPassedReq;
+    }
+
+    public ArrayList<Student> getAllStudents() {
+        return allStudents;
+    }
+
+    public void setAllStudents(ArrayList<Student> allStudents) {
+        this.allStudents = allStudents;
+    }
+
+    public ArrayList<Teacher> getAllTeachers() {
+        return allTeachers;
+    }
+
+    public void setAllTeachers(ArrayList<Teacher> allTeachers) {
+        this.allTeachers = allTeachers;
+    }
+
+    public ArrayList<Subject> getAllSubjects() {
+        return allSubjects;
+    }
+
+    public void setAllSubjects(ArrayList<Subject> allSubjects) {
+        this.allSubjects = allSubjects;
     }
 
     public String getSchoolId() {

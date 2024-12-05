@@ -7,7 +7,7 @@ public class Subject {
     private float attendance;
     private String school_id;
 
-    public Subject(String subject_id, boolean core_subject, String subject_name, String max_marks, String pass_marks, String school_id, boolean pending, float attendance){
+    public Subject(String subject_id, boolean core_subject, String subject_name, String max_marks, String pass_marks, String school_id, boolean pending){
         this.subject_id = subject_id;
         this.core_subject = core_subject;
         this.subject_name = subject_name;
@@ -15,7 +15,7 @@ public class Subject {
         this.pass_marks = pass_marks;
         this.school_id = school_id;
         this.pending = pending;
-        this.attendance = attendance;
+        //this.attendance = attendance;
     }
 
     public boolean isPending() {

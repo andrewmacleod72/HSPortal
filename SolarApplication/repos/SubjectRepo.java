@@ -1,7 +1,10 @@
 package repos;
 
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SubjectRepo extends BaseRepo {
 
@@ -41,7 +44,6 @@ public class SubjectRepo extends BaseRepo {
         return Boolean.parseBoolean(executeQuery(query, "pending"));
     }
 
-
     public Boolean addSubject(String name, String max, String pass, String core, String schoolID) {
         String query = "INSERT INTO Subject (SubjectName, MaxMarks, PassMarks, CoreSubject, SchoolID) VALUES (?, ?, ?, ?, ?)";
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
@@ -58,5 +60,23 @@ public class SubjectRepo extends BaseRepo {
             return false;
         }
     }
+
+    public ArrayList<String> getSubjectIdsForSchool(String schoolID) {
+        String query = "SELECT SubjectID FROM Subject WHERE SchoolID = ?";
+        ArrayList<String> subjectIds = new ArrayList<>();
+
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, schoolID);
+            ResultSet resultSet = preparedStatement.executeQuery();
+
+            while (resultSet.next()) {
+                subjectIds.add(resultSet.getString("SubjectID"));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return subjectIds;
+    }
+
 
 }
