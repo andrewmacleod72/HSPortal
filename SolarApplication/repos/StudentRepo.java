@@ -96,4 +96,41 @@ public class StudentRepo extends BaseRepo {
         }
         return studentIds;
     }
+
+    public ArrayList<String> getAllStudentIDs() {
+        ArrayList<String> studentIDs = new ArrayList<>();
+        String query = "SELECT StudentID FROM Student";
+
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query);
+             ResultSet resultSet = preparedStatement.executeQuery()) {
+
+            while (resultSet.next()) {
+                studentIDs.add(resultSet.getString("StudentID"));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return studentIDs;
+    }
+
+
+    public String getSchoolIDByStudentID(String studentID) {
+        String schoolID = null;
+        String query = "SELECT SchoolID FROM Student WHERE StudentID = ?";
+
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, studentID);
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                if (resultSet.next()) {
+                    schoolID = resultSet.getString("SchoolID");
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return schoolID;
+    }
 }
