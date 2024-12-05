@@ -14,7 +14,7 @@ public class AdminTest {
     private ArrayList<SchoolManager> pendingSchools;
 
 
-
+//
     @BeforeEach
     public void setUp() {
 
