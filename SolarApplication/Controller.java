@@ -282,7 +282,7 @@ public class Controller {
                                     );
 
                             // Show the student screen
-                            StudentScreen s = new StudentScreen(student, getAllTeachersFromStudentSubjects(student));
+                            StudentScreen s = new StudentScreen(student);
 
                             break;
 
