@@ -12,10 +12,10 @@ public class TeacherScreen extends UserScreen {
     private ArrayList<TeacherClass> classList;
 
 
-    public TeacherScreen(Teacher teacher, ArrayList<TeacherClass> classList) {
+    public TeacherScreen(Teacher teacher) {
         super(teacher);
         this.teacher = teacher;
-        this.classList = classList;
+        this.classList = teacher.getTeacherClassList();
         if (teacher == null) {
             System.out.println("NULL0");
         } else {

@@ -694,19 +694,19 @@ public class ManagerScreen extends UserScreen{
 
     private Object[][] arrangeBySubjectID() {
         ArrayList<Subject> subjects = new ArrayList<>(schoolManager.getAllSubjects());
-        subjects.sort(Comparator.comparingInt(Subject::getSubject_id));
+        subjects.sort(Comparator.comparingInt(subject -> Integer.parseInt(subject.getSubject_id())));
         return convertSubjectsToDataArray(subjects);
     }
 
     private Object[][] arrangeByMaxMark() {
         ArrayList<Subject> subjects = new ArrayList<>(schoolManager.getAllSubjects());
-        subjects.sort((s1, s2) -> Integer.compare(s2.getMax_marks(), s1.getMax_marks()));
+        subjects.sort((s1, s2) -> Integer.compare( Integer.parseInt(s2.getMax_marks()), Integer.parseInt(s1.getMax_marks())));
         return convertSubjectsToDataArray(subjects);
     }
 
     private Object[][] arrangeByPassMark() {
         ArrayList<Subject> subjects = new ArrayList<>(schoolManager.getAllSubjects());
-        subjects.sort((s1, s2) -> Integer.compare(s2.getPass_marks(), s1.getPass_marks()));
+        subjects.sort((s1, s2) -> Integer.compare(Integer.parseInt(s2.getPass_marks()), Integer.parseInt(s1.getPass_marks())));
         return convertSubjectsToDataArray(subjects);
     }
     private Object[][] filterByCoreSubject(boolean isCore) {

@@ -6,12 +6,12 @@ public class User {
     protected String schoolId;
     protected Role role;
 
-    public User(String userId, String email, String schoolId, Role role) {
+    public User(String userId, String email, String schoolId) {
         this.userId = userId;
    //     this.encryptedPassword = HashPassword.hash(password);
         this.email = email;
         this.schoolId = schoolId;
-        this.role = role;
+        //this.role = role;
 
     }
 

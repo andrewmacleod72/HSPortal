@@ -13,11 +13,10 @@ public class StudentScreen extends UserScreen {
 
     private ArrayList<Subject> subjects;
     private int number_subjects;
-    public StudentScreen(Student student, ArrayList<Subject> subjects){
+    public StudentScreen(Student student){
         super(student);
         this.student = student;
-        this.subjects = subjects;
-        subjects = student.getSubjects();
+        this.subjects = student.getSubjects();
         //boolean st;
         if (student == null) {
             System.out.println("NULL0");
