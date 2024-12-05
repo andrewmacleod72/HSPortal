@@ -179,7 +179,7 @@ public class Controller {
             String maxMarks = subjectRepo.getMaxMarks(subjectID);
             String passMarks = subjectRepo.getPassMarks(subjectID);
             boolean isCore = subjectRepo.getCoreSubject(subjectID);
-            float attendance = attendanceRepo.getAttendanceTotal(subjectID);
+            float attendance = 2;
             boolean isPending = subjectRepo.getPending(subjectID);
             ArrayList<TeachingMaterial> teachMaterial = new ArrayList<>();
 
@@ -191,9 +191,9 @@ public class Controller {
                     maxMarks,
                     passMarks,
                     schoolID,
-                    teachMaterial,
                     isPending,
-                    //attendance
+                    teachMaterial,
+                    attendance
 
             );
 
@@ -338,8 +338,14 @@ public class Controller {
                                     studentRepo.getSchoolYear(studentId)
                                     );
 
-                            // Show the student screen
+                            // view certificate
                             StudentScreen s = new StudentScreen(student);
+                            s.getViewCertificate().addActionListener(new ActionListener() {
+                                @Override
+                                public void actionPerformed(ActionEvent e) {
+                                    s.viewCertificateScreen();
+                                }
+                            });
 
                             break;
 
