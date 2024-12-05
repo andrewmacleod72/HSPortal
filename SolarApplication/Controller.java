@@ -238,7 +238,7 @@ public class Controller {
             String address = managerRepo.getAddress(schoolId);
             String phoneNumber = managerRepo.getPhoneNumber(schoolId);
             String email = managerRepo.getEmail(schoolId);
-            Boolean status = managerRepo.getStatus(schoolId);
+            Integer status = managerRepo.getStatus(schoolId);
             Integer optionalSubjectsMax = managerRepo.getOptionalSubjectsMax(schoolId);
             Integer optionalSubjectsMin = managerRepo.getOptionalSubjectsMin(schoolId);
             Integer subjectPassedReq = managerRepo.getSubjectPassedReq(schoolId);
@@ -260,7 +260,7 @@ public class Controller {
         ArrayList<SchoolManager> allSchools = populateSchools(); // Get all schools
         ArrayList<SchoolManager> approvedSchools = new ArrayList<>();
         for (SchoolManager school : allSchools) {
-            if (school.getStatus()){ // Check if the school is approved
+            if (school.getStatus() == 1){ // Check if the school is approved
                 approvedSchools.add(school);
             }
         }
@@ -271,7 +271,7 @@ public class Controller {
         ArrayList<SchoolManager> allSchools = populateSchools(); // Get all schools
         ArrayList<SchoolManager> pendingSchools = new ArrayList<>();
         for (SchoolManager school : allSchools) {
-            if (!school.getStatus()) { // Check if the school is pending
+            if (school.getStatus() == 0) { // Check if the school is pending
                 pendingSchools.add(school);
             }
         }

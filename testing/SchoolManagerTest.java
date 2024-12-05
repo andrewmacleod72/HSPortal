@@ -48,7 +48,7 @@ public class SchoolManagerTest {
         ArrayList<Teacher>  waitingResetT = new ArrayList<>();
 
 
-        this.schoolmanager = new SchoolManager("10", "HighSchool@gmail.com", "Border Academy", true, "0141245672", "123 London Road", 5, 2, 2,students, teachers, subjects,waitingResetS , waitingResetT );
+        this.schoolmanager = new SchoolManager("10", "HighSchool@gmail.com", "Border Academy", 0, "0141245672", "123 London Road", 5, 2, 2,students, teachers, subjects,waitingResetS , waitingResetT );
     }
 
     @Test
@@ -74,8 +74,8 @@ public class SchoolManagerTest {
 
     @Test
     public void testSetStatus() {
-        this.schoolmanager.setStatus(false);
-        Assertions.assertEquals(false, this.schoolmanager.getStatus(), "Status should be updated to 'Inactive'");
+        this.schoolmanager.setStatus(0);
+        Assertions.assertEquals(false, this.schoolmanager.getStatus(), "Status should be updated to '0'");
     }
 
     @Test

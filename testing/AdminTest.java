@@ -57,7 +57,7 @@ public class AdminTest {
 
 
 
-        SchoolManager school = new SchoolManager("1", "help@staloysius.org.uk", "St Aloysius College", false,
+        SchoolManager school = new SchoolManager("1", "help@staloysius.org.uk", "St Aloysius College", 0,
                 "07884444273", "45 hill street",5 , 2, 3, students, teachers, subjects, waitingResetS, waitingResetT);
         admin.addSchool(school);
 
@@ -95,7 +95,7 @@ public class AdminTest {
         ArrayList<Teacher>  waitingResetT = new ArrayList<>();
 
 
-        SchoolManager school = new SchoolManager("1", "help@staloysius.org.uk", "St Aloysius College", false,
+        SchoolManager school = new SchoolManager("1", "help@staloysius.org.uk", "St Aloysius College", 1,
                 "07884444273", "45 hill street",5 , 2, 3, students, teachers, subjects, waitingResetS, waitingResetT);
         admin.addSchool(school);
         admin.approveSchool(school);
@@ -134,7 +134,7 @@ public class AdminTest {
         ArrayList<Student>  waitingResetS = new ArrayList<>();
         ArrayList<Teacher>  waitingResetT = new ArrayList<>();
 
-        SchoolManager school1 = new SchoolManager("1", "help@staloysius.org.uk", "St Aloysius College", false,
+        SchoolManager school1 = new SchoolManager("1", "help@staloysius.org.uk", "St Aloysius College", 0,
                 "07884444273", "45 hill street",5 , 2, 3, students, teachers, subjects, waitingResetS, waitingResetT);
 
         admin.addSchool(school1);
@@ -176,7 +176,7 @@ public class AdminTest {
         ArrayList<Student>  waitingResetS = new ArrayList<>();
         ArrayList<Teacher>  waitingResetT = new ArrayList<>();
 
-        SchoolManager school = new SchoolManager("1", "help@staloysius.org.uk", "St Aloysius College", false,
+        SchoolManager school = new SchoolManager("1", "help@staloysius.org.uk", "St Aloysius College", 0,
                 "07884444273", "45 hill street",5 , 2, 3, students, teachers, subjects, waitingResetS, waitingResetT);
         admin.addSchool(school);
         admin.approveSchool(school);
@@ -216,7 +216,7 @@ public class AdminTest {
         ArrayList<Student>  waitingResetS = new ArrayList<>();
         ArrayList<Teacher>  waitingResetT = new ArrayList<>();
 
-        SchoolManager school1 = new SchoolManager("1", "help@staloysius.org.uk", "St Aloysius College", false,
+        SchoolManager school1 = new SchoolManager("1", "help@staloysius.org.uk", "St Aloysius College", 0,
                 "07884444273", "45 hill street",5 , 2, 3, students, teachers, subjects, waitingResetS, waitingResetT);
 
         admin.addSchool(school1);
