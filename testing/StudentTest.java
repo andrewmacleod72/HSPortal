@@ -14,11 +14,11 @@ public class StudentTest {
     public void setUp() {
         // Initialize subjects list and Student object before each test
         subjects = new ArrayList<>();
-        subjects.add(new Subject(1 , true, "Mathematics", 100, 50, "9", false, 100 ));
-        subjects.add(new Subject(4 , false, "Computing Science", 100, 50, "9", false, 100));
+        subjects.add(new Subject("1" , true, "Mathematics", "100", "50", "9", false,  ,  ));
+        subjects.add(new Subject("4" , false, "Computing Science", "100", "50", "9", false, 100));
 
-        student = new Student("123", User.Role.STUDENT, "AlexBeattie@gmail.com", "1",
-                "Alex", "Beattie", "Good", "None", subjects);
+        student = new Student("123", "alexbeattie@khaoticevents.com", "1", "Alex",
+                "Beattie", "20", "10", "None", true, "s6");
     }
 
     @Test
@@ -64,7 +64,7 @@ public class StudentTest {
     public void testSetSubjects() {
         // Test setter for subjects
         ArrayList<Subject> newSubjects = new ArrayList<>();
-        newSubjects.add(new Subject(4 , false, "Chemisty", 100, 50, "9", false, 100 ));
+        newSubjects.add(new Subject("4" , false, "Chemisty", "100", "50", "9", false, ,100 ));
         student.setSubjects(newSubjects);
         assertEquals(newSubjects, student.getSubjects(), "Subjects should be updated to the new list");
     }
