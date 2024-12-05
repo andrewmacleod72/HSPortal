@@ -5,21 +5,29 @@ public class Student extends UserInfo {
     private final String studentID;
 
     private ArrayList<Subject> subjects;
-    private String firstname, surname, merit, demerit, schoolYear;
-    private boolean certificate;
+    private String firstname, surname, merit, demerit;
 
-    public Student(String userId, String email, String schoolId, String firstname, String surname, String merit, String demerit, boolean certificate, String schoolYear, ArrayList<Subject> subjects) {
-        super(userId, Role.STUDENT, email, schoolId, firstname, surname);
+    //TODO add certificate Qualified
+    public Student(String userId,Role role, String email, String schoolId, String firstname, String surname, String merit, String demerit, ArrayList<Subject> subjects) {
+        super(userId, Role.STUDENT, email, schoolId, firstname, surname, subjects);
         this.studentID = userId;
         this.firstname = firstname;
         this.surname = surname;
         this.merit = merit;
         this.demerit = demerit;
-        this.certificate = certificate;
-        this.schoolYear = schoolYear;
         this.subjects = subjects;
     }
 
+    public ArrayList<Subject> getPendingSubjects() {
+       ArrayList<Subject> pendingSubjects = new ArrayList<>();
+       for (Subject s:subjects) {
+           if (s.isPending()) {
+               pendingSubjects.add(s);
+           }
+       }
+        return pendingSubjects;
+
+    }
     public ArrayList<Subject> getSubjects() {
         return subjects;
     }
@@ -60,24 +68,34 @@ public class Student extends UserInfo {
         this.demerit = demerit;
     }
 
-    public boolean getCertificate() {
-        return certificate;
-    }
-
-    public void setCertificate(boolean certificate) {
-        this.certificate = certificate;
-    }
-
-    public String getSchoolYear() {
-        return schoolYear;
-    }
-
-    public void setSchoolYear(String schoolYear) {
-        this.schoolYear = schoolYear;
-    }
-
     public String getStudentID() {
         return studentID;
     }
 
+    public void viewCurriculum(String studentID) {
+
+        }
+
+        /*
+        public __ recordAttendance(String subjectId) {
+
+        }
+
+        public __ downloadMaterials(String subjectId) {
+
+        }
+
+        public __ checkCertQualifications() {
+
+
+        }
+
+        public __ chooseSubjects() {
+
+        }
+
+        public __ viewMeritsAndDemerits() {
+
+        }
+    */
 }
