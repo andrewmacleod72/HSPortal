@@ -8,6 +8,15 @@ public class AttendanceRepo extends BaseRepo {
         return executeQuery(query, "StudentID");
     }
 
+    public Float getAverageAttendance(String subjectID) {
+        String query = "SELECT AVG((actualAttendance * 1.0 / possibleAttendance) * 100) AS averageAttendance " +
+                "FROM Attendance WHERE subjectID = " + subjectID;
+
+        String result = executeQuery(query, "averageAttendance");
+        return (result == null) ? 0.0f : Float.parseFloat(result);
+    }
+
+
     public Integer getPossibleAttendance(String studentID, String subjectID)  {
         String query = "SELECT possibleAttendance FROM Attendance WHERE studentID = " + studentID + " AND subjectID = " + subjectID;
         return Integer.parseInt(executeQuery(query, "possibleAttendance"));
