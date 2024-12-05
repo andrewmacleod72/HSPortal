@@ -284,6 +284,11 @@ JPanel foregroundP, backgroundP,logoPanel;
         this.forgotButton = forgotButton;
     }
 
+
+    public JFrame getFrame() {
+        return frame; // Method to return the JFrame
+    }
+
     public void printInvalidUsername() {
         clear_labels();
         enterIDlabel.setText("Please enter a valid username");

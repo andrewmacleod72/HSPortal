@@ -1,5 +1,7 @@
 //Imports
+
 import repos.*;
+
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -33,10 +35,18 @@ public class Controller {
                     validateLogin();
                 }
             });
+
+            loginScreen.getSignUpButton().addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    handleSignup();
+                }
+            });
+
         });
     }
 
-    public ArrayList<Subject> populateSubjects (String userId){
+    public ArrayList<Subject> populateSubjects(String userId) {
         ArrayList<Subject> subjects = new ArrayList<>();
 
         if (userRepo.getRole(userId).equals("Student")) {
@@ -59,7 +69,7 @@ public class Controller {
         return subjects;
     }
 
-    public ArrayList<Student> populateStudents (String teacherId){
+    public ArrayList<Student> populateStudents(String teacherId) {
         ArrayList<Student> students = new ArrayList<>();
 
         List<String> studentIds = studentRepo.getStudentIdsForTeacher(teacherId); // New DB Method
@@ -92,7 +102,7 @@ public class Controller {
         return students;
     }
 
-    public ArrayList<TeachingMaterial> populateMaterials (String userId){
+    public ArrayList<TeachingMaterial> populateMaterials(String userId) {
         ArrayList<TeachingMaterial> teachingMaterials = new ArrayList<>();
 
         if (!userRepo.getRole(userId).equals("Student")) {
@@ -113,7 +123,7 @@ public class Controller {
         return teachingMaterials; // Return the teachingMaterials ArrayList
     }
 
-    public ArrayList<Student> getStudentsBySchool(String schoolID){
+    public ArrayList<Student> getStudentsBySchool(String schoolID) {
         ArrayList<Student> students = new ArrayList<>();
 
         List<String> studentIds = studentRepo.getStudentIdsForSchool(schoolID);
@@ -144,7 +154,7 @@ public class Controller {
         return students;
     }
 
-    public ArrayList<Teacher> getTeachersBySchool(String schoolID){
+    public ArrayList<Teacher> getTeachersBySchool(String schoolID) {
         ArrayList<Teacher> teachers = new ArrayList<>();
 
         List<String> teacherIDs = teacherRepo.getTeacherIdsForSchool(schoolID);
@@ -191,7 +201,6 @@ public class Controller {
                     maxMarks,
                     passMarks,
                     schoolID,
-                    teachMaterial,
                     isPending,
                     teachMaterial,
                     attendance
@@ -204,7 +213,7 @@ public class Controller {
     }
 
 
-    public ArrayList<TeacherClass> populateTeacherClassList (String teacherId){
+    public ArrayList<TeacherClass> populateTeacherClassList(String teacherId) {
         ArrayList<TeacherClass> teacherClassList = new ArrayList<>();
 
         List<String> subjectIds = teacherRepo.getSubjectListForTeacher(teacherId); // New DB Method
@@ -262,7 +271,7 @@ public class Controller {
         ArrayList<SchoolManager> allSchools = populateSchools(); // Get all schools
         ArrayList<SchoolManager> approvedSchools = new ArrayList<>();
         for (SchoolManager school : allSchools) {
-            if (school.getStatus()){ // Check if the school is approved
+            if (school.getStatus()) { // Check if the school is approved
                 approvedSchools.add(school);
             }
         }
@@ -337,7 +346,7 @@ public class Controller {
                                     subjects,
                                     studentRepo.getCertificate(studentId),
                                     studentRepo.getSchoolYear(studentId)
-                                    );
+                            );
 
                             // view certificate
                             StudentScreen s = new StudentScreen(student);
@@ -377,11 +386,11 @@ public class Controller {
                             TeacherScreen ts = new TeacherScreen(t);
                             break;
 
-                        case "Manager"    :
+                        case "Manager":
                             System.out.println("Manager detected");
                             String schoolId = userId;
                             roleS = User.Role.valueOf(userRepo.getRole(schoolId).toUpperCase());
-                            SchoolManager m = new SchoolManager(schoolId, managerRepo.getEmail(schoolId), managerRepo.getSchoolName(schoolId), managerRepo.getStatus(schoolId), managerRepo.getPhoneNumber(schoolId), managerRepo.getAddress(schoolId), managerRepo.getOptionalSubjectsMax(schoolId), managerRepo.getOptionalSubjectsMin(schoolId), managerRepo.getSubjectPassedReq(schoolId), getStudentsBySchool(schoolId), getTeachersBySchool(schoolId),getSubjectsBySchool(schoolId));
+                            SchoolManager m = new SchoolManager(schoolId, managerRepo.getEmail(schoolId), managerRepo.getSchoolName(schoolId), managerRepo.getStatus(schoolId), managerRepo.getPhoneNumber(schoolId), managerRepo.getAddress(schoolId), managerRepo.getOptionalSubjectsMax(schoolId), managerRepo.getOptionalSubjectsMin(schoolId), managerRepo.getSubjectPassedReq(schoolId), getStudentsBySchool(schoolId), getTeachersBySchool(schoolId), getSubjectsBySchool(schoolId));
                             ManagerScreen managerScreen = new ManagerScreen(m);
                             break;
 
@@ -401,6 +410,50 @@ public class Controller {
             }
 
         }
+    }
+
+    private void handleSignup() {
+        SignupScreen signUpScreen = new SignupScreen();
+
+        signUpScreen.getSignUpButton().addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String schoolName = signUpScreen.getSchoolName();
+                String address = signUpScreen.getAddress();
+                String phone = signUpScreen.getPhone();
+                String email = signUpScreen.getEmail();
+                String password = signUpScreen.getPassword();
+                String confirmPassword = signUpScreen.getConfirmPassword();
+
+                // Validate input
+                if (schoolName.isEmpty() || address.isEmpty() || phone.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
+                    JOptionPane.showMessageDialog(null, "All fields are required.", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+
+                if (!password.equals(confirmPassword)) {
+                    JOptionPane.showMessageDialog(null, "Passwords do not match.", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+
+                // call the method to handle the signup logic
+                boolean signupSuccess = managerRepo.signUpSchool(schoolName, address, phone, email, password);
+
+                if (signupSuccess) {
+                    JOptionPane.showMessageDialog(null, "Sign up successful!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                    signUpScreen.close();
+                } else {
+                    JOptionPane.showMessageDialog(null, "Sign up failed. Please try again.", "Error", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
+
+        signUpScreen.getCancelButton().addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                signUpScreen.close();
+            }
+        });
     }
 /*
             if (password == null) {
@@ -513,7 +566,7 @@ public class Controller {
 
     public Teacher getTeachersFromSubject(String subjectId) {
         String schoolID = subjectRepo.getSchoolID(subjectId);
-        for (Teacher t: getTeachersBySchool(schoolID)) {
+        for (Teacher t : getTeachersBySchool(schoolID)) {
             for (int clas = 0; clas < t.getTeacherClassList().size(); clas++) {
                 if (Objects.equals(t.getTeacherClassList().get(clas).getSubjectId(), subjectId)) {
                     return t;
@@ -526,7 +579,7 @@ public class Controller {
 
     public ArrayList<Teacher> getAllTeachersFromStudentSubjects(Student student) {
         ArrayList<Teacher> classTeachers = new ArrayList<>();
-        for (Subject s: student.getSubjects()) {
+        for (Subject s : student.getSubjects()) {
             classTeachers.add(getTeachersFromSubject(s.getSubject_id()));
         }
         return classTeachers;
