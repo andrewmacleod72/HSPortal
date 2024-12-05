@@ -11,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ControllerTest {
 
 
+    private String username, password;
 
     private Controller controller;
     private MockUserRepo UserRepo;
