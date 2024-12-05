@@ -126,11 +126,6 @@ public class DbConnect {
         return executeQuery(query, "Demerit");
     }
 
-    public String viewCurriculum(String userID){
-        String query = "SELECT Demerit FROM Student WHERE StudentID = " + userID;
-        return executeQuery(query, "Demerit");
-    }
-
 //    School Sign up
 
     public Boolean signUpSchool(String schoolName, String address, String phone, String email, String password) {

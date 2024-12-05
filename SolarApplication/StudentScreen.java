@@ -13,10 +13,11 @@ public class StudentScreen extends UserScreen {
 
     private ArrayList<Subject> subjects;
     private int number_subjects;
-    public StudentScreen(Student student, ArrayList<Subject> subjects){
+    public StudentScreen(Student student){
         super(student);
         this.student = student;
         this.subjects = subjects;
+        subjects = student.getSubjects();
         //boolean st;
         if (student == null) {
             System.out.println("NULL0");
@@ -24,7 +25,7 @@ public class StudentScreen extends UserScreen {
             System.out.println(student.getFirstname());
             setup_screen();
         }
-
+        add_profile_image();
     }
 
     private void setup_screen(){
@@ -34,7 +35,7 @@ public class StudentScreen extends UserScreen {
         } else {
             set_mainFrame(subjects.size());
         }
-        add_left_labels(student.getStudentID(),student.getFirstname(),student.getSurname(),student.getRole().toString());
+        add_left_labels(student.getStudentID(),student.getFirstname(),student.getSurname(),"Student");
     }
 
     protected void add_left_labels(String id,String firstname, String surname, String role){
@@ -110,10 +111,6 @@ public class StudentScreen extends UserScreen {
             outputLabel3.setFont(new Font("Arial", Font.PLAIN, 18));
             mainPanel.add(outputLabel3);
 
-            //todo remove
-            int randomNumber = 80 + (int)(Math.random() * (100 - 80 + 1));
-
-
             JLabel attendanceLabel = new JLabel(String.valueOf(student.getSubjects().get(i).getAttendance()));
             attendanceLabel.setBounds(250, 50 + (300 * i), 300, 100);
             attendanceLabel.setFont(new Font("Arial", Font.PLAIN, 18));
@@ -143,7 +140,23 @@ public class StudentScreen extends UserScreen {
                 teacher_count++;
             }
 
+            teacher1Button = new JButton("Link");
+            teacher1Button.setBounds(1125, 150, 250, 15);
+            teacher1Button.setFont(new Font("Arial", Font.PLAIN, 6));
+            teacher1Button.setOpaque(true);
+            teacher1Button.setBackground(Color.decode("#3351DA"));
+            teacher1Button.setForeground(Color.decode("#FFFFFF"));
+            teacher1Button.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
 
+            teacher1Button = new JButton("Link");
+            teacher1Button.setBounds(1125, 175, 250, 15);
+            teacher1Button.setFont(new Font("Arial", Font.PLAIN, 6));
+            teacher1Button.setOpaque(true);
+            teacher1Button.setBackground(Color.decode("#3351DA"));
+            teacher1Button.setForeground(Color.decode("#FFFFFF"));
+            teacher1Button.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+
+            mainPanel.add(teacher1Button);
             String[] columnNames = {"Name", "Date Uploaded", "Date Modified", "File Type", "Link"};
 
             Object[][] data = {
@@ -235,7 +248,7 @@ public class StudentScreen extends UserScreen {
 
 
         for (int i = 0; i < subjects.size(); i++) {
-            JTextField textField = new JTextField(subjects.get(i).getSubject_name() + "          " + subjects.get(i).getSubject_id());
+            JTextField textField = new JTextField(subjects.get(i).getSubject_name() + "    Class Code " + subjects.get(i).getSubject_id());
             textField.setForeground(Color.BLACK);
             textField.setEditable(false);
             textField.setBounds(10, 100 + (50 * i), 320, 40);
@@ -312,10 +325,6 @@ public class StudentScreen extends UserScreen {
         closeButton.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
         curr_panel.add(closeButton);
 
-        ArrayList<Subject> optional = new ArrayList<Subject>();
-        optional.add(new Subject(200, false, "Business", 120, 50, "101", true, 100));
-        optional.add(new Subject(201, false, "Admin", 120, 50, "101", true, 100));
-        optional.add(new Subject(202, false, "Economics", 120, 50, "101", true, 100));
 
         closeButton.addActionListener(new ActionListener() {
             @Override
@@ -341,7 +350,7 @@ public class StudentScreen extends UserScreen {
                         editClass.addActionListener(new ActionListener() {
                             @Override
                             public void actionPerformed(ActionEvent e) {
-                                edit_curric_screen(optional, subjects.get(finalI), curr_panel);
+                                edit_curric_screen(student.getSubjects(), subjects.get(finalI), curr_panel);
                             }
                         });
 

@@ -9,19 +9,20 @@ public class TeacherScreen extends UserScreen {
     private JLabel schoolName, userName;
     private Teacher teacher;
     private JButton accountDetails, viewClasses, uploadMaterial, deleteMaterial, viewStudentList;
-    private ArrayList<Subject> classList;
+    private ArrayList<TeacherClass> classList;
 
 
-    public TeacherScreen(Teacher teacher, ArrayList<Subject> classList) {
+    public TeacherScreen(Teacher teacher) {
         super(teacher);
         this.teacher = teacher;
-        this.classList = classList;
+        this.classList = teacher.getTeacherClassList();
         if (teacher == null) {
             System.out.println("NULL0");
         } else {
             System.out.println(teacher.getFirstname());
             setup_screen();
         }
+        add_profile_image();
     }
     private void setup_screen(){
         add_buttons();
@@ -30,7 +31,7 @@ public class TeacherScreen extends UserScreen {
         } else {
             set_mainFrame(classList.size());
         }
-        add_left_labels(teacher.getTeacherId(),teacher.getFirstname(),teacher.getSurname(),51,10,teacher.getRole().toString());
+        add_left_labels(teacher.getTeacherId(),teacher.getFirstname(),teacher.getSurname(),51,10,"Teacher");
     }
 
     protected void add_left_labels(String id,String firstname, String surname, int meritC, int demeritC, String role){
@@ -68,13 +69,13 @@ public class TeacherScreen extends UserScreen {
         mainPanel.setPreferredSize(new Dimension(300, 300 * number_subjects));
         int teacher_count = 0;
         for (int i = 0; i < number_subjects; i++) {
-            JLabel outputLabel = new JLabel(classList.get(i).getSubject_name());
+            JLabel outputLabel = new JLabel(classList.get(i).getSubjectName());
             outputLabel.setBounds(25, 10 + (300 * i), 300, 100);
             outputLabel.setFont(new Font("Arial", Font.BOLD, 20));
             outputLabel.setForeground(Color.decode("#D85461"));
             mainPanel.add(outputLabel);
 
-            JLabel outputLabel2 = new JLabel(String.valueOf(classList.get(i).getSubject_id()));
+            JLabel outputLabel2 = new JLabel(String.valueOf(classList.get(i).getSubjectId()));
             outputLabel2.setBounds(250, 10 + (300 * i), 300, 100);
             outputLabel2.setFont(new Font("Arial", Font.PLAIN, 20));
             mainPanel.add(outputLabel2);

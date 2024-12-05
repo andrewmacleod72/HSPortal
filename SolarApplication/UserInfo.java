@@ -1,11 +1,9 @@
-import java.util.ArrayList;
-
 public class UserInfo extends User {
 
     private String firstname, surname;
 
-    public UserInfo(String userId, Role role, String email, String schoolId, String firstname, String surname, ArrayList<Subject> subjects) {
-        super(userId, email, schoolId, role);
+    public UserInfo(String userId, String email, String schoolId, String firstname, String surname) {
+        super(userId, email, schoolId);
         this.firstname = firstname;
         this.surname = surname;
 

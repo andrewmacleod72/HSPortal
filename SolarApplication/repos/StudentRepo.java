@@ -1,5 +1,4 @@
 package repos;
-
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -28,9 +27,18 @@ public class StudentRepo extends BaseRepo {
         return executeQuery(query, "Demerit");
     }
 
-    public List<String> viewCurriculum(String studentID) {
+    public boolean getCertificate(String userID) {
+        String query = "SELECT CertificateQualified FROM Student WHERE StudentID = " + userID;
+        return Boolean.parseBoolean(executeQuery(query, "CertificateQualified"));
+    }
 
-        List<String> subjectNames = new ArrayList<>();
+    public String getSchoolYear(String userID) {
+        String query = "SELECT SchoolYear FROM Student WHERE StudentID = " + userID;
+        return executeQuery(query, "SchoolYear");
+    }
+
+    public List<String> getSubjectList(String studentID) {
+
         List<String> subjects = new ArrayList<>();
 
         // gets all SubjectID from Curriculum where StudentID matches in list
@@ -45,26 +53,47 @@ public class StudentRepo extends BaseRepo {
         } catch (SQLException e) {
             e.printStackTrace();
         }
+        return subjects;
+    }
 
-        /*
-            //uncomment below to return the list of subject ids
-            return subjects
-         */
+    public List<String> getStudentIdsForTeacher(String teacherId) {
+        List<String> studentIds = new ArrayList<>();
+        String query = """
+        SELECT DISTINCT c.StudentID
+        FROM Curriculum c
+        INNER JOIN TeacherSubject ts ON c.subjectID = ts.subjectID
+        WHERE ts.TeacherID = ?
+    """;
 
-        // gets all subjectNames from list of SubjectIDs and adds to list
-        String namesQuery = "SELECT * FROM Subject WHERE SubjectID = ?";
-        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(namesQuery)) {
-            for (String s : subjects) {
-                preparedStatement.setString(1, s);
-                try (ResultSet resultSet = preparedStatement.executeQuery()) {
-                    if (resultSet.next()) {
-                        subjectNames.add(resultSet.getString("SubjectName"));
-                    }
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, teacherId);
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    studentIds.add(resultSet.getString("StudentID"));
                 }
             }
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        return subjectNames; // Return the list of SubjectNames
+        return studentIds;
+    }
+
+    public List<String> getStudentIdsForSchool(String schoolId) {
+        List<String> studentIds = new ArrayList<>();
+        String query = "SELECT StudentID FROM Student WHERE SchoolID = ?";
+
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, schoolId);
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    studentIds.add(resultSet.getString("StudentID"));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return studentIds;
     }
 }
