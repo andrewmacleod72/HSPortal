@@ -139,6 +139,10 @@ public class SchoolManager extends User {
         this.minOptional = minOptional;
     }
 
+    public boolean isStatus() {
+        return status;
+    }
+
     /*
     public __ createSubject() {
 
