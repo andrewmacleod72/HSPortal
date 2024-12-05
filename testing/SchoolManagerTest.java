@@ -43,7 +43,12 @@ public class SchoolManagerTest {
         ArrayList<Teacher> teachers = new ArrayList<>();
         teachers.add(new Teacher("328", "liamjohnson@gmail.com", "999", "1980/03/01", "Liam", "Johnson", teacherclasses ));
 
-        this.schoolmanager = new SchoolManager("10", "HighSchool@gmail.com", "Border Academy", true, "0141245672", "123 London Road", 5, 2, 2,students, teachers, subjects );
+
+        ArrayList<Student>  waitingResetS = new ArrayList<>();
+        ArrayList<Teacher>  waitingResetT = new ArrayList<>();
+
+
+        this.schoolmanager = new SchoolManager("10", "HighSchool@gmail.com", "Border Academy", true, "0141245672", "123 London Road", 5, 2, 2,students, teachers, subjects,waitingResetS , waitingResetT );
     }
 
     @Test
