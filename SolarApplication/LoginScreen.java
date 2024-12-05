@@ -13,10 +13,10 @@ public class LoginScreen extends GUI {
 JPanel foregroundP, backgroundP,logoPanel;
     String username, password;
     protected JPanel centralPanel, backgroundPanel;
-    private JTextField usernameField;
+    private JTextField usernameField, IDresetField;
     private JPasswordField passwordField;
-    private JButton signInButton, forgotButton, clearButton, signUpButton;
-    private JLabel label, label2, enterIDlabel, enterPasswordLabel;
+    private JButton signInButton, forgotButton, clearButton, signUpButton, submitResetButton;
+    private JLabel label, label2, enterIDlabel, enterPasswordLabel, errorMessage;
     public LoginScreen(){
         super();
         System.out.println("LOGIN SCREEN CREATED");
@@ -316,6 +316,71 @@ JPanel foregroundP, backgroundP,logoPanel;
 
     }
 
+    public void reset_password_screen(){
+            JFrame amend_frame = new JFrame("Reset Password");
+            int y = 0;
+            amend_frame.setSize(320, 400);
+            amend_frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+            amend_frame.setVisible(true);
+            amend_frame.setResizable(false);
+
+            JPanel curr_panel = new JPanel();
+            curr_panel.setLayout(null);
+            amend_frame.add(curr_panel);
+            curr_panel.setBackground(Color.decode("#686963"));
+
+            JLabel outputLabel = new JLabel("Reset Your Password:");
+            outputLabel.setBounds(50, 10, 300, 100);
+        outputLabel.setForeground(Color.WHITE);
+
+        outputLabel.setFont(new Font("Arial", Font.PLAIN, 25));
+            curr_panel.add(outputLabel);
+
+
+
+        outputLabel = new JLabel("Enter Your ID:");
+        outputLabel.setBounds(50, 75, 300, 100);
+        outputLabel.setFont(new Font("Inter", Font.PLAIN, 20));
+        outputLabel.setForeground(Color.WHITE);
+        curr_panel.add(outputLabel);
+
+        IDresetField = new JTextField("");
+        IDresetField.setForeground(Color.GRAY);
+        curr_panel.add(IDresetField);
+        IDresetField.setBounds(10, 150, 280, 40);
+
+        errorMessage = new JLabel("");
+        errorMessage.setBounds(50, 160, 300, 100);
+        errorMessage.setFont(new Font("Inter", Font.PLAIN, 20));
+        errorMessage.setForeground(Color.RED);
+        curr_panel.add(errorMessage);
+
+        submitResetButton = new JButton("Reset Password");
+        submitResetButton.setBounds(10, 250, 280, 50);
+        submitResetButton.setFont(new Font("Inter", Font.PLAIN, 20));
+        submitResetButton.setOpaque(true);
+        submitResetButton.setBackground(Color.decode("#8AA29E"));
+        submitResetButton.setForeground(Color.decode("#ffffff"));
+        submitResetButton.setBorder(BorderFactory.createLineBorder(Color.WHITE, 2));
+        curr_panel.add(submitResetButton);
+
+            JButton closeButton = new JButton("close");
+            closeButton.setBounds(10, 310, 280, 50);
+            closeButton.setFont(new Font("Inter", Font.PLAIN, 20));
+            closeButton.setOpaque(true);
+            closeButton.setBackground(Color.decode("#D85461"));
+            closeButton.setForeground(Color.decode("#ffffff"));
+            closeButton.setBorder(BorderFactory.createLineBorder(Color.WHITE, 2));
+            curr_panel.add(closeButton);
+
+
+            closeButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    amend_frame.dispose();
+                }
+            });
+    }
     public void clear_fields() {
         usernameField.setText("");
         passwordField.setText("");
@@ -323,6 +388,30 @@ JPanel foregroundP, backgroundP,logoPanel;
 
     public void close(){
         frame.dispose();
+    }
+
+
+    public JButton getSubmitResetButton() {
+        return submitResetButton;
+    }
+
+    public void setSubmitResetButton(JButton submitResetButton) {
+        this.submitResetButton = submitResetButton;
+    }
+
+    public JTextField getIDresetField() {
+        return IDresetField;
+    }
+
+    public JLabel getErrorMessage() {
+        return errorMessage;
+    }
+
+    public void updateErrorMessage(String message) {
+        errorMessage.setText(message);    }
+
+    public void setErrorMessage(JLabel errorMessage) {
+        this.errorMessage = errorMessage;
     }
 }
 

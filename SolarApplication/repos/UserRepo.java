@@ -67,6 +67,47 @@ public class UserRepo extends BaseRepo {
         }
     }
 
+    public Boolean resetPassword(String userID) {
+        String query = "UPDATE User SET Password = ? WHERE UserID = ?";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, "password");
+            preparedStatement.setString(2, userID);
+            int rowsAffected = preparedStatement.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public void addPasswordResetRequest(String userID, String account_type, String schoolID) {
+        String query = "INSERT INTO PasswordResetRequest (user_id, school_id, account_type) VALUES (?, ?, ?)";
+
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, userID);
+            preparedStatement.setString(2, schoolID);
+            preparedStatement.setString(3, account_type);
+
+            preparedStatement.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public Boolean removePasswordResetRequest(String userID, String schoolID) {
+        String query = "DELETE FROM PasswordResetRequest WHERE user_id = ? AND school_id = ?";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, userID);
+            preparedStatement.setString(2, schoolID);
+            int rowsDeleted = preparedStatement.executeUpdate();
+            return rowsDeleted > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+
     public ArrayList<String> getPasswordResetRequests(String school_id, String account_type) {
         ArrayList<String> listOfIds = new ArrayList<>();
         String query = "SELECT * FROM PasswordResetRequest WHERE school_id = ? AND account_type = ?";

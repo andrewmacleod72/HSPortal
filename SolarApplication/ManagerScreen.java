@@ -1410,4 +1410,204 @@ public class ManagerScreen extends UserScreen{
 
 
     }
+
+    public JButton getOverviewB() {
+        return overviewB;
+    }
+
+    public void setOverviewB(JButton overviewB) {
+        this.overviewB = overviewB;
+    }
+
+    public JButton getTeacherInfoB() {
+        return teacherInfoB;
+    }
+
+    public void setTeacherInfoB(JButton teacherInfoB) {
+        this.teacherInfoB = teacherInfoB;
+    }
+
+    public JButton getStudentInfoB() {
+        return studentInfoB;
+    }
+
+    public void setStudentInfoB(JButton studentInfoB) {
+        this.studentInfoB = studentInfoB;
+    }
+
+    public JButton getCurriculumInfoB() {
+        return curriculumInfoB;
+    }
+
+    public void setCurriculumInfoB(JButton curriculumInfoB) {
+        this.curriculumInfoB = curriculumInfoB;
+    }
+
+    public JButton getAcademicYearB() {
+        return academicYearB;
+    }
+
+    public void setAcademicYearB(JButton academicYearB) {
+        this.academicYearB = academicYearB;
+    }
+
+    public JButton getExamDetailB() {
+        return examDetailB;
+    }
+
+    public void setExamDetailB(JButton examDetailB) {
+        this.examDetailB = examDetailB;
+    }
+
+    public JButton getResetAllPasswords() {
+        return resetAllPasswords;
+    }
+
+    public void setResetAllPasswords(JButton resetAllPasswords) {
+        this.resetAllPasswords = resetAllPasswords;
+    }
+
+    public JButton getViewDetailsCurrPend() {
+        return viewDetailsCurrPend;
+    }
+
+    public void setViewDetailsCurrPend(JButton viewDetailsCurrPend) {
+        this.viewDetailsCurrPend = viewDetailsCurrPend;
+    }
+
+    public JButton getCreateNewTeacherB() {
+        return createNewTeacherB;
+    }
+
+    public void setCreateNewTeacherB(JButton createNewTeacherB) {
+        this.createNewTeacherB = createNewTeacherB;
+    }
+
+    public JButton getAssignTeacherToSubjectB() {
+        return assignTeacherToSubjectB;
+    }
+
+    public void setAssignTeacherToSubjectB(JButton assignTeacherToSubjectB) {
+        this.assignTeacherToSubjectB = assignTeacherToSubjectB;
+    }
+
+    public JButton getRemoveTeacherB() {
+        return removeTeacherB;
+    }
+
+    public void setRemoveTeacherB(JButton removeTeacherB) {
+        this.removeTeacherB = removeTeacherB;
+    }
+
+    public JButton getRemoveTeacherSubjectB() {
+        return removeTeacherSubjectB;
+    }
+
+    public void setRemoveTeacherSubjectB(JButton removeTeacherSubjectB) {
+        this.removeTeacherSubjectB = removeTeacherSubjectB;
+    }
+
+    public JButton getViewStudentCurrB() {
+        return viewStudentCurrB;
+    }
+
+    public void setViewStudentCurrB(JButton viewStudentCurrB) {
+        this.viewStudentCurrB = viewStudentCurrB;
+    }
+
+    public JButton getAddStudentB() {
+        return addStudentB;
+    }
+
+    public void setAddStudentB(JButton addStudentB) {
+        this.addStudentB = addStudentB;
+    }
+
+    public JButton getRemoveStudentB() {
+        return removeStudentB;
+    }
+
+    public void setRemoveStudentB(JButton removeStudentB) {
+        this.removeStudentB = removeStudentB;
+    }
+
+    public JButton getNotifyStudentsB() {
+        return notifyStudentsB;
+    }
+
+    public void setNotifyStudentsB(JButton notifyStudentsB) {
+        this.notifyStudentsB = notifyStudentsB;
+    }
+
+    public JButton getCreateNewSubB() {
+        return createNewSubB;
+    }
+
+    public void setCreateNewSubB(JButton createNewSubB) {
+        this.createNewSubB = createNewSubB;
+    }
+
+    public JButton getEditSubB() {
+        return editSubB;
+    }
+
+    public void setEditSubB(JButton editSubB) {
+        this.editSubB = editSubB;
+    }
+
+    public JButton getRemoveSubB() {
+        return removeSubB;
+    }
+
+    public void setRemoveSubB(JButton removeSubB) {
+        this.removeSubB = removeSubB;
+    }
+
+    public JButton getSetExamCountB() {
+        return setExamCountB;
+    }
+
+    public void setSetExamCountB(JButton setExamCountB) {
+        this.setExamCountB = setExamCountB;
+    }
+
+    public JButton getChangePassB() {
+        return changePassB;
+    }
+
+    public void setChangePassB(JButton changePassB) {
+        this.changePassB = changePassB;
+    }
+
+    public JButton getChangeMaxB() {
+        return changeMaxB;
+    }
+
+    public void setChangeMaxB(JButton changeMaxB) {
+        this.changeMaxB = changeMaxB;
+    }
+
+    public JButton getSetMaxOpSubjectsB() {
+        return setMaxOpSubjectsB;
+    }
+
+    public void setSetMaxOpSubjectsB(JButton setMaxOpSubjectsB) {
+        this.setMaxOpSubjectsB = setMaxOpSubjectsB;
+    }
+
+    public JButton getSetMinOpSubjectsB() {
+        return setMinOpSubjectsB;
+    }
+
+    public void setSetMinOpSubjectsB(JButton setMinOpSubjectsB) {
+        this.setMinOpSubjectsB = setMinOpSubjectsB;
+    }
+
+    public JButton getSetReqSB() {
+        return setReqSB;
+    }
+
+    public void setSetReqSB(JButton setReqSB) {
+        this.setReqSB = setReqSB;
+    }
 }
