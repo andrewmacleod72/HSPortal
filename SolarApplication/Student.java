@@ -21,6 +21,23 @@ public class Student extends UserInfo {
         this.schoolYear = schoolYear;
     }
 
+
+    public String getSchoolYear() {
+        return schoolYear;
+    }
+
+    public void setSchoolYear(String schoolYear) {
+        this.schoolYear = schoolYear;
+    }
+
+    public Boolean getEarnedCertificate() {
+        return earnedCertificate;
+    }
+
+    public void setEarnedCertificate(Boolean earnedCertificate) {
+        this.earnedCertificate = earnedCertificate;
+    }
+
     public ArrayList<Subject> getPendingSubjects() {
        ArrayList<Subject> pendingSubjects = new ArrayList<>();
        for (Subject s:subjects) {

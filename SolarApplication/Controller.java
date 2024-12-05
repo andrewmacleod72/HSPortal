@@ -5,6 +5,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Scanner;
 
 public class Controller {
@@ -156,7 +157,7 @@ public class Controller {
                     dob,
                     firstname,
                     surname,
-                    null
+                    populateTeacherClassList(teacherID)
             );
 
             teachers.add(teacher);
@@ -281,7 +282,8 @@ public class Controller {
                                     );
 
                             // Show the student screen
-                            StudentScreen s = new StudentScreen(student);
+                            StudentScreen s = new StudentScreen(student, getAllTeachersFromStudentSubjects(student));
+
                             break;
 
                         case "Teacher":
@@ -313,7 +315,6 @@ public class Controller {
 
                         case "Manager"    :
                             System.out.println("Manager detected");
-
                             String schoolId = userId;
                             roleS = User.Role.valueOf(userRepo.getRole(schoolId).toUpperCase());
                             SchoolManager m = new SchoolManager(schoolId, managerRepo.getEmail(schoolId), managerRepo.getSchoolName(schoolId), managerRepo.getStatus(schoolId), managerRepo.getPhoneNumber(schoolId), managerRepo.getAddress(schoolId), managerRepo.getOptionalSubjectsMax(schoolId), managerRepo.getOptionalSubjectsMin(schoolId), managerRepo.getSubjectPassedReq(schoolId), getStudentsBySchool(schoolId), getTeachersBySchool(schoolId),getSubjectsBySchool(schoolId));
@@ -435,4 +436,25 @@ public class Controller {
     }
 
 */
+
+    public Teacher getTeachersFromSubject(String subjectId) {
+        String schoolID = subjectRepo.getSchoolID(subjectId);
+        for (Teacher t: getTeachersBySchool(schoolID)) {
+            for (int clas = 0; clas < t.getTeacherClassList().size(); clas++) {
+                if (Objects.equals(t.getTeacherClassList().get(clas).getSubjectId(), subjectId)) {
+                    return t;
+                }
+            }
+
+        }
+        return null;
+    }
+
+    public ArrayList<Teacher> getAllTeachersFromStudentSubjects(Student student) {
+        ArrayList<Teacher> classTeachers = new ArrayList<>();
+        for (Subject s: student.getSubjects()) {
+            classTeachers.add(getTeachersFromSubject(s.getSubject_id()));
+        }
+        return classTeachers;
+    }
 }

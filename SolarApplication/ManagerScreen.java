@@ -5,6 +5,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class ManagerScreen extends UserScreen{
@@ -166,30 +167,36 @@ public class ManagerScreen extends UserScreen{
         mainPanel.add(outputLabel);
 
         outputLabel = new JLabel("Teacher Accounts:");
-        outputLabel.setBounds(mainPanel.getWidth() / 2 - 200, 50, 500, 100);
+        outputLabel.setBounds(mainPanel.getWidth() / 2 - 175, 50, 500, 100);
         outputLabel.setFont(new Font("Arial", Font.PLAIN, 25));
         outputLabel.setForeground(Color.decode("#686963"));
         mainPanel.add(outputLabel);
 
-        String[] columnNames = {"Name","ID", "Subject Taught", "Email", "DOB"};
 
-        Object[][] data = {
-                {"Alice Johnson", 101, "Mathematics", "alice.johnson@example.com", "1980-01-15"},
-                {"Bob Smith", 102, "Physics", "bob.smith@example.com", "1978-06-22"},
-                {"Charlie Brown", 103, "Chemistry", "charlie.brown@example.com", "1985-09-10"},
-                {"Diana Prince", 104, "English", "diana.prince@example.com", "1990-11-05"},
-                {"Eve Adams", 105, "History", "eve.adams@example.com", "1975-03-30"},
-                {"Franklin White", 106, "Biology", "franklin.white@example.com", "1988-07-19"},
-                {"Grace Lee", 107, "Geography", "grace.lee@example.com", "1982-12-11"},
-                {"Hannah Green", 108, "Computer Science", "hannah.green@example.com", "1992-02-14"},
-                {"Ian Black", 109, "Physical Education", "ian.black@example.com", "1983-04-21"},
-                {"Jasmine Clark", 110, "Economics", "jasmine.clark@example.com", "1981-10-03"},
-                {"Kevin Brooks", 111, "Art", "kevin.brooks@example.com", "1994-06-18"},
-                {"Lara Croft", 112, "Psychology", "lara.croft@example.com", "1977-08-27"},
-                {"Michael Scott", 113, "Business Studies", "michael.scott@example.com", "1976-12-25"},
-                {"Natalie Moore", 114, "Music", "natalie.moore@example.com", "1989-05-04"},
-                {"Oscar Wilde", 115, "Literature", "oscar.wilde@example.com", "1973-09-15"}
-        };
+
+        String[] columnNames = {"ID","Name", "Email", "Classes Taught", "Classes ID", "DOB"};
+
+        int numSubjects = schoolManager.getAllSubjects().size();
+
+        Object[][] data = new Object[numSubjects][6];
+
+        for (int i = 0; i < numSubjects; i++) {
+            Teacher t = schoolManager.getAllTeachers().get(i);
+            String classesString = t.getTeacherClassList().stream()
+                    .map(TeacherClass::getSubjectName)
+                    .collect(Collectors.joining(", "));
+            String classIDString = t.getTeacherClassList().stream()
+                    .map(TeacherClass::getSubjectId)
+                    .collect(Collectors.joining(", "));
+
+            data[i][0] = t.getTeacherId();
+            data[i][1] = t.getFirstname() + " " + t.getSurname();
+            data[i][2] = t.getEmail();
+            data[i][3] = classesString;
+            data[i][4] = classIDString;
+            data[i][5] = t.getDob();
+        }
+
 
 
         int heightT = (mainPanel.getHeight() / 5) * 3;
@@ -201,6 +208,57 @@ public class ManagerScreen extends UserScreen{
         JScrollPane tableScrollPane = new JScrollPane(table);
         tableScrollPane.setBounds(25, 120, 1100, heightT);
         mainPanel.add(tableScrollPane);
+
+        String[] criteriaOptions = {
+                "ID",
+                "Name",
+                "Email",
+                "Subject Name",
+                "Subject Code",
+                "DOB",
+        };
+
+
+
+        JComboBox<String> criteriaDropdown = new JComboBox<>(criteriaOptions);
+        criteriaDropdown.setFont(new Font("Arial", Font.PLAIN, 16));
+        criteriaDropdown.setBounds(800, 50, 250, 50);
+        mainPanel.add(criteriaDropdown);
+
+        criteriaDropdown.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String selectedCriteria = (String) criteriaDropdown.getSelectedItem();
+
+                // Filter data based on criteria (mock implementation for now)
+                Object[][] filteredData = {};
+                switch (selectedCriteria) {
+
+                    case "ID":
+                        filteredData = sortByTeacherID(); // Example filter
+                        break;
+                    case "Surname":
+                        filteredData = sortByTeacherSurname(); // Example filter
+                        break;
+                    case "Email":
+                        filteredData = sortByEmail(); // Example filter
+                        break;
+                    case "Subject Name":
+                        filteredData = sortBySubjectNameT(); // Example filter
+                        break;
+                    case "Subject Code":
+                        filteredData = sortBySubjectCodesT(); // Example filter
+                        break;
+                    case "DOB":
+                         filteredData = sortByDOB(); // Example filter
+                        break;
+                    default:
+                        filteredData = new Object[0][columnNames.length];
+                }
+
+                table.setModel(new javax.swing.table.DefaultTableModel(filteredData, columnNames));
+            }
+        });
 
         createNewTeacherB = new JButton("Create New Teacher Account");
         createNewTeacherB.setBounds(25, 175 + heightT, 300,50);
@@ -244,6 +302,93 @@ public class ManagerScreen extends UserScreen{
         frame.repaint();
         frame.revalidate();
     }
+
+    private Object[][] convertTeachersToDataArray(ArrayList<Teacher> teachers) {
+
+        Object[][] data = new Object[teachers.size()][6];
+
+        for (int i = 0; i < teachers.size(); i++) {
+            Teacher t = teachers.get(i);
+            String classesString = t.getTeacherClassList().stream()
+                    .map(TeacherClass::getSubjectName)
+                    .collect(Collectors.joining(", "));
+            String classIDString = t.getTeacherClassList().stream()
+                    .map(TeacherClass::getSubjectId)
+                    .collect(Collectors.joining(", "));
+
+            data[i][0] = t.getTeacherId();
+            data[i][1] = t.getFirstname() + " " + t.getSurname();
+            data[i][2] = t.getEmail();
+            data[i][3] = classesString;
+            data[i][4] = classIDString;
+            data[i][5] = t.getDob();
+        }
+        return data;
+    }
+
+    private Object[][] sortByTeacherSurname() {
+        ArrayList<Teacher> sortedTeachers = new ArrayList<>(schoolManager.getAllTeachers());
+        sortedTeachers.sort(Comparator.comparing(Teacher::getSurname));
+
+        return convertTeachersToDataArray(sortedTeachers);
+    }
+
+    private Object[][] sortByDOB() {
+        ArrayList<Teacher> sortedTeachers = new ArrayList<>(schoolManager.getAllTeachers());
+        sortedTeachers.sort(Comparator.comparing(Teacher::getDob));
+        return convertTeachersToDataArray(sortedTeachers);
+    }
+
+    private Object[][] sortByEmail() {
+        ArrayList<Teacher> sortedTeachers = new ArrayList<>(schoolManager.getAllTeachers());
+        sortedTeachers.sort(Comparator.comparing(Teacher::getEmail));
+
+        return convertTeachersToDataArray(sortedTeachers);
+    }
+
+    private Object[][] sortByTeacherID() {
+        ArrayList<Teacher> sortedTeachers = new ArrayList<>(schoolManager.getAllTeachers());
+        sortedTeachers.sort(Comparator.comparing(Teacher::getTeacherId));
+
+        return convertTeachersToDataArray(sortedTeachers);
+    }
+    private Object[][] sortBySubjectCodesT() {
+        ArrayList<Teacher> teacherWSubject = new ArrayList<>();
+
+        for (Teacher t : schoolManager.getAllTeachers()) {
+            if (!t.getTeacherClassList().isEmpty()) {
+                teacherWSubject.add(t);
+            }
+        }
+
+        teacherWSubject.sort((s1, s2) -> {
+            String subject1Id = s1.getTeacherClassList().getFirst().getSubjectId();
+            String subject2Id = s2.getTeacherClassList().getFirst().getSubjectId();
+            return subject2Id.compareTo(subject1Id);
+        });
+
+        return convertTeachersToDataArray(teacherWSubject);
+    }
+
+    private Object[][] sortBySubjectNameT() {
+        ArrayList<Teacher> teacherWSubject = new ArrayList<>();
+
+        for (Teacher t : schoolManager.getAllTeachers()) {
+            if (!t.getTeacherClassList().isEmpty()) {
+                teacherWSubject.add(t);
+            }
+        }
+
+        teacherWSubject.sort((s1, s2) -> {
+            String subject1Name = s1.getTeacherClassList().getFirst().getSubjectName();
+            String subject2Name = s2.getTeacherClassList().getFirst().getSubjectName();
+            return subject2Name.compareTo(subject1Name);
+        });
+
+        return convertTeachersToDataArray(teacherWSubject);
+    }
+
+
 
     //TODO modify to work with student objects
     private void setToStudent() {
@@ -290,16 +435,23 @@ public class ManagerScreen extends UserScreen{
             String subjectsString = s.getSubjects().stream()
                     .map(Subject::getSubject_name)
                     .collect(Collectors.joining(", "));
+            String subjectsIDString = s.getSubjects().stream()
+                    .map(Subject::getSubject_id)
+                    .collect(Collectors.joining(", "));
 
-            //TODO change student to have certificate and subjects Pending
+            String subjectsPendingString = s.getSubjects().stream()
+                    .filter(subject -> subject.isPending())
+                    .map(Subject::getSubject_name)
+                    .collect(Collectors.joining(", "));
+
             data[i][0] = s.getFirstname() + " " + s.getSurname();
             data[i][1] = s.getStudentID();
-            data[i][2] = s.getStudentID();
-            data[i][3] = subjectsString;
-            data[i][4] = subjectsString;
+            data[i][2] = subjectsString;
+            data[i][3] = subjectsIDString;
+            data[i][4] = subjectsPendingString;
             data[i][5] = s.getEmail();
-            data[i][6] = s.getMerit();
-            data[i][7] = s.getDemerit();
+            data[i][6] = s.getEarnedCertificate();
+            data[i][7] = s.getSchoolYear();
         }
 
         String[] columnNames = {"Name","Student ID", "Subjects", "Subject ID's", "Pending Subject(s)", "Email", "Certificate Qualified", "Academic Year"};
@@ -331,7 +483,7 @@ public class ManagerScreen extends UserScreen{
                         filteredData = sortByStudentID(); // Example filter
                         break;
                     case "Academic Year":
-                      //  filteredData = sortByAcademicYear(); // Example filter
+                        filteredData = sortByAcademicYear(); // Example filter
                         break;
                     case "Pending Subjects":
                         filteredData = sortByPendingSubjects(); // Example filter
@@ -340,18 +492,17 @@ public class ManagerScreen extends UserScreen{
                         filteredData = sortBySubjectCodes(); // Example filter
                         break;
                     case "Subject Code (Current Year)":
-                      //  filteredData = filterByCurrentYear(); // Example filter
+                        filteredData = filterByCurrentYear(2024); // Example filter
                         break;
                     case "Meeting Cert Requirement":
-                      //  filteredData = filterByCertRequirement(true);
+                        filteredData = filterByCertRequirement(true);
                         break;
                     case "Not Meeting Cert Requirement":
-                      //  filteredData = filterByCertRequirement(false);
+                        filteredData = filterByCertRequirement(false);
                         break;
 
 
                     default:
-                        // Clear table for "Select" or invalid options
                         filteredData = new Object[0][columnNames.length];
                 }
 
@@ -404,10 +555,51 @@ public class ManagerScreen extends UserScreen{
         frame.revalidate();
     }
 
+    private Object[][] convertStudentsToDataArray(ArrayList<Student> students) {
+
+        Object[][] data = new Object[students.size()][8];
+
+        for (int i = 0; i < students.size(); i++) {
+            Student s = students.get(i);
+            String subjectsString = s.getSubjects().stream()
+                    .map(Subject::getSubject_name)
+                    .collect(Collectors.joining(", "));
+            String subjectsIDString = s.getSubjects().stream()
+                    .map(Subject::getSubject_id)
+                    .collect(Collectors.joining(", "));
+
+            String subjectsPendingString = s.getSubjects().stream()
+                    .filter(subject -> subject.isPending())
+                    .map(Subject::getSubject_name)
+                    .collect(Collectors.joining(", "));
+
+            data[i][0] = s.getFirstname() + " " + s.getSurname();
+            data[i][1] = s.getStudentID();
+            data[i][2] = subjectsString;
+            data[i][3] = subjectsIDString;
+            data[i][4] = subjectsPendingString;
+            data[i][5] = s.getEmail();
+            data[i][6] = s.getEarnedCertificate();
+            data[i][7] = s.getSchoolYear();
+        }
+
+        return data;
+    }
+
+
     //SORTING AND FILTERING HELPER FUNCTIONS:
     private Object[][] sortBySurname() {
         ArrayList<Student> sortedStudents = new ArrayList<>(schoolManager.getAllStudents());
         sortedStudents.sort(Comparator.comparing(Student::getSurname));
+
+        return convertStudentsToDataArray(sortedStudents);
+    }
+
+
+
+    private Object[][] sortByAcademicYear() {
+        ArrayList<Student> sortedStudents = new ArrayList<>(schoolManager.getAllStudents());
+        sortedStudents.sort(Comparator.comparing(Student::getSchoolYear));
 
         return convertStudentsToDataArray(sortedStudents);
     }
@@ -418,15 +610,6 @@ public class ManagerScreen extends UserScreen{
 
         return convertStudentsToDataArray(sortedStudents);
     }
-//TODO
-    /*
-    private Object[][] sortByAcademicYear() {
-        ArrayList<Student> sortedStudents = new ArrayList<>(schoolManager.getAllStudents());
-        sortedStudents.sort(Comparator.comparing(Student::getAcademicYear)); // Assuming this method exists
-
-        return convertStudentsToDataArray(sortedStudents);
-    }
-     */
 
     private Object[][] sortByPendingSubjects() {
         ArrayList<Student> studentsWithPendingSubjects = new ArrayList<>();
@@ -457,44 +640,26 @@ public class ManagerScreen extends UserScreen{
         return convertStudentsToDataArray(studentsWithSubject);
     }
 
-    /*
-    private Object[][] filterByCurrentYear() {
+
+    private Object[][] filterByCurrentYear(int currentYear) {
         ArrayList<Student> studentsWithCurrentYearSubject = new ArrayList<>();
-        int currentYear = 2024;  // This should be dynamic as well
 
         for (Student s : schoolManager.getAllStudents()) {
-            for (Subject subj : s.getSubjects()) {
-                if (subj.getAcademicYear() == currentYear) {  // Assuming Subject has a method getAcademicYear()
+                if (Objects.equals(s.getSchoolYear(), String.valueOf(currentYear))) {  // Assuming Subject has a method getAcademicYear()
                     studentsWithCurrentYearSubject.add(s);
                     break;
                 }
-            }
         }
 
         return convertStudentsToDataArray(studentsWithCurrentYearSubject);
     }
 
-     */
-    /*
-    private Object[][] filterByCertRequirement(boolean meetsRequirement) {
-        ArrayList<Student> studentsByCert = new ArrayList<>();
-
-        for (Student s : schoolManager.getAllStudents()) {
-           if (s.getCertificateReq) {
-               studentsByCert.add(s);
-           }
-        }
-
-        return convertStudentsToDataArray(studentsByCert);
-    }
-
 
     private Object[][] filterByCertRequirement(boolean meetsRequirement) {
         ArrayList<Student> studentsByCert = new ArrayList<>();
 
         for (Student s : schoolManager.getAllStudents()) {
-            boolean meetsCert = s.getMerit() >= schoolManager.getSubjectsPassedReq();  // Assuming getMerit() exists
-            if (meetsCert != meetsRequirement) {
+            if (meetsRequirement == s.getEarnedCertificate()) {
                 studentsByCert.add(s);
             }
         }
@@ -502,32 +667,7 @@ public class ManagerScreen extends UserScreen{
         return convertStudentsToDataArray(studentsByCert);
     }
 
-     */
-    private Object[][] convertStudentsToDataArray(ArrayList<Student> students) {
-        Object[][] data = new Object[students.size()][8];
 
-
-        for (int i = 0; i < students.size(); i++) {
-            Student s = students.get(i);
-            String subjectsString = s.getSubjects().stream()
-                    .map(Subject::getSubject_name)
-                    .collect(Collectors.joining(", "));
-            String subjectsPendingString = s.getPendingSubjects().stream()
-                    .map(Subject::getSubject_name)
-                    .collect(Collectors.joining(", "));
-
-            data[i][0] = s.getFirstname() + " " + s.getSurname();
-            data[i][1] = s.getStudentID();
-            data[i][2] = subjectsString;
-            data[i][3] = subjectsString;    //todo
-            data[i][4] = subjectsPendingString;
-            data[i][5] = s.getEmail();
-            data[i][6] = s.getMerit();                                //todo
-            data[i][7] = s.getDemerit();                 //TODO academic year
-        }
-
-        return data;
-    }
 
 
 

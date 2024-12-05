@@ -4,6 +4,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class StudentScreen extends UserScreen {
     private JLabel schoolName, userName, merits, demerits;
@@ -12,11 +13,13 @@ public class StudentScreen extends UserScreen {
     private Student student;
 
     private ArrayList<Subject> subjects;
+    ArrayList<Teacher> classTeachers;
     private int number_subjects;
-    public StudentScreen(Student student){
+    public StudentScreen(Student student, ArrayList<Teacher> classTeachers){
         super(student);
         this.student = student;
         this.subjects = student.getSubjects();
+        this.classTeachers = classTeachers;
         //boolean st;
         if (student == null) {
             System.out.println("NULL0");
@@ -115,8 +118,21 @@ public class StudentScreen extends UserScreen {
             attendanceLabel.setFont(new Font("Arial", Font.PLAIN, 18));
             mainPanel.add(attendanceLabel);
 
+            Teacher currentT = null;
+            for (Teacher t: classTeachers) {
+                if (Objects.equals(t.getTeacherClassList().get(i).getSubjectId(), student.getSubjects().get(i).getSubject_id())) {
+                    currentT = t;
+                    break;
+                }
+            }
+            JButton teacher1Button;
+            if (currentT != null) {
+                teacher1Button = new JButton("Mr/Mrs" + " " + currentT.getSurname());
+            } else {
+                teacher1Button = new JButton("No Teacher Assigned");
+            }
 
-            JButton teacher1Button = new JButton("Mrs Example");
+
             teacher1Button.setBounds(450, 50 + (300 * i), 250, 30);
             teacher1Button.setFont(new Font("Arial", Font.PLAIN, 12));
             teacher1Button.setOpaque(true);
@@ -124,20 +140,6 @@ public class StudentScreen extends UserScreen {
             teacher1Button.setForeground(Color.decode("#FFFFFF"));
             teacher1Button.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
             mainPanel.add(teacher1Button);
-
-            if (teacher_count > 0) {
-                JButton teacher2Button = new JButton("Mr Example");
-                teacher2Button.setBounds(450, 90 + (300 * i), 250, 30);
-                teacher2Button.setFont(new Font("Arial", Font.PLAIN, 12));
-                teacher2Button.setOpaque(true);
-                teacher2Button.setBackground(Color.decode("#3351DA"));
-                teacher2Button.setForeground(Color.decode("#FFFFFF"));
-                teacher2Button.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
-                mainPanel.add(teacher2Button);
-                teacher_count--;
-            } else {
-                teacher_count++;
-            }
 
             teacher1Button = new JButton("Link");
             teacher1Button.setBounds(1125, 150, 250, 15);
