@@ -1,14 +1,22 @@
+import java.io.*;
+
 public class TeachingMaterial {
     private String materialID;
     private String uploadDate;
     private String materialName;
-    private String materialURL;
+    private File materialPDF;
+    private String SchoolID;
+    private String TeacherID;
+    private String subjectID;
 
-    public TeachingMaterial(String materialID, String uploadDate, String materialName, String materialURL) {
+    public TeachingMaterial(String materialID, String uploadDate, String materialName, File materialPDF, String SchoolID, String TeacherID, String subjectID) {
         this.materialID = materialID;
         this.uploadDate = uploadDate;
         this.materialName = materialName;
-        this.materialURL = materialURL;
+        this.materialPDF = materialPDF;
+        this.SchoolID = SchoolID;
+        this.TeacherID = TeacherID;
+        this.subjectID = subjectID;
     }
 
     // Getters and Setters
@@ -36,13 +44,36 @@ public class TeachingMaterial {
         this.uploadDate = uploadDate;
     }
 
-    public String getMaterialURL() {
-        return materialURL;
+    public File getMaterialPDF() {
+        return materialPDF;
     }
 
-    public void setMaterialURL(String materialURL) {
-        this.materialURL = materialURL;
+    public void setMaterialPDF(File materialPDF) {
+        this.materialPDF = materialPDF;
     }
 
+    public String getSchoolID() {
+        return SchoolID;
+    }
+
+    public void setSchoolID(String schoolID) {
+        SchoolID = schoolID;
+    }
+
+    public String getTeacherID() {
+        return TeacherID;
+    }
+
+    public void setTeacherID(String teacherID) {
+        TeacherID = teacherID;
+    }
+
+    public String getSubjectID() {
+        return subjectID;
+    }
+
+    public void setSubjectID(String subjectID) {
+        this.subjectID = subjectID;
+    }
 
 }
