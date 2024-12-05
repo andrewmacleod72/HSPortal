@@ -251,7 +251,7 @@ public class Controller {
             ArrayList<Subject> allSubjects = getSubjectsBySchool(schoolId);
 
             // Create a new SchoolManager object with the retrieved data
-            SchoolManager m = new SchoolManager(schoolId, email, schoolName, status, phoneNumber, address, optionalSubjectsMax, optionalSubjectsMin, subjectPassedReq, allStudents, allTeachers, allSubjects);
+            SchoolManager m = new SchoolManager(schoolId, managerRepo.getEmail(schoolId), managerRepo.getSchoolName(schoolId), managerRepo.getStatus(schoolId), managerRepo.getPhoneNumber(schoolId), managerRepo.getAddress(schoolId), managerRepo.getOptionalSubjectsMax(schoolId), managerRepo.getOptionalSubjectsMin(schoolId), managerRepo.getSubjectPassedReq(schoolId), getStudentsBySchool(schoolId), getTeachersBySchool(schoolId), getSubjectsBySchool(schoolId), getStudentsWaitingReset(schoolId), getTeachersWaitingReset(schoolId));
             schools.add(m);
         }
 
