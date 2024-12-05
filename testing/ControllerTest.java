@@ -1,6 +1,7 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import repos.UserRepo;
 
 import javax.swing.*;
 import java.util.ArrayList;
@@ -12,7 +13,7 @@ public class ControllerTest {
 
 
     private Controller controller;
-    private MockUser Repo UserRepo;
+    private MockUser Repo; UserRepo;
     private MockStudentRepo studentRepo;
     private MockTeacherRepo teacherRepo;
     private MockSchoolManagerRepo managerRepo;
@@ -20,7 +21,7 @@ public class ControllerTest {
 
     @BeforeEach
     public void setUp() {
-        userRepo = new MockUser Repo();
+        UserRepo = new MockUser Repo();
         studentRepo = new MockStudentRepo();
         teacherRepo = new MockTeacherRepo();
         managerRepo = new MockSchoolManagerRepo();
@@ -39,8 +40,8 @@ public class ControllerTest {
         // Arrange
         loginScreen.setUsername("validUser ");
         loginScreen.setPassword("validPassword");
-        userRepo.setValidUsername("validUser ");
-        userRepo.setValidPassword("validPassword");
+        UserRepo.setValidateUsername("validUser ");
+        UserRepo.setValidatePassword("validPassword");
 
         // Act
         controller.validateLogin();
@@ -56,7 +57,7 @@ public class ControllerTest {
         // Arrange
         loginScreen.setUsername("invalidUser ");
         loginScreen.setPassword("validPassword");
-        userRepo.setValidUsername("validUser ");
+        UserRepo.setValidateUsername("validUser ");
 
         // Act
         controller.validateLogin();
@@ -72,8 +73,8 @@ public class ControllerTest {
         // Arrange
         loginScreen.setUsername("validUser ");
         loginScreen.setPassword("invalidPassword");
-        userRepo.setValidUsername("validUser ");
-        userRepo.setValidPassword("validPassword");
+        UserRepo.setValidateUsername("validUser ");
+        UserRepo.setValidatePassword("validPassword");
 
         // Act
         controller.validateLogin();
