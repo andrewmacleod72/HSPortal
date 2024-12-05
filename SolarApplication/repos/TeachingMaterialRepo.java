@@ -89,14 +89,14 @@ public class TeachingMaterialRepo extends BaseRepo{
         }
     }
 
-    public List<String> getTeachingMaterialIDs(String teacherId) {
+    public List<String> getTeachingMaterialIDs(String subjectId) {
 
         List<String> teachingMaterialIDs = new ArrayList<>();
 
         // gets all TeachingMaterialIDs from TeacherMaterial where SubjectID matches
         String query = "SELECT MaterialID FROM TeachingMaterial WHERE SubjectID = ?";
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
-            preparedStatement.setString(1, teacherId);
+            preparedStatement.setString(1, subjectId);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 while (resultSet.next()) {
                     teachingMaterialIDs.add(resultSet.getString("MaterialID"));

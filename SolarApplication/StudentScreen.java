@@ -1,4 +1,5 @@
 import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -95,6 +96,9 @@ public class StudentScreen extends UserScreen {
         mainPanel.setPreferredSize(new Dimension(300, 300 * number_subjects));
         int teacher_count = 0;
         for (int i = 0; i < student.getSubjects().size(); i++) {
+
+            Subject subject = subjects.get(i);
+
             JLabel outputLabel = new JLabel(student.getSubjects().get(i).getSubject_name());
             outputLabel.setBounds(25, 10 + (300 * i), 300, 100);
             outputLabel.setFont(new Font("Arial", Font.BOLD, 20));
@@ -140,53 +144,80 @@ public class StudentScreen extends UserScreen {
                 teacher_count++;
             }
 
-            teacher1Button = new JButton("Link");
-            teacher1Button.setBounds(1125, 150, 250, 15);
-            teacher1Button.setFont(new Font("Arial", Font.PLAIN, 6));
-            teacher1Button.setOpaque(true);
-            teacher1Button.setBackground(Color.decode("#3351DA"));
-            teacher1Button.setForeground(Color.decode("#FFFFFF"));
-            teacher1Button.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+            ArrayList<TeachingMaterial> teachingMaterials = subject.getTeachMaterial();
+            String[] columnNames = {"Name", "Date Uploaded", "File Type", "Link"};
 
-            teacher1Button = new JButton("Link");
-            teacher1Button.setBounds(1125, 175, 250, 15);
-            teacher1Button.setFont(new Font("Arial", Font.PLAIN, 6));
-            teacher1Button.setOpaque(true);
-            teacher1Button.setBackground(Color.decode("#3351DA"));
-            teacher1Button.setForeground(Color.decode("#FFFFFF"));
-            teacher1Button.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+            if (teachingMaterials == null || teachingMaterials.isEmpty()) {
+                System.out.println("No teaching materials available for subject: " + subject.getSubject_name());
+            }
 
-            mainPanel.add(teacher1Button);
-            String[] columnNames = {"Name", "Date Uploaded", "Date Modified", "File Type", "Link"};
+            Object[][] data = new Object[teachingMaterials.size()][4];
+            for (int j = 0; j < teachingMaterials.size(); j++) {
+                TeachingMaterial material = teachingMaterials.get(j);
+                data[j][0] = material.getMaterialName(); // Material name
+                data[j][1] = material.getUploadDate();  // Upload date
+                data[j][2] = material.getMaterialPDF(); // File type
+                data[j][3] = "Link"; // Static text for the link column
 
-            Object[][] data = {
-                    {"Report1.pdf", "2024-10-01", "2024-10-05", "PDF", "http://example.com/report1"},
-                    {"Project_Presentation.pptx", "2024-09-15", "2024-09-18", "PPTX", "http://example.com/presentation"},
-                    {"ResearchArticle.docx", "2024-08-10", "2024-08-12", "DOCX", "http://example.com/article"},
-                    {"StudyNotes.txt", "2024-07-05", "2024-07-10", "TXT", "http://example.com/study-notes"},
-                    {"Budget.xlsx", "2024-11-01", "2024-11-03", "XLSX", "http://example.com/budget"}
-            };
+                // Debugging: Print the data being added to the table
+                System.out.println("Row " + j + ": "
+                        + "Name = " + data[j][0] + ", "
+                        + "Date Uploaded = " + data[j][1] + ", "
+                        + "File Type = " + data[j][2] + ", "
+                        + "Link = " + data[j][3]);
+            }
 
-            JTable table = new JTable(data, columnNames);
+            DefaultTableModel model = new DefaultTableModel(data, columnNames);
+            JTable table = new JTable(model);
+
+            // Enable auto-resizing of columns
+            table.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+
+                    // Customize table header font
             JTableHeader tableHeader = table.getTableHeader();
             tableHeader.setFont(new Font("Arial", Font.BOLD, 16));
 
-            table.setBounds(25, 150 + (300 * i), 1100, 120);
-
+                // Wrap table in JScrollPane for proper scrolling
             JScrollPane tableScrollPane = new JScrollPane(table);
             tableScrollPane.setBounds(25, 150 + (300 * i), 1100, 120);
             mainPanel.add(tableScrollPane);
 
-        }
 
-        //JTableHeader tableHeader = table.getTableHeader();
-        //tableHeader.setFont(new Font("Arial", Font.BOLD, 16)); // Set font for column names
+            for (int j = 0; j < teachingMaterials.size(); j++) {
+                TeachingMaterial material = teachingMaterials.get(j);
+                JButton linkButton = new JButton("Link");
+                linkButton.setBounds(1125, 150 + (300 * i) + (j * 25), 100, 25);
+                linkButton.setFont(new Font("Arial", Font.PLAIN, 12));
+                linkButton.setOpaque(true);
+                linkButton.setBackground(Color.decode("#3351DA"));
+                linkButton.setForeground(Color.decode("#FFFFFF"));
+                linkButton.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+
+/*
+                // Add click event for the link button
+                linkButton.addActionListener(e -> {
+                    // Open the material link (e.g., material.getLink())
+                    String link = material.getMaterialPDF(); // Replace with actual link getter
+                    if (link != null && !link.isEmpty()) {
+                        try {
+                            Desktop.getDesktop().browse(new URI(link));
+                        } catch (Exception ex) {
+                            JOptionPane.showMessageDialog(mainPanel, "Failed to open the link.");
+                        }
+                    } else {
+                        JOptionPane.showMessageDialog(mainPanel, "No link available.");
+                    }
+                });
+
+                */
+
+                mainPanel.add(linkButton);
+            }
+        }
 
         JScrollPane scrollPane = new JScrollPane(mainPanel);
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
-
         frame.add(scrollPane, BorderLayout.CENTER);
-
         frame.setVisible(true);
         frame.repaint();
         frame.revalidate();

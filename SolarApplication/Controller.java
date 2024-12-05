@@ -58,7 +58,7 @@ public class Controller {
             String school_id = subjectRepo.getSchoolID(subjectId);
             boolean pending = subjectRepo.getPending(subjectId);
             float attendance = attendanceRepo.getAttendanceTotal(id, subjectId);
-            ArrayList<TeachingMaterial> materials = populateMaterials(id);
+            ArrayList<TeachingMaterial> materials = populateMaterials(subjectId);
             Subject subject = new Subject(subject_id, core_subject, subject_name, max_marks, pass_marks, school_id, pending, materials, attendance);
             subjects.add(subject);
         }
@@ -99,21 +99,19 @@ public class Controller {
         return students;
     }
 
-    public ArrayList<TeachingMaterial> populateMaterials(String userId) {
+    public ArrayList<TeachingMaterial> populateMaterials(String subjectId) {
         ArrayList<TeachingMaterial> teachingMaterials = new ArrayList<>();
 
-        if (!userRepo.getRole(userId).equals("Student")) {
-            List<String> materialIds = materialRepo.getTeachingMaterialIDs(userId);
+            List<String> materialIds = materialRepo.getTeachingMaterialIDs(subjectId);
 
             for (String materialId : materialIds) {
                 String materialName = materialRepo.getMaterialName(materialId);
                 String uploadDate = materialRepo.getUploadDate(materialId);
                 File materialFile = materialRepo.getMaterialPDF(materialId);
 
-                TeachingMaterial teachingMaterial = new TeachingMaterial(materialId, uploadDate, materialName, materialFile, userRepo.getSchoolID(userId), "100", userRepo.getSchoolID(userId));
+                TeachingMaterial teachingMaterial = new TeachingMaterial(materialId, uploadDate, materialName, materialFile, subjectRepo.getSchoolID(subjectId), "100", subjectId);
                 teachingMaterials.add(teachingMaterial);
             }
-        }
         return teachingMaterials;
     }
 
@@ -185,7 +183,7 @@ public class Controller {
             boolean isCore = subjectRepo.getCoreSubject(subjectID);
             float attendance = attendanceRepo.getAverageAttendance(subjectID);
             boolean isPending = subjectRepo.getPending(subjectID);
-            ArrayList<TeachingMaterial> t = new ArrayList<>();
+            ArrayList<TeachingMaterial> t = populateMaterials(subjectID);
             Subject subject = new Subject(
                     subjectID,
                     isCore,
@@ -214,7 +212,7 @@ public class Controller {
             String maxMarks = subjectRepo.getMaxMarks(subjectId);
             String passMarks = subjectRepo.getPassMarks(subjectId);
             ArrayList<Student> students = populateStudents(teacherId); // Fetch students per class
-            ArrayList<TeachingMaterial> teachingMaterials = populateMaterials(teacherId);
+            ArrayList<TeachingMaterial> teachingMaterials = populateMaterials(subjectId);
 
             TeacherClass teacherClass = new TeacherClass(
                     subjectId,
@@ -446,114 +444,6 @@ public class Controller {
             }
         });
     }
-/*
-            if (password == null) {
-               valid = false;
-               loginScreen.printInvalidPassword();
-            } else {
-                label2.setText("Password: " + password);
-                foregroundP.add(label2);
-            }
-            valid = DbConnect.validateUsername(loginScreen.getUsername());
-
-
-        }
-
-
-        boolean signinSuccess = signup(username, email, password, retypePassword);
-        if (signinSuccess) {
-            // show feedback to the user
-            JOptionPane.showMessageDialog(null, "User " + vSignup.getUsernameTxt().getText() +
-                    " signed up successfully!", "Info.", JOptionPane.INFORMATION_MESSAGE);
-            // clear text fields for the next sing-up operation
-            vSignup.clearTxts();
-        } else {JOptionPane.showMessageDialog(null, "User " + vSignup.getUsernameTxt().getText() +
-                " Error: signing up was unsuccessful", "Error", JOptionPane.ERROR_MESSAGE);}
-
-        if () {
-            //username valid:
-            if (DbConnect.validatePassword(loginScreen.getPassword(), loginScreen.getUsername())) {
-
-            }
-
-
-
-
-        } else {
-            //username failed:
-        }
-
-
-
-
-
-
-
-
-
-        }
-
-        //function gets called in the login screen GUI
-        //returns false if login was unsuccessful or true if it was successful
-
-/*
-    public static void handleLogin(String username, String password) {
-        SwingUtilities.invokeLater(() -> {
-            s = new Student(10000, "password123", User.Role.STUDENT, "example@email.com", "001" , "Joe", "Bob", 50, 20);
-            ArrayList<Subject> subjects = new ArrayList<>();
-            subjects.add(new Subject(444,true,"Maths", 100, 50, "100", false));
-            subjects.add(new Subject(555,true,"English", 100, 70, "100", false));
-            subjects.add(new Subject(472,false,"Computer Science", 100, 50, "100", true));
-            subjects.add(new Subject(100,false,"PhysicsA", 100, 50, "100", false));
-            subjects.add(new Subject(101,false,"PhysicsB", 100, 50, "100", false));
-            subjects.add(new Subject(102,false,"PhysicsC", 100, 50, "100", false));
-
-            StudentScreen gui = new StudentScreen(s, subjects);
-           // TeacherScreen gui2 = new TeacherScreen();
-
-        });
-    }
-
-
-        /*
-    public void addUser(int userId, String password, User.Role role, String email, String schoolId, String firstName, String lastName, String schoolName, String status, String phoneNumber, String address, int maxOptional, String subjectsPassedReq, int minOptional) {
-        User baseUser = new User(userId, password, email, schoolId, role);
-        User newUser;
-        switch (role) {
-            case STUDENT:
-                /*
-                newUser = new Student(baseUser.getUserId(), password, baseUser.getRole(), baseUser.getEmail(),
-                        baseUser.getSchoolId(), firstName, lastName);
-
-
-
-                //TODO REMOVE
-                newUser = new Teacher(baseUser.getUserId(), password, role, baseUser.getEmail(),
-                        baseUser.getSchoolId(), "01-01-1980");
-                break;
-
-            case TEACHER:
-                newUser = new Teacher(baseUser.getUserId(), password, role, baseUser.getEmail(),
-                        baseUser.getSchoolId(), "01-01-1980");
-                break;
-
-            case MANAGER:
-                newUser = new SchoolManager(baseUser.getUserId(), password, email, baseUser.getSchoolId(),
-                        schoolName, status, phoneNumber, address, maxOptional,
-                        subjectsPassedReq, minOptional);
-                break;
-
-            case ADMIN:
-                newUser = baseUser;
-                break;
-
-            default:
-                throw new IllegalArgumentException("Unknown role: " + role);
-        }
-        users.add(newUser);
-    }
-
-*/
 
     public Teacher getTeachersFromSubject(String subjectId) {
         String schoolID = subjectRepo.getSchoolID(subjectId);

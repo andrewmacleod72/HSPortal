@@ -19,7 +19,7 @@ public class Subject {
         this.pass_marks = pass_marks;
         this.school_id = school_id;
         this.pending = pending;
-        this.teachMaterial = new ArrayList<>();
+        this.teachMaterial = teachMaterial;
         this.attendance = attendance;
     }
 
