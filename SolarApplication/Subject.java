@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class Subject {
     private String subject_id;
     private boolean core_subject, pending;
@@ -7,7 +9,9 @@ public class Subject {
     private float attendance;
     private String school_id;
 
-    public Subject(String subject_id, boolean core_subject, String subject_name, String max_marks, String pass_marks, String school_id, boolean pending){
+    private ArrayList<TeachingMaterial> teachMaterial;
+
+    public Subject(String subject_id, boolean core_subject, String subject_name, String max_marks, String pass_marks, String school_id, boolean pending, ArrayList<TeachingMaterial> teachMaterial){
         this.subject_id = subject_id;
         this.core_subject = core_subject;
         this.subject_name = subject_name;
@@ -15,6 +19,7 @@ public class Subject {
         this.pass_marks = pass_marks;
         this.school_id = school_id;
         this.pending = pending;
+        this.teachMaterial = new ArrayList<>();
         //this.attendance = attendance;
     }
 
@@ -80,5 +85,13 @@ public class Subject {
 
     public void setSchool_id(String school_id) {
         this.school_id = school_id;
+    }
+
+    public ArrayList<TeachingMaterial> getTeachMaterial() {
+        return teachMaterial;
+    }
+
+    public void setTeachMaterial(ArrayList<TeachingMaterial> teachMaterial) {
+        this.teachMaterial = teachMaterial;
     }
 }
