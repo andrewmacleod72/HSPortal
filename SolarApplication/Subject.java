@@ -11,7 +11,7 @@ public class Subject {
 
     private ArrayList<TeachingMaterial> teachMaterial;
 
-    public Subject(String subject_id, boolean core_subject, String subject_name, String max_marks, String pass_marks, String school_id, boolean pending, ArrayList<TeachingMaterial> teachMaterial){
+    public Subject(String subject_id, boolean core_subject, String subject_name, String max_marks, String pass_marks, String school_id, boolean pending, ArrayList<TeachingMaterial> teachMaterial, float attendance){
         this.subject_id = subject_id;
         this.core_subject = core_subject;
         this.subject_name = subject_name;
@@ -20,7 +20,7 @@ public class Subject {
         this.school_id = school_id;
         this.pending = pending;
         this.teachMaterial = new ArrayList<>();
-        //this.attendance = attendance;
+        this.attendance = attendance;
     }
 
     public boolean isPending() {

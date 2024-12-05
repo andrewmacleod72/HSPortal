@@ -4,6 +4,7 @@ import java.security.cert.Certificate;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 public class SchoolManagerRepo extends BaseRepo {
 
@@ -27,9 +28,9 @@ public class SchoolManagerRepo extends BaseRepo {
         return executeQuery(query, "Email");
     }
 
-    public String getStatus(String schoolID) {
+    public boolean getStatus(String schoolID) {
         String query = "SELECT status FROM SchoolManager WHERE SchoolID = '" + schoolID + "'";
-        return executeQuery(query, "status");
+        return Boolean.parseBoolean(executeQuery(query, "status"));
     }
 
     public Integer getOptionalSubjectsMax(String schoolID) {
@@ -286,5 +287,21 @@ public class SchoolManagerRepo extends BaseRepo {
             e.printStackTrace();
             return false;
         }
+    }
+
+    public ArrayList<String> getAllSchoolIds() {
+        String query = "SELECT SchoolID FROM SchoolManager"; // Assuming the table name is 'School'
+        ArrayList<String> schoolIds = new ArrayList<>();
+
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            ResultSet resultSet = preparedStatement.executeQuery();
+
+            while (resultSet.next()) {
+                schoolIds.add(resultSet.getString("SchoolID"));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return schoolIds;
     }
 }
