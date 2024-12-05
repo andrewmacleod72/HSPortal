@@ -3,6 +3,7 @@ import repos.*;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -35,10 +36,10 @@ public class Controller {
         });
     }
 
-    public ArrayList<Subject> populateSubjects(Student student) {
+    public ArrayList<Subject> populateSubjects(String id) {
         ArrayList<Subject> subjects = new ArrayList<>();
 
-        List<String> subjectIds = studentRepo.getSubjectList(student.getStudentID());
+        List<String> subjectIds = studentRepo.getSubjectList(id);
 
         for (String subjectId : subjectIds) {
             String subject_id = subjectId;
@@ -48,9 +49,9 @@ public class Controller {
             String pass_marks = subjectRepo.getPassMarks(subjectId);
             String school_id = subjectRepo.getSchoolID(subjectId);
             boolean pending = subjectRepo.getPending(subjectId);
-            float attendance = attendanceRepo.getAttendanceTotal(student.getStudentID(), subjectId);
-
-            Subject subject = new Subject(subject_id, core_subject, subject_name, max_marks, pass_marks, school_id, pending);
+            float attendance = attendanceRepo.getAttendanceTotal(id, subjectId);
+            ArrayList<TeachingMaterial> materials = populateMaterials(id);
+            Subject subject = new Subject(subject_id, core_subject, subject_name, max_marks, pass_marks, school_id, pending, materials, attendance);
             subjects.add(subject);
         }
 
@@ -69,7 +70,7 @@ public class Controller {
             String demerit = studentRepo.getDemerit(studentId);
             boolean certificate = studentRepo.getCertificate(studentId);
             String schoolYear = studentRepo.getSchoolYear(studentId);
-            ArrayList<Subject> subjects = populateSubjects(studentId); // Fetch subjects per student
+            ArrayList<Subject> subjects = null; // Fetch subjects per student
 
             Student student = new Student(
                     studentId,
@@ -84,6 +85,7 @@ public class Controller {
                     schoolYear
 
             );
+            student.setSubjects(populateSubjects(studentId));
 
             students.add(student);
         }
@@ -99,9 +101,9 @@ public class Controller {
             for (String materialId : materialIds) {
                 String materialName = materialRepo.getMaterialName(materialId);
                 String uploadDate = materialRepo.getUploadDate(materialId);
-                String materialURL = materialRepo.getLink(materialId);
+                File materialFile = materialRepo.getMaterialPDF(materialId);
 
-                TeachingMaterial teachingMaterial = new TeachingMaterial(materialId, materialName, uploadDate, materialURL);
+                TeachingMaterial teachingMaterial = new TeachingMaterial(materialId, uploadDate, materialName, materialFile, userRepo.getSchoolID(userId), "100", userRepo.getSchoolID(userId));
                 teachingMaterials.add(teachingMaterial);
             }
         }
@@ -174,9 +176,9 @@ public class Controller {
             String maxMarks = subjectRepo.getMaxMarks(subjectID);
             String passMarks = subjectRepo.getPassMarks(subjectID);
             boolean isCore = subjectRepo.getCoreSubject(subjectID);
-            // float attendance = subjectRepo.getAttendance(subjectID);
+            float attendance = attendanceRepo.getAverageAttendance(subjectID);
             boolean isPending = subjectRepo.getPending(subjectID);
-
+            ArrayList<TeachingMaterial> t = new ArrayList<>();
             Subject subject = new Subject(
                     subjectID,
                     isCore,
@@ -184,8 +186,9 @@ public class Controller {
                     maxMarks,
                     passMarks,
                     schoolID,
-                    isPending
-                    // attendance
+                    isPending,
+                    t,
+                    attendance
             );
 
             subjects.add(subject);
