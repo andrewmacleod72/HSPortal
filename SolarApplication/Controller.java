@@ -29,7 +29,8 @@ public class Controller {
             loginScreen = new LoginScreen();
             loginScreen.getLoginButton().addActionListener(new ActionListener() {
                 @Override
-                public void actionPerformed(ActionEvent e) {
+                public void actionPerformed(ActionEvent e)
+                {
                     validateLogin();
                 }
             });
@@ -41,9 +42,64 @@ public class Controller {
                 }
             });
 
+            loginScreen.getForgotButton().addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e)
+                {
+                    forgotPassword();
+                }
+            });
+
         });
     }
 
+    private void forgotPassword(){
+        loginScreen.reset_password_screen();
+
+        loginScreen.getSubmitResetButton().addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e)
+            {
+                if (loginScreen.getIDresetField().getText().trim().isEmpty()) {
+                    loginScreen.updateErrorMessage("Please enter an ID");
+                } else {
+
+                    if (userRepo.validateUsername(loginScreen.getIDresetField().getText())) {
+                        String id = loginScreen.getIDresetField().getText();
+
+                        String account_type;
+                        if (studentRepo.getAllStudentIDs().contains(id)) {
+                            account_type = "Student";
+                        } else if (teacherRepo.getAllTeacherIDs().contains(id)) {
+                            account_type = "Teacher";
+                        } else {
+                            account_type = "error";
+                        }
+                        String schoolID;
+                        if (account_type.equals("Student")) {
+                            schoolID = studentRepo.getSchoolIDByStudentID(id);
+                        } else if (account_type.equals("Teacher")) {
+                            schoolID = teacherRepo.getSchoolIDByTeacherID(id);
+                        } else {
+                            throw new IllegalArgumentException("Invalid account type");
+                        }
+
+                        userRepo.addPasswordResetRequest(id, account_type, schoolID);
+                        System.out.println("Added");
+                        loginScreen.updateErrorMessage("Reset Request Sent");
+
+                    }
+
+
+
+
+                }
+
+
+            }
+        });
+
+    }
     public ArrayList<Subject> populateSubjects(String id) {
         ArrayList<Subject> subjects = new ArrayList<>();
 
@@ -391,6 +447,7 @@ public class Controller {
                             roleS = User.Role.valueOf(userRepo.getRole(schoolId).toUpperCase());
                             SchoolManager m = new SchoolManager(schoolId, managerRepo.getEmail(schoolId), managerRepo.getSchoolName(schoolId), managerRepo.getStatus(schoolId), managerRepo.getPhoneNumber(schoolId), managerRepo.getAddress(schoolId), managerRepo.getOptionalSubjectsMax(schoolId), managerRepo.getOptionalSubjectsMin(schoolId), managerRepo.getSubjectPassedReq(schoolId), getStudentsBySchool(schoolId), getTeachersBySchool(schoolId), getSubjectsBySchool(schoolId), getStudentsWaitingReset(schoolId), getTeachersWaitingReset(schoolId));
                             ManagerScreen managerScreen = new ManagerScreen(m);
+                            handleManager(managerScreen, m);
                             break;
 
                         case "Admin":
@@ -412,6 +469,28 @@ public class Controller {
 
 
     }
+   private void handleManager(ManagerScreen managerScreen, SchoolManager managerS) {
+       managerScreen.getResetAllPasswords().addActionListener(new ActionListener() {
+
+           @Override
+           public void actionPerformed(ActionEvent e)
+           {
+               ArrayList<String> idsToReset = new ArrayList<>();
+               for (Student s: managerS.getWaitingResetS()) {
+                   idsToReset.add(s.getStudentID());
+               }
+               for (Teacher t: managerS.getWaitingResetT()) {
+                   idsToReset.add(t.getTeacherId());
+               }
+
+               for (String id: idsToReset) {
+                   userRepo.resetPassword(id);
+                   userRepo.removePasswordResetRequest(id, userRepo.getSchoolID(id));
+               }
+           }
+       });
+
+   }
 
     private void handleSignup() {
         SignupScreen signUpScreen = new SignupScreen();
@@ -499,6 +578,51 @@ public class Controller {
         }
 
         return students;
+    }
+
+    private ArrayList<Student> allStudents(){
+        ArrayList<String> IDs = studentRepo.getAllStudentIDs();
+        ArrayList<Student> students = new ArrayList<>();
+
+        for (String id : IDs) {
+            String email = userRepo.getEmail(id);
+            String firstname = studentRepo.getFirstname(id);
+            String surname = studentRepo.getSurname(id);
+            String merit = studentRepo.getMerit(id);
+            String demerit = studentRepo.getDemerit(id);
+            String schoolID = studentRepo.getSchoolIDByStudentID(id);
+            ArrayList<Subject> subjects = populateSubjects(id);
+            boolean earnedCertificate = studentRepo.getCertificate(id);
+            String schoolYear = studentRepo.getSchoolYear(id);
+            Student student = new Student(
+                    id, email, schoolID, firstname, surname, merit, demerit, subjects, earnedCertificate, schoolYear
+            );
+
+            students.add(student);
+        }
+        return students;
+    }
+
+
+    private ArrayList<Teacher> allTeachers() {
+        ArrayList<String> IDs = teacherRepo.getAllTeacherIDs();
+        ArrayList<Teacher> teachers = new ArrayList<>();
+
+        for (String id : IDs) {
+            String email = userRepo.getEmail(id);
+            String firstname = teacherRepo.getFirstname(id);
+            String surname = teacherRepo.getSurname(id);
+            String schoolID = teacherRepo.getSchoolIDByTeacherID(id);
+            String dob = teacherRepo.getDOB(id);
+
+
+            Teacher teacher = new Teacher(
+                    id, email, schoolID, dob, firstname, surname,  populateTeacherClassList(id)
+            );
+
+            teachers.add(teacher);
+        }
+        return teachers;
     }
 
     private ArrayList<Teacher> getTeachersWaitingReset(String schoolID) {
