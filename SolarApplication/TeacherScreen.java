@@ -31,7 +31,7 @@ public class TeacherScreen extends UserScreen {
         } else {
             set_mainFrame(classList.size());
         }
-        add_left_labels(teacher.getTeacherId(),teacher.getFirstname(),teacher.getSurname(),51,10,teacher.getRole().toString());
+        add_left_labels(teacher.getTeacherId(),teacher.getFirstname(),teacher.getSurname(),51,10,"Teacher");
     }
 
     protected void add_left_labels(String id,String firstname, String surname, int meritC, int demeritC, String role){
