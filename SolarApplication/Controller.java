@@ -33,6 +33,14 @@ public class Controller {
                     validateLogin();
                 }
             });
+
+            loginScreen.getSignUpButton().addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    handleSignup();
+                }
+            });
+
         });
     }
 
@@ -54,7 +62,6 @@ public class Controller {
             Subject subject = new Subject(subject_id, core_subject, subject_name, max_marks, pass_marks, school_id, pending, materials, attendance);
             subjects.add(subject);
         }
-
         return subjects;
     }
 
@@ -224,6 +231,55 @@ public class Controller {
         return teacherClassList;
     }
 
+    public ArrayList<SchoolManager> populateSchools() {
+        ArrayList<SchoolManager> schools = new ArrayList<>();
+        ArrayList<String> schoolIds = managerRepo.getAllSchoolIds(); // Get all school IDs
+
+        for (String schoolId : schoolIds) {
+            String schoolName = managerRepo.getSchoolName(schoolId);
+            String address = managerRepo.getAddress(schoolId);
+            String phoneNumber = managerRepo.getPhoneNumber(schoolId);
+            String email = managerRepo.getEmail(schoolId);
+            Boolean status = managerRepo.getStatus(schoolId);
+            Integer optionalSubjectsMax = managerRepo.getOptionalSubjectsMax(schoolId);
+            Integer optionalSubjectsMin = managerRepo.getOptionalSubjectsMin(schoolId);
+            Integer subjectPassedReq = managerRepo.getSubjectPassedReq(schoolId);
+
+            // Fetch all students, teachers, and subjects for the school
+            ArrayList<Student> allStudents = getStudentsBySchool(schoolId);
+            ArrayList<Teacher> allTeachers = getTeachersBySchool(schoolId);
+            ArrayList<Subject> allSubjects = getSubjectsBySchool(schoolId);
+
+            // Create a new SchoolManager object with the retrieved data
+            SchoolManager m = new SchoolManager(schoolId, managerRepo.getEmail(schoolId), managerRepo.getSchoolName(schoolId), managerRepo.getStatus(schoolId), managerRepo.getPhoneNumber(schoolId), managerRepo.getAddress(schoolId), managerRepo.getOptionalSubjectsMax(schoolId), managerRepo.getOptionalSubjectsMin(schoolId), managerRepo.getSubjectPassedReq(schoolId), getStudentsBySchool(schoolId), getTeachersBySchool(schoolId), getSubjectsBySchool(schoolId), getStudentsWaitingReset(schoolId), getTeachersWaitingReset(schoolId));
+            schools.add(m);
+        }
+
+        return schools;
+    }
+
+    private ArrayList<SchoolManager> populateApprovedSchools() {
+        ArrayList<SchoolManager> allSchools = populateSchools(); // Get all schools
+        ArrayList<SchoolManager> approvedSchools = new ArrayList<>();
+        for (SchoolManager school : allSchools) {
+            if (school.getStatus()){ // Check if the school is approved
+                approvedSchools.add(school);
+            }
+        }
+        return approvedSchools;
+    }
+
+    private ArrayList<SchoolManager> populatePendingSchools() {
+        ArrayList<SchoolManager> allSchools = populateSchools(); // Get all schools
+        ArrayList<SchoolManager> pendingSchools = new ArrayList<>();
+        for (SchoolManager school : allSchools) {
+            if (!school.getStatus()) { // Check if the school is pending
+                pendingSchools.add(school);
+            }
+        }
+        return pendingSchools;
+    }
+
     public void validateLogin() {
         String userId = loginScreen.getUsernameField().getText();
         char[] passwordA = loginScreen.getPasswordField().getPassword();
@@ -281,10 +337,16 @@ public class Controller {
                                     subjects,
                                     studentRepo.getCertificate(studentId),
                                     studentRepo.getSchoolYear(studentId)
-                            );
+                                    );
 
-                            // Show the student screen
+                            // view certificate
                             StudentScreen s = new StudentScreen(student);
+                            s.getViewCertificate().addActionListener(new ActionListener() {
+                                @Override
+                                public void actionPerformed(ActionEvent e) {
+                                    s.viewCertificateScreen();
+                                }
+                            });
 
                             break;
 
@@ -321,6 +383,16 @@ public class Controller {
                             roleS = User.Role.valueOf(userRepo.getRole(schoolId).toUpperCase());
                             SchoolManager m = new SchoolManager(schoolId, managerRepo.getEmail(schoolId), managerRepo.getSchoolName(schoolId), managerRepo.getStatus(schoolId), managerRepo.getPhoneNumber(schoolId), managerRepo.getAddress(schoolId), managerRepo.getOptionalSubjectsMax(schoolId), managerRepo.getOptionalSubjectsMin(schoolId), managerRepo.getSubjectPassedReq(schoolId), getStudentsBySchool(schoolId), getTeachersBySchool(schoolId), getSubjectsBySchool(schoolId), getStudentsWaitingReset(schoolId), getTeachersWaitingReset(schoolId));
                             ManagerScreen managerScreen = new ManagerScreen(m);
+                            break;
+
+                        case "Admin":
+
+                            System.out.println("Admin detected");
+                            roleS = User.Role.valueOf(userRepo.getRole(userId).toUpperCase());
+                            Admin admin = new Admin(userId, populateSchools(), populateApprovedSchools(), populatePendingSchools());
+                            AdminScreen adminScreen = new AdminScreen(admin);
+                            System.out.println("Admin screen created");
+                            break;
                     }
                 }
 
@@ -331,6 +403,49 @@ public class Controller {
         }
     }
 
+    private void handleSignup() {
+        SignupScreen signUpScreen = new SignupScreen();
+
+        signUpScreen.getSignUpButton().addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String schoolName = signUpScreen.getSchoolName();
+                String address = signUpScreen.getAddress();
+                String phone = signUpScreen.getPhone();
+                String email = signUpScreen.getEmail();
+                String password = signUpScreen.getPassword();
+                String confirmPassword = signUpScreen.getConfirmPassword();
+
+                // Validate input
+                if (schoolName.isEmpty() || address.isEmpty() || phone.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
+                    JOptionPane.showMessageDialog(null, "All fields are required.", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+
+                if (!password.equals(confirmPassword)) {
+                    JOptionPane.showMessageDialog(null, "Passwords do not match.", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+
+                // call the method to handle the signup logic
+                boolean signupSuccess = managerRepo.signUpSchool(schoolName, address, phone, email, password);
+
+                if (signupSuccess) {
+                    JOptionPane.showMessageDialog(null, "Sign up successful!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                    signUpScreen.close();
+                } else {
+                    JOptionPane.showMessageDialog(null, "Sign up failed. Please try again.", "Error", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
+
+        signUpScreen.getCancelButton().addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                signUpScreen.close();
+            }
+        });
+    }
 /*
             if (password == null) {
                valid = false;

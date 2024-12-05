@@ -68,8 +68,7 @@ public class SchoolManagerRepo extends BaseRepo {
         return (executeChangeQuery(query));
     }
 
-    //    School Sign up
-        public Boolean signUpSchool(String schoolName, String address, String phone, String email, String password) {
+    public Boolean signUpSchool(String schoolName, String address, String phone, String email, String password) {
         String role = "Manager";
         String query = "INSERT INTO User (Address, Email, Role, Password) VALUES (?, ?, ?, ?)";
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
@@ -78,8 +77,18 @@ public class SchoolManagerRepo extends BaseRepo {
             preparedStatement.setString(3, role);
             preparedStatement.setString(4, password);
 
+            System.out.println("Inserting into User: " + address + ", " + email + ", " + role + ", " + password);
+
             int rowsAffected = preparedStatement.executeUpdate();
-            return rowsAffected > 0 && addManagerDetails(schoolName, phone, address, email);
+            System.out.println("Rows affected in User table: " + rowsAffected);
+
+            // Check if the first insert was successful before proceeding
+            if (rowsAffected > 0) {
+                return addManagerDetails(schoolName, phone, address, email);
+            } else {
+                System.out.println("Failed to insert into User table.");
+                return false;
+            }
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
@@ -92,15 +101,18 @@ public class SchoolManagerRepo extends BaseRepo {
         if (schoolID == null) {
             return false;
         }
-        String query = "INSERT INTO SchoolManager (SchoolID, SchoolName, Address, PhoneNumber, Email, status) " +
-                "VALUES (?, ?, ?, ?, ?, ?)";
+        String query = "INSERT INTO SchoolManager (SchoolID, SchoolName, Address, PhoneNumber, Email, optionalSubjectsMax, optionalSubjectsMin, subjectPassedReq, status) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
             preparedStatement.setString(1, schoolID);
             preparedStatement.setString(2, schoolName);
             preparedStatement.setString(3, address);
             preparedStatement.setString(4, phone);
             preparedStatement.setString(5, email);
-            preparedStatement.setInt(6, status);
+            preparedStatement.setInt(6, 0);
+            preparedStatement.setInt(7, 0);
+            preparedStatement.setInt(8, 0);
+            preparedStatement.setInt(9, status);
 
             int rowsAffected = preparedStatement.executeUpdate();
             String updateUserID = "UPDATE User SET SchoolID = ? WHERE UserID = ?";
