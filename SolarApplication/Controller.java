@@ -52,7 +52,7 @@ public class Controller {
                 boolean pending = subjectRepo.getPending(subjectId);
                 float attendance = attendanceRepo.getAttendanceTotal(userId, subjectId);
                 ArrayList<TeachingMaterial> teachMaterial = new ArrayList<>();
-                Subject subject = new Subject(subject_id, core_subject, subject_name, max_marks, pass_marks, school_id, pending, teachMaterial);
+                Subject subject = new Subject(subject_id, core_subject, subject_name, max_marks, pass_marks, school_id, pending, teachMaterial, attendance);
                 subjects.add(subject);
             }
         }
@@ -179,7 +179,7 @@ public class Controller {
             String maxMarks = subjectRepo.getMaxMarks(subjectID);
             String passMarks = subjectRepo.getPassMarks(subjectID);
             boolean isCore = subjectRepo.getCoreSubject(subjectID);
-           // float attendance = subjectRepo.getAttendance(subjectID);
+            float attendance = attendanceRepo.getAttendanceTotal(subjectID);
             boolean isPending = subjectRepo.getPending(subjectID);
             ArrayList<TeachingMaterial> teachMaterial = new ArrayList<>();
 
@@ -191,8 +191,10 @@ public class Controller {
                     maxMarks,
                     passMarks,
                     schoolID,
+                    teachMaterial,
                     isPending,
-                    teachMaterial
+                    //attendance
+
             );
 
             subjects.add(subject);
@@ -226,6 +228,55 @@ public class Controller {
         }
 
         return teacherClassList;
+    }
+
+    public ArrayList<SchoolManager> populateSchools() {
+        ArrayList<SchoolManager> schools = new ArrayList<>();
+        ArrayList<String> schoolIds = managerRepo.getAllSchoolIds(); // Get all school IDs
+
+        for (String schoolId : schoolIds) {
+            String schoolName = managerRepo.getSchoolName(schoolId);
+            String address = managerRepo.getAddress(schoolId);
+            String phoneNumber = managerRepo.getPhoneNumber(schoolId);
+            String email = managerRepo.getEmail(schoolId);
+            Boolean status = managerRepo.getStatus(schoolId);
+            Integer optionalSubjectsMax = managerRepo.getOptionalSubjectsMax(schoolId);
+            Integer optionalSubjectsMin = managerRepo.getOptionalSubjectsMin(schoolId);
+            Integer subjectPassedReq = managerRepo.getSubjectPassedReq(schoolId);
+
+            // Fetch all students, teachers, and subjects for the school
+            ArrayList<Student> allStudents = getStudentsBySchool(schoolId);
+            ArrayList<Teacher> allTeachers = getTeachersBySchool(schoolId);
+            ArrayList<Subject> allSubjects = getSubjectsBySchool(schoolId);
+
+            // Create a new SchoolManager object with the retrieved data
+            SchoolManager m = new SchoolManager(schoolId, email, schoolName, status, phoneNumber, address, optionalSubjectsMax, optionalSubjectsMin, subjectPassedReq, allStudents, allTeachers, allSubjects);
+            schools.add(m);
+        }
+
+        return schools;
+    }
+
+    private ArrayList<SchoolManager> populateApprovedSchools() {
+        ArrayList<SchoolManager> allSchools = populateSchools(); // Get all schools
+        ArrayList<SchoolManager> approvedSchools = new ArrayList<>();
+        for (SchoolManager school : allSchools) {
+            if (school.getStatus()){ // Check if the school is approved
+                approvedSchools.add(school);
+            }
+        }
+        return approvedSchools;
+    }
+
+    private ArrayList<SchoolManager> populatePendingSchools() {
+        ArrayList<SchoolManager> allSchools = populateSchools(); // Get all schools
+        ArrayList<SchoolManager> pendingSchools = new ArrayList<>();
+        for (SchoolManager school : allSchools) {
+            if (!school.getStatus()) { // Check if the school is pending
+                pendingSchools.add(school);
+            }
+        }
+        return pendingSchools;
     }
 
     public void validateLogin() {
@@ -325,6 +376,16 @@ public class Controller {
                             roleS = User.Role.valueOf(userRepo.getRole(schoolId).toUpperCase());
                             SchoolManager m = new SchoolManager(schoolId, managerRepo.getEmail(schoolId), managerRepo.getSchoolName(schoolId), managerRepo.getStatus(schoolId), managerRepo.getPhoneNumber(schoolId), managerRepo.getAddress(schoolId), managerRepo.getOptionalSubjectsMax(schoolId), managerRepo.getOptionalSubjectsMin(schoolId), managerRepo.getSubjectPassedReq(schoolId), getStudentsBySchool(schoolId), getTeachersBySchool(schoolId),getSubjectsBySchool(schoolId));
                             ManagerScreen managerScreen = new ManagerScreen(m);
+                            break;
+
+                        case "Admin":
+
+                            System.out.println("Admin detected");
+                            roleS = User.Role.valueOf(userRepo.getRole(userId).toUpperCase());
+                            Admin admin = new Admin(userId, populateSchools(), populateApprovedSchools(), populatePendingSchools());
+                            AdminScreen adminScreen = new AdminScreen(admin);
+                            System.out.println("Admin screen created");
+                            break;
                     }
                 }
 

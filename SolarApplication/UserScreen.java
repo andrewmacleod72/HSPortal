@@ -9,6 +9,7 @@ public abstract class UserScreen extends GUI{
     protected JPanel mainPanel, leftPanel, topPanel;
     protected UserInfo user;
     protected User userX;
+    protected Admin admin;
 
 
     public UserScreen(UserInfo user){
@@ -54,6 +55,43 @@ public abstract class UserScreen extends GUI{
     public UserScreen(User userX){
         super();
         this.userX = userX;
+
+        int screenWidth = return_screenSize().width;
+        int screenHeight = return_screenSize().height;
+
+        leftPanel = new JPanel();
+        leftPanel.setPreferredSize(new Dimension(300, screenHeight - 50));
+        leftPanel.setBackground(Color.decode("#8AA29E"));
+        leftPanel.setLayout(null);
+        frame.add(leftPanel, BorderLayout.WEST);
+
+
+        topPanel = new JPanel();
+        topPanel.setPreferredSize(new Dimension(screenWidth, 58));
+        topPanel.setBackground(Color.decode("#8AA29E"));
+        frame.add(topPanel, BorderLayout.NORTH);
+
+
+        mainPanel = new JPanel();
+        mainPanel.setBackground(Color.decode("#E3F2FD"));
+        mainPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+
+        mainPanel.setLayout(null);
+
+        frame.add(mainPanel, BorderLayout.CENTER);
+
+
+
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setVisible(true);
+
+        add_labels();
+        exit_button();
+        logout_button();
+    }
+    public UserScreen(Admin admin){
+        super();
+        this.admin = admin;
 
         int screenWidth = return_screenSize().width;
         int screenHeight = return_screenSize().height;

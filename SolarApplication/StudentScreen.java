@@ -248,7 +248,7 @@ public class StudentScreen extends UserScreen {
 
 
         for (int i = 0; i < subjects.size(); i++) {
-            JTextField textField = new JTextField(subjects.get(i).getSubject_name() + "          " + subjects.get(i).getSubject_id());
+            JTextField textField = new JTextField(subjects.get(i).getSubject_name() + "    Class Code " + subjects.get(i).getSubject_id());
             textField.setForeground(Color.BLACK);
             textField.setEditable(false);
             textField.setBounds(10, 100 + (50 * i), 320, 40);
