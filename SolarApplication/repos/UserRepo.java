@@ -3,6 +3,7 @@ package repos;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 public class UserRepo extends BaseRepo {
 
@@ -65,4 +66,26 @@ public class UserRepo extends BaseRepo {
             return false;
         }
     }
+
+    public ArrayList<String> getPasswordResetRequests(String school_id, String account_type) {
+        ArrayList<String> listOfIds = new ArrayList<>();
+        String query = "SELECT * FROM PasswordResetRequest WHERE school_id = ? AND account_type = ?";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, school_id);
+            preparedStatement.setString(2, account_type);
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    listOfIds.add(resultSet.getString("user_id"));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return listOfIds;
+    }
+
+
+
 }

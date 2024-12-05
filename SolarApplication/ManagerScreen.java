@@ -16,7 +16,7 @@ public class ManagerScreen extends UserScreen{
 
 
     private JButton overviewB, teacherInfoB, studentInfoB,curriculumInfoB,academicYearB,examDetailB, resetAllPasswords, viewDetailsCurrPend, createNewTeacherB, assignTeacherToSubjectB, removeTeacherB, removeTeacherSubjectB,
-    viewStudentCurrB, addStudentB,removeStudentB,notifyStudentsB, createNewSubB, editSubB, removeSubB;
+    viewStudentCurrB, addStudentB,removeStudentB,notifyStudentsB, createNewSubB, editSubB, removeSubB, setExamCountB, changePassB, changeMaxB;
     // Student st = new Student(10000, "password123", User.Role.STUDENT, "example@email.com", "001" , "Joe", "Bob");
 
     private ArrayList<Subject> subjects;
@@ -72,59 +72,89 @@ public class ManagerScreen extends UserScreen{
         clearMainPanel();
         currentScreen = 0;
         colourSelectedScreenButton();
+        ArrayList<Student> usersNeedPasswordReset = schoolManager.waitingResetS;
+
         JLabel outputLabel = new JLabel("School Overview");
         outputLabel.setBounds(mainPanel.getWidth() / 2 - 125, 0, 500, 100);
         outputLabel.setFont(new Font("Arial", Font.BOLD, 30));
         outputLabel.setForeground(Color.decode("#686963"));
         mainPanel.add(outputLabel);
 
-        outputLabel = new JLabel("Requested Password Changes:");
-        outputLabel.setBounds(mainPanel.getWidth() / 2 - 200, 50, 500, 100);
-        outputLabel.setFont(new Font("Arial", Font.PLAIN, 25));
+        outputLabel = new JLabel("Students Requested Password Changes:");
+        outputLabel.setBounds(25, 40, 500, 100);
+        outputLabel.setFont(new Font("Arial", Font.PLAIN, 16));
         outputLabel.setForeground(Color.decode("#D44646"));
         mainPanel.add(outputLabel);
 
-        String[] columnNames = {"Name", "Role", "Email", "Date Requested"};
+        //---------------STUDENT TABLE
+        String[] columnNames = {"Name","ID","Year", "Email"};
 
-        Object[][] data = {
-                {"Alice Johnson", "Student", "alice.johnson@example.com", "2024-11-20"},
-                {"Bob Smith", "Teacher", "bob.smith@example.com", "2024-11-18"},
-                {"Charlie Brown", "Student", "charlie.brown@example.com", "2024-11-17"},
-                {"Diana Prince", "Admin", "diana.prince@example.com", "2024-11-15"},
-                {"Eve Adams", "Student", "eve.adams@example.com", "2024-11-13"},
-                {"Alice Johnson", "Student", "alice.johnson@example.com", "2024-11-20"},
-                {"Bob Smith", "Teacher", "bob.smith@example.com", "2024-11-18"},
-                {"Charlie Brown", "Student", "charlie.brown@example.com", "2024-11-17"},
-                {"Diana Prince", "Admin", "diana.prince@example.com", "2024-11-15"},
-                {"Eve Adams", "Student", "eve.adams@example.com", "2024-11-13"}
-        };
+        Object[][] data = new Object[schoolManager.waitingResetS.size()][4];
+
+
+        for (int i = 0; i < schoolManager.waitingResetS.size(); i++) {
+            Student s = schoolManager.waitingResetS.get(i);
+            data[i][0] = s.getFirstname() + " " + s.getSurname();
+            data[i][1] = s.getStudentID();
+            data[i][2] = s.getSchoolYear();
+            data[i][3] = s.getEmail();
+
+        }
 
         JTable table = new JTable(data, columnNames);
         JTableHeader tableHeader = table.getTableHeader();
         tableHeader.setFont(new Font("Arial", Font.BOLD, 16));
-        table.setBounds(25, 120, 1100, 400);
+        table.setBounds(25, 110, 1100, 150);
         JScrollPane tableScrollPane = new JScrollPane(table);
-        tableScrollPane.setBounds(25, 120, 1100, 200);
+        tableScrollPane.setBounds(25, 110, 1100, 150);
         mainPanel.add(tableScrollPane);
 
+        //----------TEACHER TABLE
+        outputLabel = new JLabel("Teachers Requested Password Changes:");
+        outputLabel.setBounds(25, 220, 500, 100);
+        outputLabel.setFont(new Font("Arial", Font.PLAIN, 16));
+        outputLabel.setForeground(Color.decode("#D44646"));
+        mainPanel.add(outputLabel);
+
+        String[] columnNames1 = {"Name","ID", "Email"};
+
+        Object[][] data1 = new Object[schoolManager.waitingResetT.size()][3];
+
+
+        for (int i = 0; i < schoolManager.waitingResetT.size(); i++) {
+            Teacher t = schoolManager.waitingResetT.get(i);
+            data[i][0] = t.getFirstname() + " " + t.getSurname();
+            data[i][1] = t.getTeacherId();
+            data[i][2] = t.getEmail();
+
+        }
+        JTable table1 = new JTable(data1, columnNames1);
+        JTableHeader tableHeader1 = table1.getTableHeader();
+        tableHeader1.setFont(new Font("Arial", Font.BOLD, 16));
+        table1.setBounds(25, 290, 1100, 150);
+        JScrollPane tableScrollPane1 = new JScrollPane(table1);
+        tableScrollPane1.setBounds(25, 290, 1100, 150);
+        mainPanel.add(tableScrollPane1);
+
         resetAllPasswords = new JButton("Reset All Passwords");
-        resetAllPasswords.setBounds(750, 330, 250,50);
-        resetAllPasswords.setFont(new Font("Inter", Font.PLAIN, 20));
+        resetAllPasswords.setBounds(750, 450, 200,40);
+        resetAllPasswords.setFont(new Font("Inter", Font.PLAIN, 14));
         resetAllPasswords.setOpaque(true);
-        resetAllPasswords.setBackground(Color.decode("#FFFFFF"));
-        resetAllPasswords.setForeground(Color.decode("#D44646"));
-        resetAllPasswords.setBorder(BorderFactory.createLineBorder(Color.decode("#D44646"), 2));
+        resetAllPasswords.setBackground(Color.decode("#D85461"));
+        resetAllPasswords.setForeground(Color.decode("#FFFFFF"));
+        resetAllPasswords.setBorder(BorderFactory.createLineBorder(Color.decode("#000000"), 2));
         mainPanel.add(resetAllPasswords);
 
+        //--------------------------------------
         outputLabel = new JLabel("Incomplete Student Curricula:");
-        outputLabel.setBounds(mainPanel.getWidth() / 2 - 200, 390, 500, 100);
+        outputLabel.setBounds(25, 420, 500, 100);
         outputLabel.setFont(new Font("Arial", Font.PLAIN, 25));
         outputLabel.setForeground(Color.decode("#D44646"));
         mainPanel.add(outputLabel);
 
-        String[] columnNames1 = {"Name", "Academic Year", "Email", "Subjects Missing", "Subject(s) Awaiting Approval"};
+        String[] columnNames2 = {"Name", "Academic Year", "Email", "Subjects Missing", "Subject(s) Awaiting Approval"};
 
-        Object[][] data1 = {
+        Object[][] data2 = {
                 {"Alice Johnson", "Year 3", "alice.johnson@example.com", 2, "Mathematics, Physics"},
                 {"Bob Smith", "Year 2", "bob.smith@example.com", 1, "Chemistry"},
                 {"Charlie Brown", "Year 1", "charlie.brown@example.com", 3, "History, Geography, Biology"},
@@ -133,22 +163,29 @@ public class ManagerScreen extends UserScreen{
         };
 
 
-        JTable table2 = new JTable(data1, columnNames1);
+        JTable table2 = new JTable(data2, columnNames2);
         JTableHeader tableHeader2 = table2.getTableHeader();
         tableHeader2.setFont(new Font("Arial", Font.BOLD, 15));
-        table.setBounds(25, 460, 1100, 400);
+        table2.setBounds(25, 500, 1100, 150);
         JScrollPane tableScrollPane2 = new JScrollPane(table2);
-        tableScrollPane2.setBounds(25, 460, 1100, 200);
+        tableScrollPane2.setBounds(25, 500, 1100, 150);
         mainPanel.add(tableScrollPane2);
 
         viewDetailsCurrPend = new JButton("See Details");
-        viewDetailsCurrPend.setBounds(750, 670, 250,50);
-        viewDetailsCurrPend.setFont(new Font("Inter", Font.PLAIN, 20));
+        viewDetailsCurrPend.setBounds(750, 660, 200,40);
+        viewDetailsCurrPend.setFont(new Font("Inter", Font.PLAIN, 14));
         viewDetailsCurrPend.setOpaque(true);
         viewDetailsCurrPend.setBackground(Color.decode("#686963"));
         viewDetailsCurrPend.setForeground(Color.decode("#FFFFFF"));
         viewDetailsCurrPend.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
         mainPanel.add(viewDetailsCurrPend);
+
+       viewDetailsCurrPend.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                setToStudent();
+            }
+        });
 
         frame.setVisible(true);
         frame.repaint();
@@ -917,122 +954,86 @@ public class ManagerScreen extends UserScreen{
         outputLabel.setFont(new Font("Arial", Font.BOLD, 30));
         outputLabel.setForeground(Color.decode("#686963"));
         mainPanel.add(outputLabel);
-        // Subject s = new Subject(ID,CORE,NAME,MAX MARK,PASS MARK, SCHOOL ID) + no of students
-        outputLabel = new JLabel("All subjects:");
+
+        outputLabel = new JLabel("Students in Each Year:");
         outputLabel.setBounds(mainPanel.getWidth() / 2 - 200, 50, 500, 100);
         outputLabel.setFont(new Font("Arial", Font.PLAIN, 25));
         outputLabel.setForeground(Color.decode("#686963"));
         mainPanel.add(outputLabel);
 
-        String[] criteriaOptions = {
-                "Name",
-                "Subject ID",
-                "Teachers",
-                "Maximum Possible Marks",
-                "Pass Mark",
-                "Current Number of Students",
-                "Number of Exams",
-                "Core Subject",
-                "Optional Subject",
-        };
+        int firstYears = 0;
+        int secondYears = 0;
+        int thirdYears = 0;
+        int fourthYears = 0;
+        int fifthYears = 0;
+        int sixthYears = 0;
 
-        JComboBox<String> criteriaDropdown = new JComboBox<>(criteriaOptions);
-        criteriaDropdown.setFont(new Font("Arial", Font.PLAIN, 16));
-        criteriaDropdown.setBounds(800, 50, 250, 50);
-        mainPanel.add(criteriaDropdown);
-
-
-
-        int numSubjects = schoolManager.getAllSubjects().size();
-
-        Object[][] data = new Object[numSubjects][8];
-
-        for (int i = 0; i < numSubjects; i++) {
-            Subject s = schoolManager.getAllSubjects().get(i);
-
-            //TODO change student to have certificate and subjects Pending
-            data[i][0] = s.getSubject_name();
-            data[i][1] = s.getSubject_id();
-            data[i][2] = "TBD"; //TODO CHANGE TO TEACHERS
-            data[i][3] = s.getMax_marks();
-            data[i][4] = s.getPass_marks();
-            data[i][5] = "TBD"; //TODO calculate no. of students
-            data[i][6] = "TBD"; //TODO get number of exams from exam series
-            data[i][7] = s.isCore_subject() ? "Core" : "Optional";
-
+        for (Student s : schoolManager.allStudents) {
+            switch (s.getSchoolYear()) {
+                case "1":
+                    firstYears++;
+                    break;
+                case "2":
+                    secondYears++;
+                    break;
+                case "3":
+                    thirdYears++;
+                    break;
+                case "4":
+                    fourthYears++;
+                    break;
+                case "5":
+                    fifthYears++;
+                    break;
+                case "6":
+                    sixthYears++;
+                    break;
+                default:
+                    break;
+            }
         }
 
-        String[] columnNames = {"Name","Subject ID", "Teachers", "Max Mark Possible", "Pass Mark", "Number of Students", "Number of Exams", "Mandatory Subject"};
-
-        int heightT = (mainPanel.getHeight() / 5) * 3;
-
-        JTable table = new JTable(data, columnNames);
-        JTableHeader tableHeader = table.getTableHeader();
-        tableHeader.setFont(new Font("Arial", Font.BOLD, 16));
-        table.setBounds(25, 120, 1100, heightT);
-        JScrollPane tableScrollPane = new JScrollPane(table);
-        tableScrollPane.setBounds(25, 120, 1100, heightT);
-        mainPanel.add(tableScrollPane);
 
 
-        criteriaDropdown.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String selectedCriteria = (String) criteriaDropdown.getSelectedItem();
 
-                // Filter data based on criteria (mock implementation for now)
-                Object[][] filteredData = {};
-                switch (selectedCriteria) {
+        outputLabel = new JLabel("First Years: " + firstYears);
+        outputLabel.setBounds(mainPanel.getWidth() / 2 - 300, 150, 500, 100);
+        outputLabel.setFont(new Font("Arial", Font.PLAIN, 25));
+        outputLabel.setForeground(Color.decode("#686963"));
+        mainPanel.add(outputLabel);
 
-                    case "Name":
-                        filteredData = arrangeBySubjectName(); // Example filter
-                        break;
-                    case "Subject ID":
-                        filteredData = arrangeBySubjectID(); // Example filter
-                        break;
-                    case "Teachers":
-                        //  filteredData = arrangeByTeacherName(); // Example filter
-                        break;
-                    case "Maximum Possible Marks":
-                        filteredData = arrangeByMaxMark(); // Example filter
-                        break;
-                    case "Pass Mark":
-                        filteredData = arrangeByPassMark(); // Example filter
-                        break;
-                    case "Current Number of Students":
-                        //  filteredData = arrangeByCurrentNumStudents(); // Example filter
-                        break;
-                    case "Number of Exams":
-                        //  filteredData = arrangeByNumExams;
-                        break;
-                    case "Core Subject":
-                        filteredData = filterByCoreSubject(true);
-                        break;
-                    case "Optional Subject":
-                        filteredData = filterByCoreSubject(false);
-                        break;
+        outputLabel = new JLabel("Second Years: " + secondYears);
+        outputLabel.setBounds(mainPanel.getWidth() / 2 - 300, 250, 500, 100);
+        outputLabel.setFont(new Font("Arial", Font.PLAIN, 25));
+        outputLabel.setForeground(Color.decode("#686963"));
+        mainPanel.add(outputLabel);
 
+        outputLabel = new JLabel("Third Years: " + thirdYears);
+        outputLabel.setBounds(mainPanel.getWidth() / 2 - 300, 350, 500, 100);
+        outputLabel.setFont(new Font("Arial", Font.PLAIN, 25));
+        outputLabel.setForeground(Color.decode("#686963"));
+        mainPanel.add(outputLabel);
 
-                    default:
-                        filteredData = new Object[0][columnNames.length];
-                }
+        outputLabel = new JLabel("Fourth Years: " + fourthYears);
+        outputLabel.setBounds(mainPanel.getWidth() / 2 - 50, 150, 500, 100);
+        outputLabel.setFont(new Font("Arial", Font.PLAIN, 25));
+        outputLabel.setForeground(Color.decode("#686963"));
+        mainPanel.add(outputLabel);
 
-                table.setModel(new javax.swing.table.DefaultTableModel(filteredData, columnNames));
-            }
-        });
+        outputLabel = new JLabel("Fifth Years: " + fifthYears);
+        outputLabel.setBounds(mainPanel.getWidth() / 2 - 50, 250, 500, 100);
+        outputLabel.setFont(new Font("Arial", Font.PLAIN, 25));
+        outputLabel.setForeground(Color.decode("#686963"));
+        mainPanel.add(outputLabel);
 
+        outputLabel = new JLabel("Sixth Years: " + sixthYears);
+        outputLabel.setBounds(mainPanel.getWidth() / 2 - 50, 350, 500, 100);
+        outputLabel.setFont(new Font("Arial", Font.PLAIN, 25));
+        outputLabel.setForeground(Color.decode("#686963"));
+        mainPanel.add(outputLabel);
 
-        createNewSubB = new JButton("Create New Subject");
-        createNewSubB.setBounds(25, 175 + heightT, 300,50);
-        createNewSubB.setFont(new Font("Inter", Font.PLAIN, 18));
-        createNewSubB.setOpaque(true);
-        createNewSubB.setBackground(Color.decode("#686963"));
-        createNewSubB.setForeground(Color.decode("#ffffff"));
-        createNewSubB.setBorder(BorderFactory.createLineBorder(Color.decode("#000000"), 2));
-        mainPanel.add(createNewSubB);
-
-        editSubB = new JButton("Edit Existing Subject");
-        editSubB.setBounds(335,heightT + 175, 250,50);
+        editSubB = new JButton("Progress to Next Year");
+        editSubB.setBounds(mainPanel.getWidth() / 2 - 200,575, 250,50);
         editSubB.setFont(new Font("Inter", Font.PLAIN, 18));
         editSubB.setOpaque(true);
         editSubB.setBackground(Color.decode("#686963"));
@@ -1040,17 +1041,14 @@ public class ManagerScreen extends UserScreen{
         editSubB.setBorder(BorderFactory.createLineBorder(Color.decode("#000000"), 2));
         mainPanel.add(editSubB);
 
-        removeSubB = new JButton("Remove Existing Subject");
-        removeSubB.setBounds(595,heightT + 175, 250,50);
-        removeSubB.setFont(new Font("Inter", Font.PLAIN, 18));
-        removeSubB.setOpaque(true);
-        removeSubB.setBackground(Color.decode("#686963"));
-        removeSubB.setForeground(Color.decode("#ffffff"));
-        removeSubB.setBorder(BorderFactory.createLineBorder(Color.decode("#000000"), 2));
-        mainPanel.add(removeSubB);
-
-
-
+        editSubB = new JButton("Revert to Previous Year");
+        editSubB.setBounds(mainPanel.getWidth() / 2 + 100,575, 250,50);
+        editSubB.setFont(new Font("Inter", Font.PLAIN, 18));
+        editSubB.setOpaque(true);
+        editSubB.setBackground(Color.decode("#686963"));
+        editSubB.setForeground(Color.decode("#ffffff"));
+        editSubB.setBorder(BorderFactory.createLineBorder(Color.decode("#000000"), 2));
+        mainPanel.add(editSubB);
 
         frame.setVisible(true);
         frame.repaint();
@@ -1058,91 +1056,155 @@ public class ManagerScreen extends UserScreen{
     }
 
     private void setToExam() {
-        mainPanel.setLayout(null);
-        clearMainPanel();
-        currentScreen = 5;
-        colourSelectedScreenButton();
-        JLabel outputLabel = new JLabel("Exam Series Management");
-        outputLabel.setBounds(mainPanel.getWidth() / 2 - 125, 0, 500, 100);
-        outputLabel.setFont(new Font("Arial", Font.BOLD, 30));
-        outputLabel.setForeground(Color.decode("#686963"));
-        mainPanel.add(outputLabel);
+            mainPanel.setLayout(null);
+            clearMainPanel();
+            currentScreen = 5;
+            colourSelectedScreenButton();
+            JLabel outputLabel = new JLabel("Exam Management");
+            outputLabel.setBounds(mainPanel.getWidth() / 2 - 200, 0, 500, 100);
+            outputLabel.setFont(new Font("Arial", Font.BOLD, 30));
+            outputLabel.setForeground(Color.decode("#686963"));
+            mainPanel.add(outputLabel);
 
-        outputLabel = new JLabel("Requested Password Changes:");
-        outputLabel.setBounds(mainPanel.getWidth() / 2 - 200, 50, 500, 100);
-        outputLabel.setFont(new Font("Arial", Font.PLAIN, 25));
-        outputLabel.setForeground(Color.decode("#D44646"));
-        mainPanel.add(outputLabel);
-
-        String[] columnNames = {"Name", "Role", "Email", "Date Requested"};
-
-        Object[][] data = {
-                {"Alice Johnson", "Student", "alice.johnson@example.com", "2024-11-20"},
-                {"Bob Smith", "Teacher", "bob.smith@example.com", "2024-11-18"},
-                {"Charlie Brown", "Student", "charlie.brown@example.com", "2024-11-17"},
-                {"Diana Prince", "Admin", "diana.prince@example.com", "2024-11-15"},
-                {"Eve Adams", "Student", "eve.adams@example.com", "2024-11-13"},
-                {"Alice Johnson", "Student", "alice.johnson@example.com", "2024-11-20"},
-                {"Bob Smith", "Teacher", "bob.smith@example.com", "2024-11-18"},
-                {"Charlie Brown", "Student", "charlie.brown@example.com", "2024-11-17"},
-                {"Diana Prince", "Admin", "diana.prince@example.com", "2024-11-15"},
-                {"Eve Adams", "Student", "eve.adams@example.com", "2024-11-13"}
-        };
-
-        JTable table = new JTable(data, columnNames);
-        JTableHeader tableHeader = table.getTableHeader();
-        tableHeader.setFont(new Font("Arial", Font.BOLD, 16));
-        table.setBounds(25, 120, 1100, 400);
-        JScrollPane tableScrollPane = new JScrollPane(table);
-        tableScrollPane.setBounds(25, 120, 1100, 200);
-        mainPanel.add(tableScrollPane);
-
-        resetAllPasswords = new JButton("Reset All Passwords");
-        resetAllPasswords.setBounds(750, 330, 250,50);
-        resetAllPasswords.setFont(new Font("Inter", Font.PLAIN, 20));
-        resetAllPasswords.setOpaque(true);
-        resetAllPasswords.setBackground(Color.decode("#FFFFFF"));
-        resetAllPasswords.setForeground(Color.decode("#D44646"));
-        resetAllPasswords.setBorder(BorderFactory.createLineBorder(Color.decode("#D44646"), 2));
-        mainPanel.add(resetAllPasswords);
-
-        outputLabel = new JLabel("Incomplete Student Curricula:");
-        outputLabel.setBounds(mainPanel.getWidth() / 2 - 200, 390, 500, 100);
-        outputLabel.setFont(new Font("Arial", Font.PLAIN, 25));
-        outputLabel.setForeground(Color.decode("#D44646"));
-        mainPanel.add(outputLabel);
-
-        String[] columnNames1 = {"Name", "Academic Year", "Email", "Subjects Missing", "Subject(s) Awaiting Approval"};
-
-        Object[][] data1 = {
-                {"Alice Johnson", "Year 3", "alice.johnson@example.com", 2, "Mathematics, Physics"},
-                {"Bob Smith", "Year 2", "bob.smith@example.com", 1, "Chemistry"},
-                {"Charlie Brown", "Year 1", "charlie.brown@example.com", 3, "History, Geography, Biology"},
-                {"Diana Prince", "Year 4", "diana.prince@example.com", 0, "None"},
-                {"Eve Adams", "Year 2", "eve.adams@example.com", 1, "English"}
-        };
+            outputLabel = new JLabel("Exam Details:");
+            outputLabel.setBounds(mainPanel.getWidth() / 2 - 200, 50, 500, 100);
+            outputLabel.setFont(new Font("Arial", Font.PLAIN, 25));
+            outputLabel.setForeground(Color.decode("#686963"));
+            mainPanel.add(outputLabel);
+            /*
+            String[] criteriaOptions = {
+                    "Name",
+                    "Subject ID",
+                    "Teachers",
+                    "Maximum Possible Marks",
+                    "Pass Mark",
+                    "Current Number of Students",
+                    "Number of Exams",
+                    "Core Subject",
+                    "Optional Subject",
+            };
 
 
-        JTable table2 = new JTable(data1, columnNames1);
-        JTableHeader tableHeader2 = table2.getTableHeader();
-        tableHeader2.setFont(new Font("Arial", Font.BOLD, 15));
-        table.setBounds(25, 460, 1100, 400);
-        JScrollPane tableScrollPane2 = new JScrollPane(table2);
-        tableScrollPane2.setBounds(25, 460, 1100, 200);
-        mainPanel.add(tableScrollPane2);
 
-        viewDetailsCurrPend = new JButton("See Details");
-        viewDetailsCurrPend.setBounds(750, 670, 250,50);
-        viewDetailsCurrPend.setFont(new Font("Inter", Font.PLAIN, 20));
-        viewDetailsCurrPend.setOpaque(true);
-        viewDetailsCurrPend.setBackground(Color.decode("#686963"));
-        viewDetailsCurrPend.setForeground(Color.decode("#FFFFFF"));
-        viewDetailsCurrPend.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
-        mainPanel.add(viewDetailsCurrPend);
+            JComboBox<String> criteriaDropdown = new JComboBox<>(criteriaOptions);
+            criteriaDropdown.setFont(new Font("Arial", Font.PLAIN, 16));
+            criteriaDropdown.setBounds(800, 50, 250, 50);
+            mainPanel.add(criteriaDropdown);
 
-        frame.setVisible(true);
-        frame.repaint();
-        frame.revalidate();
+*/
+
+            int numSubjects = schoolManager.getAllSubjects().size();
+
+            Object[][] data = new Object[numSubjects][5];
+
+            for (int i = 0; i < numSubjects; i++) {
+                Subject s = schoolManager.getAllSubjects().get(i);
+
+                //TODO change student to have certificate and subjects Pending
+                data[i][0] = s.getSubject_name();
+                data[i][1] = s.getSubject_id();
+                data[i][2] = s.getPass_marks();
+                data[i][3] = s.getMax_marks();
+                data[i][4] = "3"; //TBD GET EXAM COUNT
+
+            }
+
+            String[] columnNames = {"Name","Subject ID", "Pass Mark", "Maximum Marks Possible", "Number of Exams"};
+
+            int heightT = (mainPanel.getHeight() / 5) * 3;
+
+            JTable table = new JTable(data, columnNames);
+            JTableHeader tableHeader = table.getTableHeader();
+            tableHeader.setFont(new Font("Arial", Font.BOLD, 16));
+            table.setBounds(25, 120, 1100, heightT);
+            JScrollPane tableScrollPane = new JScrollPane(table);
+            tableScrollPane.setBounds(25, 120, 1100, heightT);
+            mainPanel.add(tableScrollPane);
+
+
+            /*
+            criteriaDropdown.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    String selectedCriteria = (String) criteriaDropdown.getSelectedItem();
+
+                    // Filter data based on criteria (mock implementation for now)
+                    Object[][] filteredData = {};
+                    switch (selectedCriteria) {
+
+                        case "Name":
+                            filteredData = arrangeBySubjectName(); // Example filter
+                            break;
+                        case "Subject ID":
+                            filteredData = arrangeBySubjectID(); // Example filter
+                            break;
+                        case "Teachers":
+                            //  filteredData = arrangeByTeacherName(); // Example filter
+                            break;
+                        case "Maximum Possible Marks":
+                            filteredData = arrangeByMaxMark(); // Example filter
+                            break;
+                        case "Pass Mark":
+                            filteredData = arrangeByPassMark(); // Example filter
+                            break;
+                        case "Current Number of Students":
+                            //  filteredData = arrangeByCurrentNumStudents(); // Example filter
+                            break;
+                        case "Number of Exams":
+                            //  filteredData = arrangeByNumExams;
+                            break;
+                        case "Core Subject":
+                            filteredData = filterByCoreSubject(true);
+                            break;
+                        case "Optional Subject":
+                            filteredData = filterByCoreSubject(false);
+                            break;
+
+
+                        default:
+                            filteredData = new Object[0][columnNames.length];
+                    }
+
+                    table.setModel(new javax.swing.table.DefaultTableModel(filteredData, columnNames));
+                }
+            });
+
+             */
+
+
+            setExamCountB = new JButton("Set Exam Count");
+            setExamCountB.setBounds(25, 175 + heightT, 300,50);
+            setExamCountB.setFont(new Font("Inter", Font.PLAIN, 18));
+            setExamCountB.setOpaque(true);
+            setExamCountB.setBackground(Color.decode("#686963"));
+            setExamCountB.setForeground(Color.decode("#ffffff"));
+            setExamCountB.setBorder(BorderFactory.createLineBorder(Color.decode("#000000"), 2));
+            mainPanel.add(setExamCountB);
+
+            changePassB = new JButton("Change Pass Mark");
+            changePassB.setBounds(335,heightT + 175, 250,50);
+            changePassB.setFont(new Font("Inter", Font.PLAIN, 18));
+            changePassB.setOpaque(true);
+            changePassB.setBackground(Color.decode("#686963"));
+            changePassB.setForeground(Color.decode("#ffffff"));
+            changePassB.setBorder(BorderFactory.createLineBorder(Color.decode("#000000"), 2));
+            mainPanel.add(changePassB);
+
+            changeMaxB = new JButton("Change Maximum Mark");
+            changeMaxB.setBounds(595,heightT + 175, 250,50);
+            changeMaxB.setFont(new Font("Inter", Font.PLAIN, 18));
+            changeMaxB.setOpaque(true);
+            changeMaxB.setBackground(Color.decode("#686963"));
+            changeMaxB.setForeground(Color.decode("#ffffff"));
+            changeMaxB.setBorder(BorderFactory.createLineBorder(Color.decode("#000000"), 2));
+            mainPanel.add(changeMaxB);
+
+
+
+
+            frame.setVisible(true);
+            frame.repaint();
+            frame.revalidate();
     }
     protected void colourSelectedScreenButton() {
         JButton[] buttons = {
