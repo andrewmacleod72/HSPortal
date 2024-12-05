@@ -28,9 +28,9 @@ public class SchoolManagerRepo extends BaseRepo {
         return executeQuery(query, "Email");
     }
 
-    public boolean getStatus(String schoolID) {
+    public int getStatus(String schoolID) {
         String query = "SELECT status FROM SchoolManager WHERE SchoolID = '" + schoolID + "'";
-        return Boolean.parseBoolean(executeQuery(query, "status"));
+        return Integer.parseInt(executeQuery(query, "status"));
     }
 
     public Integer getOptionalSubjectsMax(String schoolID) {
@@ -301,8 +301,36 @@ public class SchoolManagerRepo extends BaseRepo {
         }
     }
 
+    public Boolean assignTeacherToSubject(String teacherID, String subjectID, String academicYear) {
+        String query = "INSERT INTO TeacherSubject (AcademicYear, TeacherID, SubjectID) VALUES (?, ?, ?)";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setString(1, academicYear);
+            preparedStatement.setString(2, teacherID);
+            preparedStatement.setString(3, subjectID);
+
+            int rowsAffected = preparedStatement.executeUpdate();
+            return rowsAffected > 0; // true if success
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false; // false if not
+        }
+    }
+
+    public Boolean removeTeacherSubjectById(int id) {
+        String query = "DELETE FROM TeacherSubject WHERE TeacherSubjectID = ?";
+        try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {
+            preparedStatement.setInt(1, id);
+
+            int rowsAffected = preparedStatement.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     public ArrayList<String> getAllSchoolIds() {
-        String query = "SELECT SchoolID FROM SchoolManager"; // Assuming the table name is 'School'
+        String query = "SELECT SchoolID FROM SchoolManager";
         ArrayList<String> schoolIds = new ArrayList<>();
 
         try (PreparedStatement preparedStatement = mysqlConn.prepareStatement(query)) {

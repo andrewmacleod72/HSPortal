@@ -4,7 +4,7 @@ public class SchoolManager extends User {
 
     private final String schoolId;
     private String schoolName;
-    private boolean status;
+    private int status;
     private String phoneNumber;
     private String address;
     private int maxOptional;
@@ -16,7 +16,7 @@ public class SchoolManager extends User {
     ArrayList<Subject> allSubjects;
 
     public SchoolManager(String userId, String email,
-                         String schoolName, boolean status, String phoneNumber, String address,
+                         String schoolName, int status, String phoneNumber, String address,
                          int maxOptional, int minOptional, int subjectsPassedReq, ArrayList<Student> allStudents,
                          ArrayList<Teacher> allTeachers, ArrayList<Subject> allSubjects, ArrayList<Student> waitingResetS, ArrayList<Teacher> waitingResetT) {
         super(userId, email, userId);
@@ -91,11 +91,11 @@ public class SchoolManager extends User {
         this.schoolName = schoolName;
     }
 
-    public boolean getStatus() {
+    public int getStatus() {
         return status;
     }
 
-    public void setStatus(boolean status) {
+    public void setStatus(int status) {
         this.status = status;
     }
 
@@ -137,10 +137,6 @@ public class SchoolManager extends User {
 
     public void setMinOptional(int minOptional) {
         this.minOptional = minOptional;
-    }
-
-    public boolean isStatus() {
-        return status;
     }
 
     /*

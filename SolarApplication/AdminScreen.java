@@ -8,7 +8,6 @@ public class AdminScreen extends UserScreen {
     private int currentScreen;
 
     private JButton viewApprovedSchools, viewPendingSchools;
-    private JButton resetAllPasswords, viewDetailsCurrPend;
 
     private Admin admin;
 
@@ -34,14 +33,10 @@ public class AdminScreen extends UserScreen {
     protected void add_buttons() {
         viewApprovedSchools = createButton("View Approved Schools", 150);
         viewPendingSchools = createButton("View Pending Schools", 225);
-        resetAllPasswords = createButton("Reset All Passwords", 300);
-        viewDetailsCurrPend = createButton("See Details", 375);
 
         // Add action listeners to buttons
         viewApprovedSchools.addActionListener(e -> setToApprovedSchools());
         viewPendingSchools.addActionListener(e -> setToPendingSchools());
-        resetAllPasswords.addActionListener(e -> resetAllPasswords());
-        viewDetailsCurrPend.addActionListener(e -> viewDetailsCurrPend());
     }
 
     private JButton createButton(String text, int yPosition) {
@@ -59,7 +54,7 @@ public class AdminScreen extends UserScreen {
     private void setToOverview() {
         mainPanel.setLayout(null);
         clearMainPanel();
-        currentScreen = 0;
+        currentScreen = 0;  // Set current screen to overview
         colourSelectedScreenButton();
         JLabel outputLabel = new JLabel("School Overview");
         outputLabel.setBounds(mainPanel.getWidth() / 2 - 125, 0, 500, 100);
@@ -77,7 +72,7 @@ public class AdminScreen extends UserScreen {
     private void setToApprovedSchools() {
         mainPanel.setLayout(null);
         clearMainPanel();
-        currentScreen = 1;
+        currentScreen = 1;  // Set current screen to approved schools
         colourSelectedScreenButton();
         JLabel outputLabel = new JLabel("Approved Schools");
         outputLabel.setBounds(mainPanel.getWidth() / 2 - 125, 0, 500, 100);
@@ -104,7 +99,7 @@ public class AdminScreen extends UserScreen {
     private void setToPendingSchools() {
         mainPanel.setLayout(null);
         clearMainPanel();
-        currentScreen = 2;
+        currentScreen = 2;  // Set current screen to pending schools
         colourSelectedScreenButton();
         JLabel outputLabel = new JLabel("Pending Schools");
         outputLabel.setBounds(125, 0, 500, 100);
@@ -139,31 +134,20 @@ public class AdminScreen extends UserScreen {
         return data;
     }
 
-    private void resetAllPasswords() {
-        // Logic to reset all passwords
-        JOptionPane.showMessageDialog(frame, "All passwords have been reset.");
-    }
-
-    private void viewDetailsCurrPend() {
-        // Logic to view details of current pending requests
-        JOptionPane.showMessageDialog(frame, "Viewing details of current pending requests.");
-    }
 
     protected void colourSelectedScreenButton() {
         JButton[] buttons = {
                 viewApprovedSchools,
                 viewPendingSchools,
-                resetAllPasswords,
-                viewDetailsCurrPend
         };
 
         for (int i = 0; i < buttons.length; i++) {
             JButton button = buttons[i];
             if (i == currentScreen) {
-                button.setBackground(Color.decode("#528F85"));
+                button.setBackground(Color.decode("#528F85")); // Highlight the selected button
                 button.setForeground(Color.decode("#FFFFFF"));
             } else {
-                button.setBackground(Color.decode("#686963"));
+                button.setBackground(Color.decode("#686963")); // Default color for others
                 button.setForeground(Color.decode("#FFFFFF"));
             }
         }
