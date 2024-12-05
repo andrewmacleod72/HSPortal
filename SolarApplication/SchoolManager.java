@@ -11,13 +11,14 @@ public class SchoolManager extends User {
     private int subjectsPassedReq;
     private int minOptional;
 
-    ArrayList<Student> allStudents;
-    ArrayList<Teacher> allTeachers;
+    ArrayList<Student> allStudents, waitingResetS;
+    ArrayList<Teacher> allTeachers, waitingResetT;
     ArrayList<Subject> allSubjects;
+
     public SchoolManager(String userId, String email,
                          String schoolName, boolean status, String phoneNumber, String address,
                          int maxOptional, int minOptional, int subjectsPassedReq, ArrayList<Student> allStudents,
-                         ArrayList<Teacher> allTeachers, ArrayList<Subject> allSubjects) {
+                         ArrayList<Teacher> allTeachers, ArrayList<Subject> allSubjects, ArrayList<Student> waitingResetS, ArrayList<Teacher> waitingResetT) {
         super(userId, email, userId);
         this.schoolId = String.valueOf(userId);
         this.schoolName = schoolName;
@@ -30,6 +31,24 @@ public class SchoolManager extends User {
         this.allStudents = allStudents;
         this.allTeachers = allTeachers;
         this.allSubjects = allSubjects;
+        this.waitingResetS = waitingResetS;
+        this.waitingResetT = waitingResetT;
+    }
+
+    public ArrayList<Teacher> getWaitingResetT() {
+        return waitingResetT;
+    }
+
+    public void setWaitingResetT(ArrayList<Teacher> waitingResetT) {
+        this.waitingResetT = waitingResetT;
+    }
+
+    public ArrayList<Student> getWaitingResetS() {
+        return waitingResetS;
+    }
+
+    public void setWaitingResetS(ArrayList<Student> waitingReset) {
+        this.waitingResetS = waitingReset;
     }
 
     public void setSubjectsPassedReq(int subjectsPassedReq) {
