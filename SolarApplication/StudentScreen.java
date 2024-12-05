@@ -7,7 +7,7 @@ import java.util.ArrayList;
 
 public class StudentScreen extends UserScreen {
     private JLabel schoolName, userName, merits, demerits;
-    private JButton accountDetails, viewSubjects, amendCurriculum, logOut;
+    private JButton accountDetails, viewSubjects, viewCertificate, logOut;
     // Student st = new Student(10000, "password123", User.Role.STUDENT, "example@email.com", "001" , "Joe", "Bob");
     private Student student;
 
@@ -193,7 +193,7 @@ public class StudentScreen extends UserScreen {
     }
 
     protected void add_buttons(){
-        viewSubjects = new JButton("View Subjects");
+        viewSubjects = new JButton("Amend Curriculum");
         viewSubjects.setBounds(25, 415, 250,50);
         viewSubjects.setFont(new Font("Inter", Font.PLAIN, 20));
         viewSubjects.setOpaque(true);
@@ -202,29 +202,25 @@ public class StudentScreen extends UserScreen {
         viewSubjects.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2)); // 1-point border
         leftPanel.add(viewSubjects);
 
-        amendCurriculum = new JButton("Amend Curriculum");
-        amendCurriculum.setBounds(25, 565, 250,50);
-        amendCurriculum.setFont(new Font("Inter", Font.PLAIN, 20));
-        amendCurriculum.setOpaque(true);
-        amendCurriculum.setBackground(Color.decode("#D44646"));
-        amendCurriculum.setForeground(Color.decode("#FFFFFF"));
-        amendCurriculum.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2)); // 1-point border
-        leftPanel.add(amendCurriculum);
+        viewCertificate = new JButton("View Certificate");
+        viewCertificate.setBounds(25, 565, 250,50);
+        viewCertificate.setFont(new Font("Inter", Font.PLAIN, 20));
+        viewCertificate.setOpaque(true);
+        viewCertificate.setBackground(Color.decode("#D44646"));
+        viewCertificate.setForeground(Color.decode("#FFFFFF"));
+        viewCertificate.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2)); // 1-point border
+        leftPanel.add(viewCertificate);
 
         viewSubjects.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 amendCurriculumScreen();
             }
-
         });
     }
 
-
-
-
     private void amendCurriculumScreen() {
-        JFrame amend_frame = new JFrame("View Curriculum");
+        JFrame amend_frame = new JFrame("Amend Curriculum");
         int y = 0;
         if (subjects.size() > 4) {
             amend_frame.setSize(400, 720);
@@ -292,7 +288,6 @@ public class StudentScreen extends UserScreen {
         outputLabel.setBounds(45, 365 + y, 300, 100);
         outputLabel.setFont(new Font("Arial", Font.PLAIN, 12));
         curr_panel.add(outputLabel);
-
 
 
         //just using these to generate some rectangle shapes to show colour
@@ -446,9 +441,64 @@ public class StudentScreen extends UserScreen {
             public void actionPerformed(ActionEvent e) {
                 edit_frame.dispose();
             }
-
         });
+    }
+
+    public void viewCertificateScreen() {
+        JFrame amend_frame = new JFrame("View Certificate");
+        int y = 0;
+        amend_frame.setSize(500, 400);
+        amend_frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+        amend_frame.setVisible(true);
+        amend_frame.setResizable(false);
+
+        JPanel curr_panel = new JPanel();
+        curr_panel.setLayout(null);
+        amend_frame.add(curr_panel);
+        curr_panel.setBackground(Color.decode("#8AA29E"));
+
+        JLabel outputLabel = new JLabel(student.getFirstname() + "'s Certificate");
+        outputLabel.setBounds(10, 10, 300, 100);
+        outputLabel.setFont(new Font("Arial", Font.PLAIN, 25));
+        curr_panel.add(outputLabel);
+
+        String certificate = "Not qualified yet.";
+        String certiColour = "#FF0000";
+        if (!student.getEarnedCertificate()){
+            certificate = "Congratulations, certificate awarded!";
+            certiColour = "#00FF00";
+        }
+
+        JLabel certificateLabel = new JLabel(certificate);
+        certificateLabel.setBounds(50, 150, 500, 100);
+        certificateLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        certificateLabel.setForeground(Color.decode(certiColour));
+        curr_panel.add(certificateLabel);
+
+        JButton closeButton = new JButton("close");
+        closeButton.setBounds(130, 430 + y, 100, 30);
+        closeButton.setFont(new Font("Inter", Font.PLAIN, 15));
+        closeButton.setOpaque(true);
+        closeButton.setBackground(Color.decode("#686963"));
+        closeButton.setForeground(Color.decode("#FFFFFF"));
+        closeButton.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+        curr_panel.add(closeButton);
 
 
+        closeButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                amend_frame.dispose();
+            }
+        });
+    }
+
+
+    public JButton getViewCertificate() {
+        return viewCertificate;
+    }
+
+    public void setViewCertificate(JButton viewCertificate) {
+        this.viewCertificate = viewCertificate;
     }
 }

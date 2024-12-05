@@ -191,6 +191,7 @@ public class Controller {
                     maxMarks,
                     passMarks,
                     schoolID,
+                    teachMaterial,
                     isPending,
                     teachMaterial,
                     attendance
@@ -338,8 +339,14 @@ public class Controller {
                                     studentRepo.getSchoolYear(studentId)
                                     );
 
-                            // Show the student screen
+                            // view certificate
                             StudentScreen s = new StudentScreen(student);
+                            s.getViewCertificate().addActionListener(new ActionListener() {
+                                @Override
+                                public void actionPerformed(ActionEvent e) {
+                                    s.viewCertificateScreen();
+                                }
+                            });
 
                             break;
 
