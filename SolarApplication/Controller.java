@@ -191,7 +191,6 @@ public class Controller {
                     maxMarks,
                     passMarks,
                     schoolID,
-                    teachMaterial,
                     isPending,
                     teachMaterial,
                     attendance
@@ -280,6 +279,7 @@ public class Controller {
         return pendingSchools;
     }
 
+
     public void validateLogin() {
         String userId = loginScreen.getUsernameField().getText();
         char[] passwordA = loginScreen.getPasswordField().getPassword();
@@ -305,8 +305,6 @@ public class Controller {
                     }
                 }
                 if (validPassword) {
-//                    4
-//                    Albatros09
                     loginScreen.close();
                     System.out.println(userId + " is valid");
                     System.out.println(password + " is their password");
@@ -347,34 +345,45 @@ public class Controller {
                                     s.viewCertificateScreen();
                                 }
                             });
-
+// Fix below
                             break;
 
                         case "Teacher":
                             System.out.println("Teacher detected");
 
                             String teacherId = userId;
-
-                            // Populate the teacherClassList
                             ArrayList<TeacherClass> teacherClassList = populateTeacherClassList(teacherId);
-
-                            // Print the teacherClassList for debugging
-                            for (TeacherClass teacherClass : teacherClassList) {
-                                System.out.println("Subject: " + teacherClass.getSubjectName());
-                                System.out.println("Max Marks: " + teacherClass.getMaxMarks());
-                                System.out.println("Pass Marks: " + teacherClass.getPassMarks());
-                                System.out.println("Students: ");
-                                System.out.println("------------------------------------");
-                            }
-
-                            // Set the role of the teacher
-                            roleS = User.Role.valueOf(userRepo.getRole(teacherId).toUpperCase());
-
-                            // Create the teacher object
                             Teacher t = new Teacher(teacherId, userRepo.getEmail(teacherId), userRepo.getSchoolID(teacherId), teacherRepo.getDOB(teacherId), teacherRepo.getFirstname(teacherId), teacherRepo.getSurname(teacherId), teacherClassList);
-
-                            // Create the TeacherScreen object
                             TeacherScreen ts = new TeacherScreen(t);
+
+                            ts.getUploadMaterial().addActionListener(new ActionListener() {
+                                @Override
+                                public void actionPerformed(ActionEvent e) {
+                                    ts.openTeachingMaterial();
+                                    ts.getUpload().addActionListener(new ActionListener() {
+                                        @Override
+                                        public void actionPerformed(ActionEvent e) {
+                                            String materialName = ts.getMaterialNameField().getText().trim();
+                                            String subjectId = ts.getSubjectField().getText().trim();
+                                            File filePath = new File(ts.getFilePathLabel().getText());
+
+                                            if (materialName.isEmpty() || subjectId.isEmpty() || ts.getFilePathLabel().getText().equals("No file selected")) {
+
+                                            } else {
+                                                if(materialRepo.addTeacherMaterial(materialName, filePath, userRepo.getSchoolID(teacherId), userId, subjectId)){
+                                                    System.out.println("File uploaded");
+                                                } else {
+                                                    System.out.println("File not uploaded, error.");
+                                                }
+
+                                                ts.getFilePathLabel().setText("No file selected");
+                                                ts.getSubjectField().setText("");
+                                                ts.getMaterialNameField().setText("");
+                                            }
+                                        }
+                                    });
+                                }
+                            });
                             break;
 
                         case "Manager"    :
@@ -401,6 +410,8 @@ public class Controller {
             }
 
         }
+
+
     }
 /*
             if (password == null) {

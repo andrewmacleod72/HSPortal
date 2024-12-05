@@ -62,10 +62,8 @@ public class TeachingMaterialRepo extends BaseRepo{
         } catch (SQLException | IOException e) {
             e.printStackTrace();
         }
-
         return pdfFile;
     }
-
 
     public Boolean addTeacherMaterial(String materialName, File pdfFile, String SchoolId, String teacherID, String subjectIDs) {
         String date = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));

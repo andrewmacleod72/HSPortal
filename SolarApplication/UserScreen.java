@@ -5,14 +5,26 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
-public abstract class UserScreen extends GUI{
-    protected JPanel mainPanel, leftPanel, topPanel;
+public abstract class UserScreen extends GUI {
+    protected JPanel mainPanel;
+    protected JPanel leftPanel;
+    protected JPanel topPanel;
+
+    public JPanel getSubmitPass() {
+        return submitPass;
+    }
+
+    public void setSubmitPass(JPanel submitPass) {
+        this.submitPass = submitPass;
+    }
+
+    protected JPanel submitPass;
     protected UserInfo user;
     protected User userX;
     protected Admin admin;
 
 
-    public UserScreen(UserInfo user){
+    public UserScreen(UserInfo user) {
         super();
         this.user = user;
 
@@ -41,7 +53,6 @@ public abstract class UserScreen extends GUI{
         frame.add(mainPanel, BorderLayout.CENTER);
 
 
-
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setVisible(true);
 
@@ -52,7 +63,7 @@ public abstract class UserScreen extends GUI{
         account_details_button();
     }
 
-    public UserScreen(User userX){
+    public UserScreen(User userX) {
         super();
         this.userX = userX;
 
@@ -81,7 +92,6 @@ public abstract class UserScreen extends GUI{
         frame.add(mainPanel, BorderLayout.CENTER);
 
 
-
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setVisible(true);
 
@@ -89,7 +99,8 @@ public abstract class UserScreen extends GUI{
         exit_button();
         logout_button();
     }
-    public UserScreen(Admin admin){
+
+    public UserScreen(Admin admin) {
         super();
         this.admin = admin;
 
@@ -116,7 +127,6 @@ public abstract class UserScreen extends GUI{
         mainPanel.setLayout(null);
 
         frame.add(mainPanel, BorderLayout.CENTER);
-
 
 
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -152,21 +162,21 @@ public abstract class UserScreen extends GUI{
     }
 
 
-    protected void add_labels(){
+    protected void add_labels() {
         outputLabel = new JLabel("USER SCREEN");
-        outputLabel.setBounds(10,20,150,25);
+        outputLabel.setBounds(10, 20, 150, 25);
         outputLabel.setFont(new Font("Arial", Font.PLAIN, 20));
         mainPanel.add(outputLabel);
 
         memoryLabel = new JLabel("development test only");
-        memoryLabel.setBounds(10,40,150,25);
+        memoryLabel.setBounds(10, 40, 150, 25);
         memoryLabel.setForeground(Color.BLUE);
         mainPanel.add(memoryLabel);
     }
 
-    protected void exit_button(){
+    protected void exit_button() {
         JButton exitB = new JButton("exit");
-        exitB.setBounds(25,700,80,30);
+        exitB.setBounds(25, 700, 80, 30);
         exitB.setFont(new Font("Arial", Font.PLAIN, 16));
         exitB.setOpaque(true);
         exitB.setBackground(Color.decode("#D44646"));
@@ -183,9 +193,9 @@ public abstract class UserScreen extends GUI{
         });
     }
 
-    protected void logout_button(){
+    protected void logout_button() {
         JButton logOut = new JButton("Log Out");
-        logOut.setBounds(25, 630, 250,50);
+        logOut.setBounds(25, 630, 250, 50);
         logOut.setFont(new Font("Inter", Font.PLAIN, 20));
         logOut.setOpaque(true);
         logOut.setBackground(Color.decode("#D44646"));
@@ -208,9 +218,9 @@ public abstract class UserScreen extends GUI{
         });
     }
 
-    protected void account_details_button(){
+    protected void account_details_button() {
         JButton accountDetails = new JButton("Account Details");
-        accountDetails.setBounds(25, 350, 250,50);
+        accountDetails.setBounds(25, 350, 250, 50);
         accountDetails.setFont(new Font("Inter", Font.PLAIN, 20));
         accountDetails.setOpaque(true);
         accountDetails.setBackground(Color.decode("#686963"));
@@ -227,79 +237,114 @@ public abstract class UserScreen extends GUI{
         });
     }
 
-    protected void view_account_details(UserInfo user){
-            JFrame account_details_frame = new JFrame(user.getFirstname() + " " + user.getSurname() + "'s Account Details");
-            account_details_frame.setSize(400, 550);
-            account_details_frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-            account_details_frame.setVisible(true);
-            account_details_frame.setResizable(false);
+    protected void view_account_details(UserInfo user) {
+        JFrame account_details_frame = new JFrame(user.getFirstname() + " " + user.getSurname() + "'s Account Details");
+        account_details_frame.setSize(400, 550);
+        account_details_frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+        account_details_frame.setVisible(true);
+        account_details_frame.setResizable(false);
 
-            JPanel curr_panel = new JPanel();
-            curr_panel.setLayout(null);
-            account_details_frame.add(curr_panel);
-            curr_panel.setBackground(Color.decode("#8AA29E"));
+        JPanel curr_panel = new JPanel();
+        curr_panel.setLayout(null);
+        account_details_frame.add(curr_panel);
+        curr_panel.setBackground(Color.decode("#8AA29E"));
 
+        outputLabel = new JLabel(user.getFirstname() + " " + user.getSurname() + "'s Details");
+        outputLabel.setBounds(20, 10, 380, 100);
+        outputLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        curr_panel.add(outputLabel);
 
-            outputLabel = new JLabel(user.getFirstname() + " " + user.getSurname() + "'s Details");
-            outputLabel.setBounds(20, 10, 380, 100);
-            outputLabel.setFont(new Font("Arial", Font.BOLD, 20));
-            curr_panel.add(outputLabel);
+        outputLabel = new JLabel("Firstname: " + user.getFirstname());
+        outputLabel.setBounds(45, 80, 300, 100);
+        outputLabel.setFont(new Font("Arial", Font.PLAIN, 18));
+        curr_panel.add(outputLabel);
 
+        outputLabel = new JLabel("Surname: " + user.getSurname());
+        outputLabel.setBounds(45, 115, 300, 100);
+        outputLabel.setFont(new Font("Arial", Font.PLAIN, 18));
+        curr_panel.add(outputLabel);
 
-            outputLabel = new JLabel("Firstname: " + user.getFirstname());
-            outputLabel.setBounds(45, 80, 300, 100);
-            outputLabel.setFont(new Font("Arial", Font.PLAIN, 18));
-            curr_panel.add(outputLabel);
+        outputLabel = new JLabel("ID/username: " + user.getUserId());
+        outputLabel.setBounds(45, 150, 300, 100);
+        outputLabel.setFont(new Font("Arial", Font.PLAIN, 18));
+        curr_panel.add(outputLabel);
 
-            outputLabel = new JLabel("Surname: " + user.getSurname());
-            outputLabel.setBounds(45, 115, 300, 100);
-            outputLabel.setFont(new Font("Arial", Font.PLAIN, 18));
-            curr_panel.add(outputLabel);
+        outputLabel = new JLabel("email: " + user.getEmail());
+        outputLabel.setBounds(45, 185, 300, 100);
+        outputLabel.setFont(new Font("Arial", Font.PLAIN, 18));
+        curr_panel.add(outputLabel);
 
-
-            outputLabel = new JLabel("ID/username: " + user.getUserId());
-            outputLabel.setBounds(45, 150, 300, 100);
-            outputLabel.setFont(new Font("Arial", Font.PLAIN, 18));
-            curr_panel.add(outputLabel);
-
-            outputLabel = new JLabel("email: " + user.getEmail());
-            outputLabel.setBounds(45, 185, 300, 100);
-            outputLabel.setFont(new Font("Arial", Font.PLAIN, 18));
-            curr_panel.add(outputLabel);
-
-           /* //TODO get what school they're in
-            outputLabel = new JLabel("school: " + user.getSchoolName());
-            outputLabel.setBounds(45, 220, 300, 100);
-            outputLabel.setFont(new Font("Arial", Font.PLAIN, 18));
-            curr_panel.add(outputLabel);
-*/
-
-            JButton changePasswordButton = new JButton("change password");
+        JButton changePasswordButton = new JButton("Change Password");
         changePasswordButton.setBounds(100, 340, 200, 50);
         changePasswordButton.setFont(new Font("Inter", Font.PLAIN, 18));
         changePasswordButton.setOpaque(true);
         changePasswordButton.setBackground(Color.decode("#686963"));
         changePasswordButton.setForeground(Color.decode("#FFFFFF"));
         changePasswordButton.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
-            curr_panel.add(changePasswordButton);
+        curr_panel.add(changePasswordButton);
 
-            JButton closeButton = new JButton("close");
-            closeButton.setBounds(100, 425, 200, 50);
-            closeButton.setFont(new Font("Inter", Font.PLAIN, 18));
-            closeButton.setOpaque(true);
-            closeButton.setBackground(Color.decode("#686963"));
-            closeButton.setForeground(Color.decode("#FFFFFF"));
-            closeButton.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
-            curr_panel.add(closeButton);
+        JButton closeButton = new JButton("Close");
+        closeButton.setBounds(100, 425, 200, 50);
+        closeButton.setFont(new Font("Inter", Font.PLAIN, 18));
+        closeButton.setOpaque(true);
+        closeButton.setBackground(Color.decode("#686963"));
+        closeButton.setForeground(Color.decode("#FFFFFF"));
+        closeButton.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+        curr_panel.add(closeButton);
 
-            closeButton.addActionListener(new ActionListener() {
-                @Override
-                public void actionPerformed(ActionEvent e) {
-                    account_details_frame.dispose();
-                }
-            });
+        closeButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                account_details_frame.dispose();
+            }
+        });
 
-
+        // Add action listener for the change password button
+        changePasswordButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                openChangePasswordDialog();
+            }
+        });
     }
 
+    private void openChangePasswordDialog() {
+        JFrame changePasswordFrame = new JFrame("Change Password");
+        changePasswordFrame.setSize(300, 500);
+        changePasswordFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        changePasswordFrame.setVisible(true);
+        changePasswordFrame.setResizable(false);
+
+        JPanel panel = new JPanel();
+        panel.setLayout(null);
+        changePasswordFrame.add(panel);
+        panel.setBackground(Color.decode("#8AA29E"));
+
+        JLabel newPasswordLabel = new JLabel("New Password:");
+        newPasswordLabel.setBounds(20, 10, 380, 100);
+        newPasswordLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        panel.add(newPasswordLabel);
+
+        JPasswordField newPasswordField = new JPasswordField();
+        newPasswordField.setBounds(20, 100, 240, 25);
+        panel.add(newPasswordField);
+
+        JLabel confirmPasswordLabel = new JLabel("Confirm Password:");
+        confirmPasswordLabel.setBounds(20, 150, 380, 100);
+        confirmPasswordLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        panel.add(confirmPasswordLabel);
+
+        JPasswordField confirmPasswordField = new JPasswordField();
+        confirmPasswordField.setBounds(20, 240, 240, 25);
+        panel.add(confirmPasswordField);
+
+        JButton submitPass = new JButton("Submit Password");
+        submitPass.setBounds(30, 340, 200, 50);
+        submitPass.setFont(new Font("Inter", Font.PLAIN, 18));
+        submitPass.setOpaque(true);
+        submitPass.setBackground(Color.decode("#29c240"));
+        submitPass.setForeground(Color.decode("#FFFFFF"));
+        submitPass.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+        panel.add(submitPass);
+    }
 }
